@@ -1,16 +1,186 @@
-# React + Vite
+# TYMLY
+### Employee Timekeeping and Payroll Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Time. People. Payroll.**
 
-Currently, two official plugins are available:
+## Project Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+TYMLY is a web-based Employee Timekeeping and Payroll Management System designed to help organizations manage employee attendance, work schedules, leave requests, and payroll records through a centralized platform.
 
-## React Compiler
+The system provides separate interfaces for administrators and employees, allowing each user role to access the features relevant to their responsibilities.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Project Objectives
 
-## Expanding the ESLint configuration
+- To provide a centralized system for managing employee information.
+- To record and monitor employee time-in and time-out activities.
+- To manage employee attendance, work schedules, and holidays.
+- To streamline leave request submission and approval.
+- To calculate regular employee earnings based on hourly rates and recorded working hours.
+- To generate attendance and payroll reports.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Technologies Used
+
+**Frontend**
+- React 19
+- Vite
+- Tailwind CSS 4
+- JavaScript
+- React Router
+- Lucide React
+- ExcelJS
+- jsPDF
+
+**Backend**
+- Node.js
+- Express.js 5
+- MySQL
+- mysql2
+- JSON Web Token (JWT)
+- bcryptjs
+
+**Development Tools**
+- Git and GitHub
+- MySQL Workbench
+- Visual Studio Code
+- Nodemon
+
+## System Features
+
+### Administrator
+
+- Dashboard with employee and attendance summaries.
+- Employee management, including employee information and account management.
+- Attendance monitoring.
+- Leave request review and approval.
+- Work schedule and holiday management.
+- Payroll record management.
+- Attendance and payroll reports.
+
+### Employee
+
+- Personal dashboard.
+- Time-in and time-out recording.
+- Attendance history.
+- Break time tracking.
+- Leave request submission and monitoring.
+- Work schedule and holiday calendar.
+- Payslip viewing and downloading.
+
+## Database
+
+TYMLY uses MySQL as its relational database management system.
+
+The database is named `tymly_db` and includes tables for:
+
+- Employees
+- User accounts
+- Attendance records
+- Attendance breaks
+- Leave requests
+- Work schedules
+- Holidays
+- Payroll records
+- Revoked authentication tokens
+
+The database schema is available in [`database/tymly_db.sql`](database/tymly_db.sql).
+
+Note: The provided SQL file contains the database schema only. It does not include sample employee records or user login accounts. These must be configured separately before using the system.
+
+## Project Requirements
+
+- Node.js and npm
+- MySQL Server
+- MySQL Workbench (recommended)
+- Git
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/XrjX/TYMLY.git
+cd TYMLY
+```
+
+### 2. Install Frontend Dependencies
+
+```bash
+npm install
+```
+
+### 3. Install Backend Dependencies
+
+```bash
+cd backend
+npm install
+```
+
+### 4. Configure the Database
+
+Create the MySQL database by importing the SQL schema file:
+
+`database/tymly_db.sql`
+
+Configure the database connection using the environment variables required by the backend.
+
+Create a `.env` file inside the `backend` directory with the following variables:
+
+```env
+PORT=5001
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=your_mysql_username
+DB_PASSWORD=your_mysql_password
+DB_NAME=tymly_db
+JWT_SECRET=your_jwt_secret
+```
+
+Replace the placeholder values with your own local configuration. Do not upload your `.env` file to GitHub.
+
+### 5. Run the Backend
+
+From the `backend` directory:
+
+```bash
+npm run dev
+```
+
+### 6. Run the Frontend
+
+Open another Terminal window, navigate to the project root directory, and run:
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed by Vite in your browser.
+
+## Project Structure
+
+TYMLY/
+├── backend/
+│   ├── config/
+│   ├── middleware/
+│   ├── routes/
+│   └── server.js
+├── database/
+│   └── tymly_db.sql
+├── public/
+├── src/
+│   ├── components/
+│   ├── pages/
+│   ├── themes/
+│   └── assets/
+├── .gitignore
+├── package.json
+└── README.md
+
+## Project Information
+
+**Project Name:** TYMLY  
+**Project Type:** Web-Based Application  
+**Purpose:** Employee Timekeeping and Payroll Management
+
+---
+
+*TYMLY — Time. People. Payroll.*
