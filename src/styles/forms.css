@@ -1,0 +1,106 @@
+/* =========================================
+   TYMLY FORM COMPONENTS
+========================================= */
+
+/* FORM GROUP */
+.tymly-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* FORM LABEL */
+.tymly-form-label {
+  color: rgb(255 255 255 / 85%);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* SHARED INPUT STYLING */
+.tymly-input,
+.tymly-select,
+.tymly-textarea {
+  width: 100%;
+  min-width: 0;
+
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 0.75rem;
+
+  background: rgb(255 255 255 / 8%);
+  color: white;
+
+  font-family: var(--tymly-font-family);
+  font-size: 0.875rem;
+
+  outline: none;
+
+  transition:
+    border-color var(--tymly-transition),
+    background var(--tymly-transition),
+    box-shadow var(--tymly-transition);
+}
+
+/* INPUT */
+.tymly-input,
+.tymly-select {
+  min-height: 2.75rem;
+  padding: 0.7rem 0.9rem;
+}
+
+/* TEXTAREA */
+.tymly-textarea {
+  min-height: 6rem;
+  padding: 0.75rem 0.9rem;
+  resize: vertical;
+}
+
+/* PLACEHOLDER */
+.tymly-input::placeholder,
+.tymly-textarea::placeholder {
+  color: rgb(255 255 255 / 40%);
+}
+
+/* FOCUS */
+.tymly-input:focus,
+.tymly-select:focus,
+.tymly-textarea:focus {
+  border-color: var(--tymly-accent);
+  background: rgb(255 255 255 / 12%);
+
+  box-shadow:
+    0 0 0 3px rgb(169 220 236 / 12%);
+}
+
+/* SELECT OPTIONS */
+.tymly-select option {
+  background: var(--tymly-navy);
+  color: white;
+}
+
+/* DISABLED FIELDS */
+.tymly-input:disabled,
+.tymly-select:disabled,
+.tymly-textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* CHECKBOX */
+.tymly-checkbox {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--tymly-accent);
+  cursor: pointer;
+}
+
+/* FORM ERROR */
+.tymly-form-error {
+  color: #FCA5A5;
+  font-size: 0.75rem;
+}
+
+/* FORM HELPER TEXT */
+.tymly-form-helper {
+  color: rgb(255 255 255 / 50%);
+  font-size: 0.75rem;
+}

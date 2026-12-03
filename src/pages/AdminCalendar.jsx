@@ -20,6 +20,7 @@ function AdminCalendar() {
 
     const [showHolidayModal, setShowHolidayModal] = useState(false);
     const [editingHoliday, setEditingHoliday] = useState(null);
+    const [holidayToDelete, setHolidayToDelete] = useState(null);
 
     const [holidayForm, setHolidayForm] = useState({
         holiday_name: '',
@@ -349,12 +350,14 @@ function AdminCalendar() {
         }
     };
 
-    const handleDeleteHoliday = async (holiday) => {
-        const confirmed = window.confirm(
-            `Are you sure you want to delete "${holiday.holiday_name}"?`
-        );
+    const handleDeleteHoliday = (holiday) => {
+        setHolidayToDelete(holiday);
+        setFormError('');
+        setSuccessMessage('');
+    };
 
-        if (!confirmed) return;
+    const confirmDeleteHoliday = async () => {
+        if (!holidayToDelete) return;
 
         setSavingSchedule(true);
         setFormError('');
@@ -364,7 +367,7 @@ function AdminCalendar() {
             const token = localStorage.getItem('token');
 
             const response = await fetch(
-                `http://localhost:5001/api/admin/holidays/${holiday.holiday_id}`,
+                `http://localhost:5001/api/admin/holidays/${holidayToDelete.holiday_id}`,
                 {
                     method: 'DELETE',
                     headers: {
@@ -381,6 +384,7 @@ function AdminCalendar() {
                 );
             }
 
+            setHolidayToDelete(null);
             setSelectedCalendarDay(null);
             setSuccessMessage('Holiday deleted successfully!');
 
@@ -392,7 +396,6 @@ function AdminCalendar() {
             setSavingSchedule(false);
         }
     };
-
 
     useEffect(() => {
         fetchCalendarData();
@@ -441,7 +444,7 @@ function AdminCalendar() {
     };
 
     const getHolidayForDay = (day) => {
-        const date = formatDate(new Date(currentYear, currentMonth, day));
+        const date = formatDate(day);
 
         return holidays.find(
             (holiday) => holiday.holiday_date?.slice(0, 10) === date
@@ -449,7 +452,7 @@ function AdminCalendar() {
     };
 
     const getApprovedLeavesForDay = (day) => {
-        const date = formatDate(new Date(currentYear, currentMonth, day));
+        const date = formatDate(day);
 
         return approvedLeaves.filter((leave) => {
             const startDate = leave.start_date?.slice(0, 10);
@@ -459,40 +462,10 @@ function AdminCalendar() {
         });
     };
 
-    const getSchedulesForDay = (day) => {
-        const date = formatDate(new Date(currentYear, currentMonth, day));
-
-        const dayOfWeek = new Date(
-            currentYear,
-            currentMonth,
-            day
-        ).getDay();
-
-        // Convert Sunday = 0 to Monday = 1 ... Sunday = 7
-        const scheduleDay = dayOfWeek === 0 ? 7 : dayOfWeek;
-
-        return schedules.filter((schedule) => {
-            const effectiveFrom = schedule.effective_from?.slice(0, 10);
-            const effectiveUntil = schedule.effective_until?.slice(0, 10);
-
-            return (
-                Number(schedule.day_of_week) === scheduleDay &&
-                effectiveFrom <= date &&
-                (!effectiveUntil || effectiveUntil >= date)
-            );
-        });
-    };
-
-    
     const getEmployeesOffForDay = (day) => {
-        const date = formatDate(new Date(currentYear, currentMonth, day));
+        const date = formatDate(day);
 
-        const dayOfWeek = new Date(
-            currentYear,
-            currentMonth,
-            day
-        ).getDay();
-
+        const dayOfWeek = day.getDay();
         const scheduleDay = dayOfWeek === 0 ? 7 : dayOfWeek;
 
         return employees.filter((employee) => {
@@ -519,7 +492,6 @@ function AdminCalendar() {
         });
     };
 
-    
     const getCalendarEventsForDay = (day) => {
         const holiday = getHolidayForDay(day);
         const dayOffs = getEmployeesOffForDay(day);
@@ -558,55 +530,100 @@ function AdminCalendar() {
         return events;
     };
 
-
     const calendarDays = Array.from(
-        { length: startingDay + daysInMonth },
+        { length: 35 },
         (_, index) => {
-            const dayNumber = index - startingDay + 1;
+            const firstDayOfMonth = new Date(
+                currentYear,
+                currentMonth,
+                1
+            );
 
-            return dayNumber > 0 ? dayNumber : null;
+            const firstVisibleDay = new Date(
+                currentYear,
+                currentMonth,
+                1 - firstDayOfMonth.getDay()
+            );
+
+            const date = new Date(firstVisibleDay);
+            date.setDate(firstVisibleDay.getDate() + index);
+
+            return date;
         }
     );
 
     return (
-        <div className="relative flex min-h-screen bg-[#10283E]">
+        <div className="tymly-page">
             <DashboardBackground />
             <DashboardSidebar role="admin" />
 
             <main className="relative z-10 min-h-screen min-w-0 flex-1 overflow-hidden px-4 py-8 sm:px-8 lg:px-10">
                 <div className="relative z-10 mx-auto max-w-7xl">
 
-                    {/* Page Header */}
-                    <header className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/20 bg-white/[0.09] px-5 py-5 shadow-lg backdrop-blur-2xl">
-                        <div>
-                            <p className="text-[10px] font-bold tracking-[0.22em] text-[#A9DCEC]">
-                                TYMLY / ADMINISTRATION
-                            </p>
+                    {/* PAGE HEADER */}
+                    <header className="tymly-header">
+                        <div className="tymly-dashboard-brand">
 
-                            <h1 className="mt-2 text-xl font-extrabold tracking-wide text-white sm:text-2xl">
-                                Calendar Management
-                            </h1>
+                            <div className="tymly-dashboard-logo">
+                                <svg
+                                    width="29"
+                                    height="29"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="#A9DCEC"
+                                    strokeWidth="1.9"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                >
+                                    <rect x="3" y="5" width="18" height="16" rx="2" />
+                                    <path d="M16 3v4M8 3v4M3 10h18" />
+                                </svg>
+                            </div>
 
-                            <p className="mt-1 text-xs text-white/60">
-                                Manage employee schedules, holidays, and non-working days.
-                            </p>
+                            <div>
+                                <h1 className="tymly-dashboard-brand-name">
+                                    TYMLY<span>.</span>
+                                </h1>
+
+                                <p className="tymly-dashboard-brand-label">
+                                    CALENDAR MANAGEMENT
+                                </p>
+                            </div>
+
                         </div>
 
-                        <div className="flex items-center gap-2 rounded-xl border border-white/20 bg-white/[0.08] px-4 py-3 backdrop-blur-xl">
-                            <span className="h-2 w-2 rounded-full bg-[#A9DCEC]" />
-                            <span className="text-xs font-semibold tracking-wide text-[#C8D9E6]">
+                        <div className="tymly-dashboard-portal">
+                            <span className="tymly-dashboard-portal-dot" />
+                            <span className="tymly-dashboard-portal-text">
                                 ADMIN PORTAL
                             </span>
                         </div>
                     </header>
 
+                    {/* PAGE INTRO */}
+                    <section className="tymly-page-intro">
+                        <p className="tymly-eyebrow">
+                            ADMINISTRATOR / CALENDAR
+                        </p>
+
+                        <h2 className="tymly-page-title">
+                            Calendar Management
+                        </h2>
+
+                        <p className="tymly-page-description">
+                            Manage employee schedules, holidays, and non-working days.
+                        </p>
+
+                        <div className="tymly-title-accent" />
+                    </section>
+
                     {/* Calendar Navigation */}
-                    <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 shadow-xl backdrop-blur-xl">
+                    <div className="tymly-glass-card !p-5">
 
                         <div className="flex items-center justify-between gap-4">
 
                             <div>
-                                <h2 className="text-xl font-bold text-white">
+                                <h2 className="tymly-dashboard-section-title">
                                     {monthName}
                                 </h2>
                                 <p className="mt-1 text-xs text-slate-400">
@@ -627,15 +644,15 @@ function AdminCalendar() {
                                 <button
                                     type="button"
                                     onClick={previousMonth}
-                                    className="rounded-xl border border-white/10 bg-white/10 px-4 py-2 text-white transition hover:bg-white/20"
+                                    className="rounded-xl border border-[#A9DCEC]/50 bg-[#A9DCEC]/20 px-4 py-2 text-sm font-semibold text-[#DDF7FF] shadow-sm transition hover:bg-[#A9DCEC]/30"
                                 >
-                                    ←
+                                    ← Previous
                                 </button>
 
                                 <button
                                     type="button"
                                     onClick={() => setCurrentDate(new Date())}
-                                    className="rounded-xl border border-[#A9DCEC]/30 bg-[#A9DCEC]/10 px-4 py-2 text-sm font-medium text-[#A9DCEC] transition hover:bg-[#A9DCEC]/20"
+                                    className="rounded-xl border border-[#A9DCEC]/30 bg-gradient-to-r from-[#A9DCEC] to-[#E8FAFF] px-4 py-2 text-sm font-semibold text-[#10283E] shadow-sm transition hover:brightness-105"
                                 >
                                     Today
                                 </button>
@@ -643,9 +660,9 @@ function AdminCalendar() {
                                 <button
                                     type="button"
                                     onClick={nextMonth}
-                                    className="rounded-xl border border-white/10 bg-white/10 px-4 py-2 text-white transition hover:bg-white/20"
+                                    className="rounded-xl border border-[#A9DCEC]/50 bg-[#A9DCEC]/20 px-4 py-2 text-sm font-semibold text-[#DDF7FF] shadow-sm transition hover:bg-[#A9DCEC]/30"
                                 >
-                                    →
+                                    Next →
                                 </button>
 
                             </div>
@@ -653,7 +670,7 @@ function AdminCalendar() {
                         </div>
 
                     </div>
-                    
+
                     {successMessage && (
                         <div className="mt-3 rounded-lg border border-green-400/30 bg-green-400/10 px-4 py-3 text-sm text-green-300">
                             {successMessage}
@@ -675,7 +692,7 @@ function AdminCalendar() {
                             {['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map((day) => (
                                 <div
                                     key={day}
-                                    className="py-3 text-center text-[10px] font-bold tracking-wider text-[#A9DCEC] sm:text-xs"
+                                    className="py-3 text-center text-[9px] font-bold tracking-wider text-[#A9DCEC]/80 sm:text-xs"
                                 >
                                     {day}
                                 </div>
@@ -685,114 +702,101 @@ function AdminCalendar() {
 
                         {/* Calendar Dates */}
                         <div className="grid grid-cols-7">
-
                             {calendarDays.map((day, index) => {
+                                const events = getCalendarEventsForDay(day);
+
+                                const isCurrentMonth =
+                                    day.getMonth() === currentDate.getMonth();
+
                                 const isToday =
-                                    day === today.getDate() &&
-                                    currentMonth === today.getMonth() &&
-                                    currentYear === today.getFullYear();
+                                    day.toDateString() === today.toDateString();
 
                                 return (
-                                    <div
+                                    <button
                                         key={index}
-                                        className="min-h-20 border-b border-r border-white/10 p-2 sm:min-h-28 sm:p-3"
+                                        type="button"
+                                        onClick={() => setSelectedCalendarDay(day)}
+                                        className={`flex min-h-[105px] w-full flex-col items-stretch justify-start border-b border-r border-white/10 p-1.5 text-left transition sm:min-h-[125px] sm:p-2.5 ${
+                                            !isCurrentMonth ? 'opacity-30' : ''
+                                        } hover:bg-white/[0.06]`}
                                     >
-                                        {day && (
-                                            <>
-                                                <span
-                                                    className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold ${
-                                                        isToday
-                                                            ? 'bg-[#A9DCEC] text-[#10283E]'
-                                                            : 'text-white'
+                                        {/* Date */}
+                                        <span
+                                            className={`flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-semibold sm:h-7 sm:w-7 sm:text-xs ${
+                                                isToday
+                                                    ? 'bg-[#A9DCEC] text-[#10283E]'
+                                                    : 'text-white'
+                                            }`}
+                                        >
+                                            {day.getDate()}
+                                        </span>
+
+                                        {/* Calendar Events */}
+                                        <div className="mt-1.5 space-y-1 sm:mt-2">
+                                            {events.slice(0, 3).map((event) => (
+                                                <div
+                                                    key={event.id}
+                                                    className={`w-full overflow-hidden rounded-md px-1 py-0.5 ${
+                                                        event.type === 'holiday'
+                                                            ? 'bg-amber-400/15'
+                                                            : event.type === 'dayoff'
+                                                            ? 'bg-rose-400/15'
+                                                            : 'bg-violet-400/15'
                                                     }`}
                                                 >
-                                                    {day}
-                                                </span>
+                                                    <div className="flex items-center justify-between gap-1">
+                                                        <p
+                                                            className={`truncate text-[8px] font-semibold sm:text-[9px] ${
+                                                                event.type === 'holiday'
+                                                                    ? 'text-amber-300'
+                                                                    : event.type === 'dayoff'
+                                                                    ? 'text-rose-300'
+                                                                    : 'text-violet-300'
+                                                            }`}
+                                                        >
+                                                            {event.name}
+                                                        </p>
 
-                                                {/* Calendar Events */}
-                                                {(() => {
-                                                    const events = getCalendarEventsForDay(day);
-                                                    const visibleEvents = events.slice(0, 3);
-                                                    const remainingEvents = events.length - 3;
+                                                        <span
+                                                            className={`shrink-0 rounded-full border px-1 py-0 text-[6px] font-bold tracking-wide ${
+                                                                event.type === 'holiday'
+                                                                    ? 'border-amber-400/30 bg-amber-400/10 text-amber-200'
+                                                                    : event.type === 'dayoff'
+                                                                    ? 'border-rose-400/30 bg-rose-400/10 text-rose-200'
+                                                                    : 'border-violet-400/30 bg-violet-400/10 text-violet-200'
+                                                            }`}
+                                                        >
+                                                            {event.label}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            ))}
 
-                                                    return (
-                                                        <div className="mt-2 space-y-1">
-                                                            {visibleEvents.map((event) => (
-                                                                <button
-                                                                    type="button"
-                                                                    key={event.id}
-                                                                    onClick={() => setSelectedCalendarDay(day)}
-                                                                    className={`w-full rounded-md px-1.5 py-1 text-left transition hover:brightness-125 ${
-                                                                        event.type === 'holiday'
-                                                                            ? 'bg-amber-400/15'
-                                                                            : event.type === 'dayoff'
-                                                                            ? 'bg-rose-400/15'
-                                                                            : 'bg-violet-400/15'
-                                                                    }`}
-                                                                >
-                                                                    <div className="flex items-center justify-between gap-1">
-                                                                        <p
-                                                                            className={`truncate text-[9px] font-semibold sm:text-[10px] ${
-                                                                                event.type === 'holiday'
-                                                                                    ? 'text-amber-300'
-                                                                                    : event.type === 'dayoff'
-                                                                                    ? 'text-rose-300'
-                                                                                    : 'text-violet-300'
-                                                                            }`}
-                                                                        >
-                                                                            {event.name}
-                                                                        </p>
+                                            {events.length > 3 && (
+                                                <div
+                                                    className="flex w-full items-center gap-1 rounded-md px-1.5 py-1 text-left text-[10px] font-semibold text-[#A9DCEC] transition hover:bg-white/10"
+                                                >
+                                                    <span>+{events.length - 3} more</span>
 
-                                                                        <span
-                                                                            className={`shrink-0 rounded-full border px-1.5 py-0.5 text-[7px] font-bold tracking-wide ${
-                                                                                event.type === 'holiday'
-                                                                                    ? 'border-amber-400/30 bg-amber-400/10 text-amber-200'
-                                                                                    : event.type === 'dayoff'
-                                                                                    ? 'border-rose-400/30 bg-rose-400/10 text-rose-200'
-                                                                                    : 'border-violet-400/30 bg-violet-400/10 text-violet-200'
-                                                                            }`}
-                                                                        >
-                                                                            {event.label}
-                                                                        </span>
-                                                                    </div>
-                                                                </button>
-                                                            ))}
-
-                                                            {remainingEvents > 0 && (
-                                                                <button
-                                                                    type="button"
-                                                                    onClick={() => setSelectedCalendarDay(day)}
-                                                                    className="flex w-full items-center gap-1 rounded-md px-1.5 py-1 text-left text-[10px] font-semibold text-[#A9DCEC] transition hover:bg-white/10"
-                                                                >
-                                                                    <span>+{remainingEvents} more</span>
-
-                                                                    {events.slice(3).map((event) => (
-                                                                        <span
-                                                                            key={event.id}
-                                                                            className={`h-2 w-2 shrink-0 rounded-full ${
-                                                                                event.type === 'holiday'
-                                                                                    ? 'bg-amber-400'
-                                                                                    : event.type === 'dayoff'
-                                                                                    ? 'bg-rose-400'
-                                                                                    : 'bg-violet-400'
-                                                                            }`}
-                                                                        />
-                                                                    ))}
-                                                                </button>
-                                                            )}
-                                                        </div>
-                                                    );
-                                                })()}
-                                        
-                                            </>
-                
-                                        )}
-                                    </div>
+                                                    {events.slice(3).map((event) => (
+                                                        <span
+                                                            key={event.id}
+                                                            className={`h-2 w-2 shrink-0 rounded-full ${
+                                                                event.type === 'holiday'
+                                                                    ? 'bg-amber-400'
+                                                                    : event.type === 'dayoff'
+                                                                    ? 'bg-rose-400'
+                                                                    : 'bg-violet-400'
+                                                            }`}
+                                                        />
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </div>
+                                    </button>
                                 );
                             })}
-
                         </div>
-
                     </div>
 
                     {/* Calendar Legend */}
@@ -819,11 +823,11 @@ function AdminCalendar() {
                     </div>
 
                     {/* Employee Schedule Management */}
-                    <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.06] p-5 shadow-xl backdrop-blur-xl">
+                    <div className="tymly-glass-card mt-6 !p-5">
 
                         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                             <div>
-                                <h2 className="text-lg font-bold text-white">
+                                <h2 className="tymly-dashboard-section-title">
                                     Employee Work Schedules
                                 </h2>
 
@@ -843,7 +847,7 @@ function AdminCalendar() {
                         </div>
 
                         {employees.length === 0 ? (
-                            <p className="rounded-xl bg-white/5 px-4 py-6 text-center text-sm text-slate-400">
+                            <p className="tymly-dashboard-message">
                                 No active employees found.
                             </p>
                         ) : (
@@ -855,7 +859,7 @@ function AdminCalendar() {
                                     return (
                                         <div
                                             key={employee.employee_id}
-                                            className="overflow-hidden rounded-xl border border-white/10 bg-white/[0.04]"
+                                            className="tymly-shift-history-card overflow-hidden !p-0"
                                         >
                                             {/* Employee Header */}
                                             <button
@@ -865,36 +869,48 @@ function AdminCalendar() {
                                                         isExpanded ? null : employee.employee_id
                                                     )
                                                 }
-                                                className="flex w-full items-center justify-between gap-3 p-4 text-left transition hover:bg-white/[0.06]"
+                                                className="flex w-full items-center justify-between gap-3 p-4 text-left transition hover:bg-white/10"
                                             >
                                                 <div>
-                                                    <p className="font-semibold text-white">
+                                                    <p className="tymly-dashboard-section-title !text-sm">
                                                         {employee.first_name} {employee.last_name}
                                                     </p>
 
-                                                    <p className="mt-1 text-xs text-slate-400">
+                                                    <p className="tymly-stat-card-label mt-1 !text-xs">
                                                         {employee.employee_code} · {employee.department}
                                                     </p>
                                                 </div>
 
-                                                <span className="text-lg text-[#A9DCEC]">
+                                                <span className="text-base font-semibold text-[#A9DCEC]">
                                                     {isExpanded ? '⌃' : '⌄'}
                                                 </span>
                                             </button>
 
                                             {/* Weekly Schedule */}
                                             {isExpanded && (
-                                                <div className="space-y-3 border-t border-white/10 p-4">
-                                                    <p className="text-xs font-bold tracking-wider text-[#A9DCEC]">
-                                                        WEEKLY WORK SCHEDULE
+                                                <div className="border-t border-white/10 p-4">
+                                                <div className="mb-4">
+                                                    <p className="text-xs font-bold tracking-[0.2em] text-[#A9DCEC]">
+                                                        EMPLOYEE SCHEDULE
                                                     </p>
+
+                                                    <h3 className="mt-2 text-base font-semibold text-white">
+                                                        Weekly Work Schedule
+                                                    </h3>
+
+                                                    <p className="mt-1 text-xs text-[#C8D9E6]">
+                                                        Manage working days and days off for this employee.
+                                                    </p>
+                                                </div>
+
+                                                <div className="space-y-3">
 
                                                     {getEmployeeWeeklySchedule(employee.employee_id).map((day) => (
                                                         <div
                                                             key={day.dayOfWeek}
-                                                            className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/[0.04] p-3"
+                                                                className="tymly-glass-card !flex items-center justify-between gap-3 !rounded-xl !p-3"
                                                         >
-                                                            <div>
+                                                            <div className="min-w-0 flex-1">
                                                                 <p className="text-sm font-semibold text-white">
                                                                     {day.dayName}
                                                                 </p>
@@ -932,12 +948,14 @@ function AdminCalendar() {
                                                                         setShowScheduleModal(true);
                                                                     }
                                                                 }}
-                                                                className="rounded-lg border border-[#A9DCEC]/30 bg-[#A9DCEC]/10 px-4 py-2 text-xs font-semibold text-[#A9DCEC] transition hover:bg-[#A9DCEC]/20"
+                                                                className="ml-auto shrink-0 whitespace-nowrap rounded-lg border border-[#A9DCEC]/20 bg-[#A9DCEC]/10 px-3 py-2 text-xs font-medium text-[#A9DCEC] transition hover:bg-[#A9DCEC]/20"
                                                             >
                                                                 {day.schedule ? 'Edit' : 'Set Schedule'}
                                                             </button>
                                                         </div>
                                                     ))}
+                                                </div>
+
                                                 </div>
                                             )}
                                         </div>
@@ -953,7 +971,7 @@ function AdminCalendar() {
                             className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
                             onClick={() => setSelectedCalendarDay(null)}
                         >
-                            <div 
+                            <div
                                 className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/25 bg-gradient-to-br from-[#17445D] to-[#10283E] p-6 shadow-2xl sm:p-8"
                                 onClick={(event) => event.stopPropagation()}
                             >
@@ -964,11 +982,7 @@ function AdminCalendar() {
                                         </p>
 
                                         <h3 className="mt-1 text-lg font-bold text-white">
-                                            {new Date(
-                                                currentYear,
-                                                currentMonth,
-                                                selectedCalendarDay
-                                            ).toLocaleDateString('en-US', {
+                                            {selectedCalendarDay.toLocaleDateString('en-US', {
                                                 weekday: 'long',
                                                 month: 'long',
                                                 day: 'numeric',
@@ -987,30 +1001,56 @@ function AdminCalendar() {
                                 </div>
 
                                 <div className="mt-5 max-h-80 space-y-2 overflow-y-auto">
-                                    {getCalendarEventsForDay(selectedCalendarDay).map((event) => (
-                                        <div
-                                            key={event.id}
-                                            className={`rounded-lg px-3 py-3 ${
-                                                event.type === 'holiday'
-                                                    ? 'bg-amber-400/15'
-                                                    : event.type === 'dayoff'
-                                                    ? 'bg-rose-400/15'
-                                                    : 'bg-violet-400/15'
-                                            }`}
-                                        >
-                                            <div className="flex items-center justify-between gap-2">
-                                                <p className="truncate text-sm font-semibold text-white">
-                                                    {event.name}
-                                                </p>
+                                    {getCalendarEventsForDay(selectedCalendarDay).length === 0 ? (
+                                        <p className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-6 text-center text-sm text-white/50">
+                                            No calendar events for this date.
+                                        </p>
+                                    ) : (
+                                        getCalendarEventsForDay(selectedCalendarDay).map((event) => (
+                                            <div
+                                                key={event.id}
+                                                className={`rounded-xl border p-4 ${
+                                                    event.type === 'holiday'
+                                                        ? 'border-amber-400/20 bg-amber-400/10'
+                                                        : event.type === 'dayoff'
+                                                        ? 'border-rose-400/20 bg-rose-400/10'
+                                                        : 'border-violet-400/20 bg-violet-400/10'
+                                                }`}
+                                            >
+                                                <div className="flex items-center justify-between gap-3">
+                                                    <div className="min-w-0">
+                                                        <p className="truncate text-sm font-semibold text-white">
+                                                            {event.name}
+                                                        </p>
 
-                                                <div className="flex shrink-0 items-center gap-2">
-                                                    
+                                                        <p className="mt-1 text-xs text-white/50">
+                                                            {event.type === 'holiday'
+                                                                ? 'Holiday'
+                                                                : event.type === 'dayoff'
+                                                                ? 'Employee Day Off'
+                                                                : 'Approved Annual Leave'}
+                                                        </p>
+                                                    </div>
+
+                                                    <span
+                                                        className={`shrink-0 rounded-full px-2.5 py-1 text-[9px] font-bold ${
+                                                            event.type === 'holiday'
+                                                                ? 'bg-amber-400/15 text-amber-300'
+                                                                : event.type === 'dayoff'
+                                                                ? 'bg-rose-400/15 text-rose-300'
+                                                                : 'bg-violet-400/15 text-violet-300'
+                                                        }`}
+                                                    >
+                                                        {event.label}
+                                                    </span>
+                                                </div>
+
                                                 {event.type === 'holiday' && (
-                                                    <div className="flex items-center gap-2">
+                                                    <div className="mt-3 flex justify-end gap-2 border-t border-white/10 pt-3">
                                                         <button
                                                             type="button"
                                                             onClick={() => openEditHolidayModal(event.holidayData)}
-                                                            className="rounded-lg border border-amber-400/30 bg-amber-400/10 px-2 py-1 text-[10px] font-semibold text-amber-200 transition hover:bg-amber-400/20"
+                                                            className="rounded-lg border border-[#A9DCEC]/30 bg-[#A9DCEC]/10 px-3 py-1.5 text-xs font-semibold text-[#A9DCEC] transition hover:bg-[#A9DCEC]/20"
                                                         >
                                                             Edit
                                                         </button>
@@ -1018,39 +1058,92 @@ function AdminCalendar() {
                                                         <button
                                                             type="button"
                                                             onClick={() => handleDeleteHoliday(event.holidayData)}
-                                                            disabled={savingSchedule}
-                                                            className="rounded-lg border border-red-400/30 bg-red-400/10 px-2 py-1 text-[10px] font-semibold text-red-300 transition hover:bg-red-400/20 disabled:opacity-50"
+                                                            className="rounded-lg border border-rose-400/30 bg-rose-400/10 px-3 py-1.5 text-xs font-semibold text-rose-300 transition hover:bg-rose-400/20"
                                                         >
                                                             Delete
                                                         </button>
                                                     </div>
                                                 )}
-
-
-                                                    <span
-                                                        className={`shrink-0 rounded-full border px-2 py-1 text-[9px] font-bold ${
-                                                            event.type === 'holiday'
-                                                                ? 'border-amber-400/30 text-amber-200'
-                                                                : event.type === 'dayoff'
-                                                                ? 'border-rose-400/30 text-rose-200'
-                                                                : 'border-violet-400/30 text-violet-200'
-                                                        }`}
-                                                    >
-                                                        {event.label}
-                                                    </span>
-                                                </div>
                                             </div>
-                                        </div>
-                                    ))}
+                                        ))
+                                    )}
                                 </div>
 
-                                <button
-                                    type="button"
-                                    onClick={() => setSelectedCalendarDay(null)}
-                                    className="mt-5 w-full rounded-xl bg-[#A9DCEC] py-2.5 text-sm font-bold text-[#10283E] transition hover:bg-[#C5EAF5]"
-                                >
-                                    Close
-                                </button>
+                                {/* Modal Actions */}
+                                <div className="mt-6 flex justify-end">
+
+                                    <button
+                                        type="button"
+                                        onClick={() => setSelectedCalendarDay(null)}
+                                        className="rounded-xl border border-[#A9DCEC]/30 bg-gradient-to-r from-[#A9DCEC] to-[#E8FAFF] px-5 py-2.5 text-sm font-semibold text-[#10283E] shadow-sm transition hover:brightness-105"
+                                    >
+                                        Close
+                                    </button>
+
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Delete Holiday Confirmation Modal */}
+                    {holidayToDelete && (
+                        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 p-4">
+                            <div className="w-full max-w-md rounded-2xl border border-white/25 bg-gradient-to-br from-[#17445D] to-[#10283E] p-6 shadow-2xl sm:p-7">
+
+                                {/* Confirmation Icon */}
+                                <div className="text-center">
+                                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-red-400/30 bg-red-400/10">
+                                        <span className="text-2xl font-bold text-red-300">
+                                            !
+                                        </span>
+                                    </div>
+
+                                    <h2 className="mt-4 text-xl font-bold text-white">
+                                        Confirm Holiday Deletion
+                                    </h2>
+
+                                    <p className="mt-2 text-sm leading-relaxed text-[#C8D9E6]">
+                                        Are you sure you want to delete{' '}
+                                        <span className="font-semibold text-white">
+                                            {holidayToDelete.holiday_name}
+                                        </span>?
+                                    </p>
+
+                                    <p className="mt-2 text-xs text-[#A9DCEC]/70">
+                                        This action cannot be undone.
+                                    </p>
+
+                                    {formError && (
+                                        <p className="mt-4 rounded-xl border border-red-400/20 bg-red-400/10 p-3 text-sm text-red-300">
+                                            {formError}
+                                        </p>
+                                    )}
+                                </div>
+
+                                {/* Confirmation Actions */}
+                                <div className="mt-7 flex flex-wrap justify-center gap-3">
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            if (savingSchedule) return;
+                                            setHolidayToDelete(null);
+                                            setFormError('');
+                                        }}
+                                        disabled={savingSchedule}
+                                        className="rounded-xl border border-[#A9DCEC]/30 bg-gradient-to-r from-[#A9DCEC] to-[#E8FAFF] px-5 py-2.5 text-sm font-semibold text-[#10283E] shadow-sm transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50"
+                                    >
+                                        Cancel
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        onClick={confirmDeleteHoliday}
+                                        disabled={savingSchedule}
+                                        className="rounded-xl border border-red-400/30 bg-red-500/15 px-5 py-2.5 text-sm font-semibold text-red-300 transition hover:bg-red-500/25 disabled:cursor-not-allowed disabled:opacity-50"
+                                    >
+                                        {savingSchedule ? 'Deleting...' : 'Yes, Delete'}
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     )}
@@ -1062,142 +1155,165 @@ function AdminCalendar() {
                             onClick={() => setShowScheduleModal(false)}
                         >
                             <div
-                                className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-white/25 bg-gradient-to-br from-[#17445D] to-[#10283E] p-6 shadow-2xl sm:p-8"
+                                className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/25 bg-gradient-to-br from-[#17445D] to-[#10283E] p-6 shadow-2xl sm:p-8"
                                 onClick={(e) => e.stopPropagation()}
                             >
-                                <div className="mb-6 flex items-center justify-between">
+                                {/* Modal Header */}
+                                <div className="mb-7 flex items-start justify-between gap-4">
                                     <div>
-                                        <p className="text-[10px] font-bold tracking-widest text-[#A9DCEC]">
+                                        <p className="text-xs font-bold tracking-[0.2em] text-[#A9DCEC]">
                                             SCHEDULE MANAGEMENT
                                         </p>
 
-                                        <h3 className="mt-1 text-xl font-bold text-white">
+                                        <h2 className="mt-2 text-2xl font-bold text-white">
                                             {editingSchedule ? 'Edit Work Schedule' : 'Add Work Schedule'}
-                                        </h3>
+                                        </h2>
+
+                                        <p className="mt-1 text-sm text-[#C8D9E6]">
+                                            Manage employee working days and hours.
+                                        </p>
                                     </div>
 
                                     <button
                                         type="button"
                                         onClick={() => setShowScheduleModal(false)}
-                                        className="rounded-lg px-3 py-2 text-white/70 hover:bg-white/10 hover:text-white"
+                                        className="rounded-lg border border-[#A9DCEC]/20 bg-[#A9DCEC]/10 px-3 py-2 text-xl text-[#DDF7FF] transition hover:bg-[#A9DCEC]/20 hover:text-white"
+                                        aria-label="Close schedule modal"
                                     >
-                                        ✕
+                                        ×
                                     </button>
                                 </div>
 
                                 <form onSubmit={handleSaveSchedule} className="space-y-4">
 
-                                    {/* Employee */}
+                                    {/* Employee Information */}
                                     <div>
-                                        <label className="mb-2 block text-sm font-medium text-white">
-                                            Employee
-                                        </label>
+                                        <h3 className="text-base font-semibold text-white">
+                                            Employee Information
+                                        </h3>
 
-                                        <select
-                                            name="employee_id"
-                                            value={scheduleForm.employee_id}
-                                            onChange={handleScheduleFormChange}
-                                            required
-                                            className="w-full rounded-xl border border-white/20 bg-[#10283E] px-4 py-3 text-sm text-white outline-none focus:border-[#A9DCEC]"
-                                        >
-                                            <option value="">Select Employee</option>
+                                        <div className="mt-3 rounded-xl border border-white/10 bg-white/[0.04] p-4">
+                                            <label className="mb-2 block text-sm font-medium text-[#A9DCEC]">
+                                                Employee
+                                            </label>
 
-                                            {employees.map((employee) => (
-                                                <option
-                                                    key={employee.employee_id}
-                                                    value={employee.employee_id}
-                                                >
-                                                    {employee.employee_code} - {employee.first_name} {employee.last_name}
-                                                </option>
-                                            ))}
-                                        </select>
-                                    </div>
+                                            <select
+                                                name="employee_id"
+                                                value={scheduleForm.employee_id}
+                                                onChange={handleScheduleFormChange}
+                                                required
+                                                className="tymly-select w-full"
+                                            >
+                                                <option value="">Select Employee</option>
 
-                                    {/* Day of Week */}
-                                    <div>
-                                        <label className="mb-2 block text-sm font-medium text-white">
-                                            Day of Week
-                                        </label>
+                                                {employees.map((employee) => (
+                                                    <option
+                                                        key={employee.employee_id}
+                                                        value={employee.employee_id}
+                                                    >
+                                                        {employee.employee_code} - {employee.first_name} {employee.last_name}
+                                                    </option>
+                                                ))}
+                                            </select>
 
-                                        <select
-                                            name="day_of_week"
-                                            value={scheduleForm.day_of_week}
-                                            onChange={handleScheduleFormChange}
-                                            required
-                                            className="w-full rounded-xl border border-white/20 bg-[#10283E] px-4 py-3 text-sm text-white outline-none focus:border-[#A9DCEC]"
-                                        >
-                                            <option value="1">Monday</option>
-                                            <option value="2">Tuesday</option>
-                                            <option value="3">Wednesday</option>
-                                            <option value="4">Thursday</option>
-                                            <option value="5">Friday</option>
-                                            <option value="6">Saturday</option>
-                                            <option value="7">Sunday</option>
-                                        </select>
+                                            <label className="mb-2 mt-4 block text-sm font-medium text-[#A9DCEC]">
+                                                Day of Week
+                                            </label>
+
+                                            <select
+                                                name="day_of_week"
+                                                value={scheduleForm.day_of_week}
+                                                onChange={handleScheduleFormChange}
+                                                required
+                                                className="tymly-select w-full"
+                                            >
+                                                <option value="1">Monday</option>
+                                                <option value="2">Tuesday</option>
+                                                <option value="3">Wednesday</option>
+                                                <option value="4">Thursday</option>
+                                                <option value="5">Friday</option>
+                                                <option value="6">Saturday</option>
+                                                <option value="7">Sunday</option>
+                                            </select>
+                                        </div>
                                     </div>
 
                                     {/* Working Hours */}
-                                    <div className="grid grid-cols-2 gap-3">
-                                        <div>
-                                            <label className="mb-2 block text-sm font-medium text-white">
-                                                Start Time
-                                            </label>
+                                    <div>
+                                        <h3 className="text-base font-semibold text-white">
+                                            Working Hours
+                                        </h3>
 
-                                            <input
-                                                type="time"
-                                                name="start_time"
-                                                value={scheduleForm.start_time}
-                                                onChange={handleScheduleFormChange}
-                                                required
-                                                className="w-full rounded-xl border border-white/20 bg-[#10283E] px-3 py-3 text-sm text-white outline-none focus:border-[#A9DCEC]"
-                                            />
-                                        </div>
+                                        <div className="mt-3 grid grid-cols-2 gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-4">
+                                            <div>
+                                                <label className="mb-2 block text-xs text-[#A9DCEC]">
+                                                    Start Time
+                                                </label>
 
-                                        <div>
-                                            <label className="mb-2 block text-sm font-medium text-white">
-                                                End Time
-                                            </label>
+                                                <input
+                                                    type="time"
+                                                    name="start_time"
+                                                    value={scheduleForm.start_time}
+                                                    onChange={handleScheduleFormChange}
+                                                    required
+                                                    className="tymly-input w-full"
+                                                />
+                                            </div>
 
-                                            <input
-                                                type="time"
-                                                name="end_time"
-                                                value={scheduleForm.end_time}
-                                                onChange={handleScheduleFormChange}
-                                                required
-                                                className="w-full rounded-xl border border-white/20 bg-[#10283E] px-3 py-3 text-sm text-white outline-none focus:border-[#A9DCEC]"
-                                            />
+                                            <div>
+                                                <label className="mb-2 block text-xs text-[#A9DCEC]">
+                                                    End Time
+                                                </label>
+
+                                                <input
+                                                    type="time"
+                                                    name="end_time"
+                                                    value={scheduleForm.end_time}
+                                                    onChange={handleScheduleFormChange}
+                                                    required
+                                                    className="tymly-input w-full"
+                                                />
+                                            </div>
                                         </div>
                                     </div>
 
                                     {/* Effective Dates */}
                                     <div>
-                                        <label className="mb-2 block text-sm font-medium text-white">
-                                            Effective From
-                                        </label>
+                                        <h3 className="text-base font-semibold text-white">
+                                            Effective Dates
+                                        </h3>
 
-                                        <input
-                                            type="date"
-                                            name="effective_from"
-                                            value={scheduleForm.effective_from}
-                                            onChange={handleScheduleFormChange}
-                                            required
-                                            className="w-full rounded-xl border border-white/20 bg-[#10283E] px-4 py-3 text-sm text-white outline-none focus:border-[#A9DCEC]"
-                                        />
-                                    </div>
+                                        <div className="mt-3 space-y-4 rounded-xl border border-white/10 bg-white/[0.04] p-4">
+                                            <div>
+                                                <label className="mb-2 block text-xs text-[#A9DCEC]">
+                                                    Effective From
+                                                </label>
 
-                                    <div>
-                                        <label className="mb-2 block text-sm font-medium text-white">
-                                            Effective Until <span className="text-white/50">(Optional)</span>
-                                        </label>
+                                                <input
+                                                    type="date"
+                                                    name="effective_from"
+                                                    value={scheduleForm.effective_from}
+                                                    onChange={handleScheduleFormChange}
+                                                    required
+                                                    className="tymly-input w-full"
+                                                />
+                                            </div>
 
-                                        <input
-                                            type="date"
-                                            name="effective_until"
-                                            value={scheduleForm.effective_until}
-                                            onChange={handleScheduleFormChange}
-                                            min={scheduleForm.effective_from || undefined}
-                                            className="w-full rounded-xl border border-white/20 bg-[#10283E] px-4 py-3 text-sm text-white outline-none focus:border-[#A9DCEC]"
-                                        />
+                                            <div>
+                                                <label className="mb-2 block text-xs text-[#A9DCEC]">
+                                                    Effective Until <span className="text-white/50">(Optional)</span>
+                                                </label>
+
+                                                <input
+                                                    type="date"
+                                                    name="effective_until"
+                                                    value={scheduleForm.effective_until}
+                                                    onChange={handleScheduleFormChange}
+                                                    min={scheduleForm.effective_from || undefined}
+                                                    className="tymly-input w-full"
+                                                />
+                                            </div>
+                                        </div>
                                     </div>
 
                                     {/* Error Message */}
@@ -1207,12 +1323,13 @@ function AdminCalendar() {
                                         </div>
                                     )}
 
-                                    {/* Buttons */}
-                                    <div className="flex gap-3 pt-2">
+                                    {/* Modal Actions */}
+                                    <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
                                         <button
                                             type="button"
                                             onClick={() => setShowScheduleModal(false)}
-                                            className="flex-1 rounded-xl border border-white/20 bg-white/10 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+                                            disabled={savingSchedule}
+                                            className="rounded-xl border border-[#A9DCEC]/50 bg-[#A9DCEC]/20 px-4 py-2 text-sm font-semibold text-[#DDF7FF] shadow-sm transition hover:bg-[#A9DCEC]/30 disabled:cursor-not-allowed disabled:opacity-50"
                                         >
                                             Cancel
                                         </button>
@@ -1220,7 +1337,7 @@ function AdminCalendar() {
                                         <button
                                             type="submit"
                                             disabled={savingSchedule}
-                                            className="flex-1 rounded-xl bg-[#A9DCEC] py-3 text-sm font-bold text-[#10283E] transition hover:bg-[#C5EAF5] disabled:cursor-not-allowed disabled:opacity-50"
+                                            className="whitespace-nowrap rounded-lg border border-[#A9DCEC]/30 bg-gradient-to-r from-[#A9DCEC] to-[#E8FAFF] px-5 py-2.5 text-sm font-semibold text-[#10283E] shadow-sm transition disabled:cursor-not-allowed disabled:opacity-50"
                                         >
                                             {savingSchedule
                                                 ? 'Saving...'
@@ -1233,7 +1350,6 @@ function AdminCalendar() {
                             </div>
                         </div>
                     )}
-
 
                     {/* Add / Edit Holiday Modal */}
                     {showHolidayModal && (
@@ -1365,12 +1481,14 @@ function AdminCalendar() {
                                         </div>
                                     )}
 
-                                    {/* Buttons */}
-                                    <div className="flex gap-3 pt-2">
+                                    {/* Modal Actions */}
+                                    <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+
                                         <button
                                             type="button"
                                             onClick={() => setShowHolidayModal(false)}
-                                            className="flex-1 rounded-xl border border-white/20 bg-white/10 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+                                            disabled={savingSchedule}
+                                            className="rounded-xl border border-[#A9DCEC]/50 bg-[#A9DCEC]/20 px-4 py-2 text-sm font-semibold text-[#DDF7FF] shadow-sm transition hover:bg-[#A9DCEC]/30"
                                         >
                                             Cancel
                                         </button>
@@ -1378,7 +1496,7 @@ function AdminCalendar() {
                                         <button
                                             type="submit"
                                             disabled={savingSchedule}
-                                            className="flex-1 rounded-xl bg-[#A9DCEC] py-3 text-sm font-bold text-[#10283E] transition hover:bg-[#C5EAF5] disabled:cursor-not-allowed disabled:opacity-50"
+                                            className="rounded-xl border border-[#A9DCEC]/30 bg-gradient-to-r from-[#A9DCEC] to-[#E8FAFF] px-5 py-2.5 text-sm font-semibold text-[#10283E] shadow-sm transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50"
                                         >
                                             {savingSchedule
                                                 ? 'Saving...'
@@ -1386,11 +1504,17 @@ function AdminCalendar() {
                                                 ? 'Update Holiday'
                                                 : 'Save Holiday'}
                                         </button>
+
                                     </div>
                                 </form>
                             </div>
                         </div>
                     )}
+
+                    {/* Footer */}
+                    <footer className="tymly-dashboard-footer mt-9">
+                    TYMLY · Time. People. Payroll.
+                    </footer>
 
                 </div>
             </main>

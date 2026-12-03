@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import DashboardSidebar from '../components/DashboardSidebar';
 import DashboardBackground from '../components/DashboardBackground';
+import TymlyLogo from '../components/TymlyLogo';
+import { Link } from 'react-router-dom';
+import { CalendarDays } from 'lucide-react';
 
 function StaffDashboard() {
 
@@ -11,6 +14,107 @@ function StaffDashboard() {
     const [attendanceMessage, setAttendanceMessage] = useState('');
     const [attendanceError, setAttendanceError] = useState('');
     const [currentTime, setCurrentTime] = useState(new Date());
+
+    const [payrollRecords, setPayrollRecords] = useState([]);
+    const [payrollLoading, setPayrollLoading] = useState(true);
+
+    const [schedules, setSchedules] = useState([]);
+    const [holidays, setHolidays] = useState([]);
+    const [approvedLeaves, setApprovedLeaves] = useState([]);
+    const [calendarLoading, setCalendarLoading] = useState(true);
+
+    const [leaveRequests, setLeaveRequests] = useState([]);
+    const [leaveLoading, setLeaveLoading] = useState(true);
+
+    useEffect(() => {
+      const fetchPayroll = async () => {
+          try {
+              const response = await fetch('http://localhost:5001/api/staff/payroll', {
+                  headers: {
+                      Authorization: `Bearer ${localStorage.getItem('token')}`
+                  }
+              });
+
+              const data = await response.json();
+
+              if (!response.ok) {
+                  throw new Error(data.message || 'Unable to retrieve payroll records.');
+              }
+
+              setPayrollRecords(data.data || []);
+          } catch (error) {
+              console.error('Payroll fetch error:', error);
+          } finally {
+              setPayrollLoading(false);
+          }
+      };
+
+      fetchPayroll();
+    }, []);
+
+    useEffect(() => {
+      const fetchCalendarData = async () => {
+          try {
+              const token = localStorage.getItem('token');
+
+              const headers = {
+                  Authorization: `Bearer ${token}`
+              };
+
+              const [scheduleRes, holidayRes, leaveRes] = await Promise.all([
+                  fetch('http://localhost:5001/api/staff/schedule', { headers }),
+                  fetch('http://localhost:5001/api/staff/holidays', { headers }),
+                  fetch('http://localhost:5001/api/staff/approved-leaves', { headers })
+              ]);
+
+              if (!scheduleRes.ok || !holidayRes.ok || !leaveRes.ok) {
+                  throw new Error('Unable to retrieve calendar information.');
+              }
+
+              const scheduleData = await scheduleRes.json();
+              const holidayData = await holidayRes.json();
+              const leaveData = await leaveRes.json();
+
+              setSchedules(scheduleData.data || []);
+              setHolidays(holidayData.data || []);
+              setApprovedLeaves(leaveData.data || []);
+
+          } catch (error) {
+              console.error('Calendar preview error:', error);
+          } finally {
+              setCalendarLoading(false);
+          }
+      };
+
+      fetchCalendarData();
+    }, []);
+
+    useEffect(() => {
+      const fetchLeaveRequests = async () => {
+          try {
+              const response = await fetch('http://localhost:5001/api/leave', {
+                  headers: {
+                      Authorization: `Bearer ${localStorage.getItem('token')}`
+                  }
+              });
+
+              const result = await response.json();
+
+              if (!response.ok) {
+                  throw new Error(result.message || 'Unable to load leave requests.');
+              }
+
+              setLeaveRequests(result || []);
+
+          } catch (error) {
+              console.error('Leave requests fetch error:', error);
+          } finally {
+              setLeaveLoading(false);
+          }
+      };
+
+      fetchLeaveRequests();
+    }, []);
 
     const liveHoursWorked = (() => {
       if (!attendance?.time_in) return 0;
@@ -136,216 +240,300 @@ function StaffDashboard() {
       }
     };
 
-  const glassCard =
-    "group relative overflow-hidden rounded-2xl border border-white/20 bg-gradient-to-br from-white/[0.16] via-white/[0.09] to-white/[0.04] p-5 shadow-[0_12px_35px_rgba(3,15,27,0.20),inset_0_1px_0_rgba(255,255,255,0.20)] backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 hover:border-[#A9DCEC]/50 hover:bg-white/[0.16] hover:shadow-[0_18px_40px_rgba(3,15,27,0.30),0_0_20px_rgba(169,220,236,0.10),inset_0_1px_0_rgba(255,255,255,0.25)]";
+    const latestPayroll = payrollRecords.reduce((latest, record) => {
+      if (!latest) return record;
 
-  const iconBox =
-    "mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#A9DCEC]/30 bg-gradient-to-br from-[#A9DCEC]/25 to-[#397C98]/20 text-[#C8F1FF] shadow-[0_0_18px_rgba(169,220,236,0.16),inset_0_1px_0_rgba(255,255,255,0.20)] transition-all duration-300 group-hover:border-[#A9DCEC]/70 group-hover:bg-[#A9DCEC]/25 group-hover:shadow-[0_0_25px_rgba(169,220,236,0.35)]";
+      return new Date(record.period_end) > new Date(latest.period_end)
+          ? record
+          : latest;
+    }, null);
+
+    const totalLeaveRequests = leaveRequests.length;
+
+    const pendingLeaveRequests = leaveRequests.filter(
+        (request) => request.status === 'Pending'
+    ).length;
+
+    const approvedLeaveRequests = leaveRequests.filter(
+        (request) => request.status === 'Approved'
+    ).length;
+
+    const getCalendarDateString = (date) => {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+
+      return `${year}-${month}-${day}`;
+    };
+
+    const formatCalendarDate = (dateString) => {
+      if (!dateString) return 'No date available';
+
+      const [year, month, day] = dateString.slice(0, 10).split('-');
+
+      return new Date(Number(year), Number(month) - 1, Number(day))
+        .toLocaleDateString('en-PH', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        });
+    };
+
+    const todayString = getCalendarDateString(new Date());
+
+    const nextHoliday = holidays
+      .filter((holiday) => holiday.holiday_date?.slice(0, 10) >= todayString)
+      .sort((a, b) => a.holiday_date.localeCompare(b.holiday_date))[0] || null;
+
+    const nextApprovedLeave = approvedLeaves
+      .filter((leave) => leave.end_date?.slice(0, 10) >= todayString)
+      .sort((a, b) => a.start_date.localeCompare(b.start_date))[0] || null;
+
+    const nextDayOff = (() => {
+      if (schedules.length === 0) return null;
+
+      for (let offset = 0; offset <= 90; offset++) {
+        const date = new Date();
+        date.setHours(0, 0, 0, 0);
+        date.setDate(date.getDate() + offset);
+
+        const dateString = getCalendarDateString(date);
+        const scheduleDay = date.getDay() === 0 ? 7 : date.getDay();
+
+        const activeSchedules = schedules.filter((schedule) => {
+          const effectiveFrom = schedule.effective_from?.slice(0, 10);
+          const effectiveUntil = schedule.effective_until?.slice(0, 10);
+
+          return (!effectiveFrom || dateString >= effectiveFrom) &&
+            (!effectiveUntil || dateString <= effectiveUntil);
+        });
+
+        const isScheduledWorkday = activeSchedules.some(
+          (schedule) => Number(schedule.day_of_week) === scheduleDay
+        );
+
+        if (activeSchedules.length > 0 && !isScheduledWorkday) {
+          return dateString;
+        }
+      }
+
+      return null;
+    })();
+
+    const formatPayrollCurrency = (amount) =>
+      new Intl.NumberFormat('en-PH', {
+          style: 'currency',
+          currency: 'PHP'
+      }).format(Number(amount || 0));
+
+    const formatPayrollDate = (dateString) =>
+      new Date(dateString).toLocaleDateString('en-PH', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+          timeZone: 'UTC'
+      });
 
   return (
-    <div className="relative flex min-h-screen bg-[#10283E]">
+    <div className="tymly-page">
 
       <DashboardBackground />
 
       <DashboardSidebar role="staff" />
 
-      <main className="relative z-10 min-h-screen min-w-0 flex-1 px-4 py-8 sm:px-8">
-        <div className="mx-auto max-w-7xl">
+      <main className="tymly-main">
+        <div className="tymly-page-container">
 
           {/* Header */}
-          <header className="mb-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/25 bg-gradient-to-r from-white/[0.13] to-white/[0.05] px-5 py-4 shadow-[0_12px_35px_rgba(3,15,27,0.20),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-2xl">
+          <header className="tymly-header">
 
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#A9DCEC]/30 bg-[#A9DCEC]/10 shadow-[0_0_18px_rgba(169,220,236,0.12)]">
-                <svg width="29" height="29" viewBox="0 0 64 64" fill="#A9DCEC" shapeRendering="crispEdges">
-                  <rect x="9" y="4" width="46" height="6" />
-                  <rect x="13" y="10" width="38" height="5" />
-                  <rect x="13" y="15" width="5" height="12" />
-                  <rect x="46" y="15" width="5" height="12" />
-                  <rect x="22" y="20" width="5" height="5" />
-                  <rect x="37" y="20" width="5" height="5" />
-                  <rect x="27" y="25" width="5" height="5" />
-                  <rect x="32" y="25" width="5" height="5" />
-                  <rect x="18" y="27" width="5" height="5" />
-                  <rect x="23" y="32" width="5" height="5" />
-                  <rect x="28" y="37" width="8" height="5" />
-                  <rect x="41" y="27" width="5" height="5" />
-                  <rect x="36" y="32" width="5" height="5" />
-                  <rect x="30" y="32" width="4" height="4" />
-                  <rect x="18" y="42" width="5" height="5" />
-                  <rect x="23" y="47" width="5" height="5" />
-                  <rect x="36" y="47" width="5" height="5" />
-                  <rect x="41" y="42" width="5" height="5" />
-                  <rect x="28" y="42" width="8" height="5" />
-                  <rect x="23" y="52" width="18" height="4" />
-                  <rect x="13" y="56" width="38" height="4" />
-                  <rect x="9" y="60" width="46" height="4" />
-                </svg>
+              <div className="tymly-brand-logo">
+                <TymlyLogo />
               </div>
 
-              <div>
-                <h1 className="text-xl font-extrabold tracking-wider text-white">
-                  TYMLY<span className="text-[#A9DCEC]">.</span>
+              <div className="tymly-brand">
+                <h1 className="tymly-brand-name">
+                    TYMLY<span>.</span>
                 </h1>
-                <p className="text-[10px] font-semibold tracking-[0.2em] text-[#C8D9E6]">
-                  STAFF PORTAL
+                <p className="tymly-brand-subtitle">
+                    STAFF PORTAL
                 </p>
               </div>
+            </div>
+
+            <div className="tymly-portal-indicator">
+                <span className="tymly-dashboard-portal-dot" />
+                <span className="tymly-dashboard-portal-text">
+                    STAFF PORTAL
+                </span>
             </div>
           </header>
 
           {/* Welcome */}
-          <section className="mb-9">
-            <p className="text-xs font-semibold tracking-[0.22em] text-[#A9DCEC]">
+          <section className="tymly-page-intro">
+            <p className="tymly-eyebrow">
               STAFF / PERSONAL OVERVIEW
             </p>
 
-            <h2 className="mt-3 text-3xl font-extrabold text-white sm:text-4xl">
+            <h2 className="tymly-page-title">
               Welcome to TYMLY{staff?.first_name ? `, ${staff.first_name}` : ''}!
-            </h2> 
+            </h2>
 
-            <p className="mt-2 text-sm text-white/65">
+            <p className="tymly-page-description">
               Your personal workspace for timekeeping and employee information.
             </p>
 
-            <div className="mt-5 h-1 w-16 rounded-full bg-[#A9DCEC] shadow-[0_0_12px_rgba(169,220,236,0.65)]" />
+            <div className="tymly-title-accent" />
           </section>
 
           {/* Personal overview */}
-          <section className="mb-9">
-            <div className="mb-4">
-              <h3 className="text-lg font-bold text-white">
+          <section className="tymly-section">
+            <div className="tymly-section-heading">
+              <h3 className="tymly-section-title">
                 My Workday
               </h3>
-              <p className="mt-1 text-sm text-white/55">
+              <p className="tymly-section-description">
                 Your personal attendance and work information.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+            <div className="tymly-card-grid tymly-card-grid--three">
 
-          {/* Today's Attendance */}
-          <div className={glassCard}>
-            <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[#A9DCEC]/10 blur-2xl transition group-hover:bg-[#A9DCEC]/20" />
+              {/* Today's Attendance */}
+              <div className="tymly-glass-card">
+                <div className="tymly-card-glow" />
 
-            <div className={iconBox}>
-              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 7v5l3 2" />
-              </svg>
-            </div>
+                <div className="tymly-stat-card-content">
+                  <p className="tymly-stat-card-label">
+                    Today's Attendance
+                  </p>
 
-            <p className="text-sm font-medium text-white/70">
-              Today's Attendance
-            </p>
-
-            <p className="mt-3 text-xl font-bold text-white">
-              {attendanceLoading
-                ? 'Loading...'
-                : attendance?.attendance_status === 'not_started'
-                  ? 'Not Timed In'
-                  : attendance?.attendance_status === 'working'
-                    ? 'Working'
-                    : attendance?.attendance_status === 'on_break'
-                      ? 'On Break'
-                      : attendance?.attendance_status === 'break_limit_reached'
-                        ? 'Working'
-                        : attendance?.attendance_status === 'completed'
-                          ? 'Completed'
-                          : 'Unavailable'}
-            </p>
-
-            <p className="mt-2 text-xs font-medium text-[#A9DCEC]">
-              {attendanceLoading
-                ? 'Retrieving attendance status...'
-                : attendance?.attendance_status === 'not_started'
-                  ? 'You have not recorded your Time In.'
-                  : attendance?.attendance_status === 'working'
-                    ? 'Your attendance is currently active.'
-                    : attendance?.attendance_status === 'on_break'
-                      ? 'Your break is currently active.'
-                      : attendance?.attendance_status === 'break_limit_reached'
-                        ? 'You have used your 1-hour break.'
-                        : attendance?.attendance_status === 'completed'
-                          ? 'Your workday attendance is complete.'
-                          : 'Unable to retrieve attendance.'}
-            </p>
-          </div>
-
-
-              {/* Hours Worked */}
-              <div className={glassCard}>
-                <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[#A9DCEC]/10 blur-2xl transition group-hover:bg-[#A9DCEC]/20" />
-
-                <div className={iconBox}>
-                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="M12 7v5l3 2" />
-                  </svg>
+                  <span className="tymly-stat-card-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                      <rect x="3" y="4" width="18" height="17" rx="2" />
+                      <path d="M16 2v4M8 2v4M3 10h18" />
+                      <path d="m9 15 2 2 4-4" />
+                    </svg>
+                  </span>
                 </div>
 
-                <p className="text-sm font-medium text-white/70">Hours Worked</p>
+                <p className="mt-3 text-xl font-bold text-white">
+                  {attendanceLoading
+                    ? 'Loading...'
+                    : attendance?.attendance_status === 'not_started'
+                      ? 'Not Timed In'
+                      : attendance?.attendance_status === 'working'
+                        ? 'Working'
+                        : attendance?.attendance_status === 'on_break'
+                          ? 'On Break'
+                          : attendance?.attendance_status === 'break_limit_reached'
+                            ? 'Working'
+                            : attendance?.attendance_status === 'completed'
+                              ? 'Completed'
+                              : 'Unavailable'}
+                </p>
+
+                <p className="tymly-stat-card-description">
+                  {attendanceLoading
+                    ? 'Retrieving attendance status...'
+                    : attendance?.attendance_status === 'not_started'
+                      ? 'You have not recorded your Time In.'
+                      : attendance?.attendance_status === 'working'
+                        ? 'Your attendance is currently active.'
+                        : attendance?.attendance_status === 'on_break'
+                          ? 'Your break is currently active.'
+                          : attendance?.attendance_status === 'break_limit_reached'
+                            ? 'You have used your 1-hour break.'
+                            : attendance?.attendance_status === 'completed'
+                              ? 'Your workday attendance is complete.'
+                              : 'Unable to retrieve attendance.'}
+                </p>
+              </div>
+
+              {/* Hours Worked */}
+              <div className="tymly-glass-card">
+                <div className="tymly-card-glow" />
+
+                <div className="tymly-stat-card-content">
+                  <p className="tymly-stat-card-label">
+                    Hours Worked
+                  </p>
+
+                  <span className="tymly-stat-card-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M12 7v5l3 2" />
+                    </svg>
+                  </span>
+                </div>
+
                   <p className="mt-3 text-xl font-bold text-white">
                     {attendanceLoading
                       ? 'Loading...'
                       : `${liveHoursWorked.toFixed(2)} hrs`}
                   </p>
 
-                  <p className="mt-2 text-xs font-medium text-[#A9DCEC]">
+                  <p className="tymly-stat-card-description">
                     Paid hours today · Break time excluded
                   </p>
               </div>
 
               {/* Leave Requests */}
-              <div className={glassCard}>
-                <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[#A9DCEC]/10 blur-2xl transition group-hover:bg-[#A9DCEC]/20" />
+              <div className="tymly-glass-card">
+                  <div className="tymly-stat-card-content">
+                      <p className="tymly-stat-card-label">
+                          Leave Requests
+                      </p>
 
-                <div className={iconBox}>
-                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                    <rect x="3" y="4" width="18" height="17" rx="2" />
-                    <path d="M16 2v4M8 2v4M3 10h18" />
-                  </svg>
-                </div>
+                      <div className="tymly-icon-box">
+                          <CalendarDays size={22} />
+                      </div>
+                  </div>
 
-                <p className="text-sm font-medium text-white/70">Leave Requests</p>
-                <p className="mt-3 text-xl font-bold text-white">
-                  No records shown
-                </p>
-                <p className="mt-2 text-xs font-medium text-[#A9DCEC]">
-                  Leave feature coming soon
-                </p>
+                  <p className="mt-3 text-2xl font-extrabold text-white">
+                      {leaveLoading ? '—' : totalLeaveRequests}
+                  </p>
+
+                  <p className="tymly-stat-card-description">
+                      {leaveLoading
+                          ? 'Loading leave requests...'
+                          : `${pendingLeaveRequests} pending request${pendingLeaveRequests === 1 ? '' : 's'}`}
+                  </p>
               </div>
-
             </div>
           </section>
 
           {/* Staff features */}
-          <section className="mb-9">
-            <div className="mb-4">
-              <h3 className="text-lg font-bold text-white">
+          <section className="tymly-section">
+            <div className="tymly-section-heading">
+              <h3 className="tymly-section-title">
                 My Workspace
               </h3>
-              <p className="mt-1 text-sm text-white/55">
+              <p className="tymly-section-description">
                 Your employee tools and information.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="tymly-card-grid tymly-card-grid--workspace">
 
               {/* Timekeeping */}
-              <div className={glassCard}>
-                <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[#A9DCEC]/10 blur-2xl transition group-hover:bg-[#A9DCEC]/20" />
+              <div className="tymly-glass-card">
+                <div className="tymly-card-glow" />
 
-                <div className={iconBox}>
-                  <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="M12 7v5l3 2" />
-                  </svg>
+                <div className="tymly-stat-card-content">
+                  <h4 className="font-bold text-white transition group-hover:text-[#C8F1FF]">
+                    Timekeeping
+                  </h4>
+
+                  <div className="tymly-icon-box">
+                    <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M12 7v5l3 2" />
+                      <path d="M16.5 16.5 19 19" />
+                    </svg>
+                  </div>
                 </div>
-
-                <h4 className="font-bold text-white transition group-hover:text-[#C8F1FF]">
-                  Timekeeping
-                </h4>
                 <p className="mt-2 text-sm leading-6 text-white/60">
                   Record your daily time-in and time-out.
                 </p>
@@ -365,7 +553,7 @@ function StaffDashboard() {
                     })}
                   </p>
                 </div>
-                
+
                 <div className="mt-4 flex w-full flex-col items-center space-y-3">
                   {attendanceLoading ? (
                     <p className="text-xs text-white/60">
@@ -434,55 +622,176 @@ function StaffDashboard() {
 
               </div>
 
-              {/* My Attendance */}
-              <div className={glassCard}>
-                <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[#A9DCEC]/10 blur-2xl transition group-hover:bg-[#A9DCEC]/20" />
+              {/* Payroll */}
+              <Link to="/staff/payroll" className="tymly-glass-card block cursor-pointer no-underline transition hover:-translate-y-1">
+                <div className="tymly-card-glow" />
 
-                <div className={iconBox}>
-                  <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                    <rect x="3" y="4" width="18" height="17" rx="2" />
-                    <path d="M16 2v4M8 2v4M3 10h18" />
-                  </svg>
+                <div className="tymly-stat-card-content">
+                  <h4 className="font-bold text-white transition group-hover:text-[#C8F1FF]">
+                    Payroll
+                  </h4>
+
+                  <div className="tymly-icon-box">
+                    <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M9 17V7h3.5a3 3 0 0 1 0 6H9" />
+                      <path d="M7 13h7" />
+                    </svg>
+                  </div>
                 </div>
 
-                <h4 className="font-bold text-white transition group-hover:text-[#C8F1FF]">
-                  My Attendance
-                </h4>
-                <p className="mt-2 text-sm leading-6 text-white/60">
-                  Review your daily and monthly attendance records.
-                </p>
-                <p className="mt-4 text-xs font-semibold text-[#A9DCEC]">
-                  Coming in a later phase
-                </p>
-              </div>
+                <div className="tymly-payroll-summary">
+                  {payrollLoading ? (
+                    <p className="text-sm text-white/60">
+                      Loading payroll summary...
+                    </p>
+                  ) : latestPayroll ? (
+                    <>
+                      <div>
+                        <p className="text-xs font-medium uppercase tracking-wider text-white/60">
+                          Latest Gross Pay
+                        </p>
 
-              {/* Leave Requests */}
-              <div className={glassCard}>
-                <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[#A9DCEC]/10 blur-2xl transition group-hover:bg-[#A9DCEC]/20" />
+                        <p className="tymly-payroll-amount">
+                          {formatPayrollCurrency(latestPayroll.gross_pay)}
+                        </p>
+                      </div>
 
-                <div className={iconBox}>
-                  <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                    <path d="M8 3h8l4 4v14H4V3z" />
-                    <path d="M8 12h8M8 16h8M14 3v5h6" />
-                  </svg>
+                      <div className="tymly-payroll-details">
+                        <div>
+                          <p className="text-xs text-white/50">Payroll Period</p>
+                          <p className="mt-1 text-sm font-semibold text-white">
+                            {formatPayrollDate(latestPayroll.period_start)} – {formatPayrollDate(latestPayroll.period_end)}
+                          </p>
+                        </div>
+
+                        <div className="text-right">
+                          <p className="text-xs text-white/50">Payslips</p>
+                          <p className="mt-1 text-sm font-semibold text-white">
+                            {payrollRecords.length} Available
+                          </p>
+                        </div>
+                      </div>
+                    </>
+                  ) : (
+                    <p className="text-sm text-white/60">
+                      No payslips available yet. Your generated payroll records will appear here.
+                    </p>
+                  )}
+
+                  <div className="tymly-action-link">
+                    View Payroll
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </div>
+                </div>
+              </Link>
+
+              {/* My Schedule */}
+              <Link
+                to="/staff/calendar"
+                className="tymly-glass-card flex h-full flex-col cursor-pointer no-underline transition hover:-translate-y-1"
+              >
+                <div className="tymly-card-glow" />
+
+                <div className="tymly-stat-card-content">
+                  <h4 className="font-bold text-white transition group-hover:text-[#C8F1FF]">
+                    My Schedule
+                  </h4>
+
+                  <div className="tymly-icon-box">
+                    <svg
+                      width="25"
+                      height="25"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                    >
+                      <rect x="3" y="4" width="18" height="17" rx="2" />
+                      <path d="M16 2v4M8 2v4M3 10h18" />
+                      <path d="m9 16 2 2 4-4" />
+                    </svg>
+                  </div>
                 </div>
 
-                <h4 className="font-bold text-white transition group-hover:text-[#C8F1FF]">
-                  Leave Requests
-                </h4>
-                <p className="mt-2 text-sm leading-6 text-white/60">
-                  Submit leave requests and check their status.
-                </p>
-                <p className="mt-4 text-xs font-semibold text-[#A9DCEC]">
-                  Coming in a later phase
-                </p>
-              </div>
+                <div className="mt-4 space-y-3">
+                  {/* NEXT DAY OFF */}
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-xs font-medium text-white/60">
+                      Next Day Off
+                    </span>
+                    <span className="text-sm font-semibold text-white">
+                      {calendarLoading
+                        ? 'Loading...'
+                        : nextDayOff
+                          ? formatCalendarDate(nextDayOff)
+                          : 'Not scheduled'}
+                    </span>
+                  </div>
 
+                  {/* NEXT HOLIDAY */}
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-xs font-medium text-white/60">
+                      Next Holiday
+                    </span>
+                    <span className="text-sm font-semibold text-white text-right">
+                      {calendarLoading
+                        ? 'Loading...'
+                        : nextHoliday
+                          ? `${nextHoliday.holiday_name} · ${formatCalendarDate(nextHoliday.holiday_date)}`
+                          : 'None upcoming'}
+                    </span>
+                  </div>
+
+                  {/* APPROVED LEAVE */}
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-xs font-medium text-white/60">
+                      Approved Leave
+                    </span>
+                    <span className="text-sm font-semibold text-white text-right">
+                      {calendarLoading
+                        ? 'Loading...'
+                        : nextApprovedLeave
+                          ? `${formatCalendarDate(nextApprovedLeave.start_date)} – ${formatCalendarDate(nextApprovedLeave.end_date)}`
+                          : 'None upcoming'}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="mt-auto pt-5 tymly-action-link">
+                  View Schedule
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </div>
+              </Link>
             </div>
           </section>
 
           {/* Footer */}
-          <footer className="border-t border-white/15 pt-5 text-center text-xs text-white/40">
+          <footer className="tymly-footer">
             TYMLY · Time. People. Payroll.
           </footer>
 

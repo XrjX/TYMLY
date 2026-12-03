@@ -6,15 +6,17 @@ function StaffTimekeeping() {
     const [attendance, setAttendance] = useState(null);
     const [loading, setLoading] = useState(true);
     const [attendanceHistory, setAttendanceHistory] = useState([]);
+    const [currentPage, setCurrentPage] = useState(1);
+    const [pageSize, setPageSize] = useState(10);
     const [historyLoading, setHistoryLoading] = useState(true);
     const [historyError, setHistoryError] = useState('');
     const [error, setError] = useState('');
     const [actionLoading, setActionLoading] = useState(false);
-    const [message, setMessage] = useState(''); 
+    const [message, setMessage] = useState('');
 
     const [currentTime, setCurrentTime] = useState(new Date());
 
-    
+
     const liveHoursWorked = (() => {
         if (!attendance?.time_in) return 0;
 
@@ -209,51 +211,83 @@ function StaffTimekeeping() {
         fetchAttendanceHistory();
     }, []);
 
+    const totalPages = Math.ceil(attendanceHistory.length / pageSize);
+
+    const startIndex = (currentPage - 1) * pageSize;
+    const endIndex = Math.min(startIndex + pageSize, attendanceHistory.length);
+
+    const paginatedAttendanceHistory = attendanceHistory.slice(
+        startIndex,
+        endIndex
+    );
+
 
     return (
-        <div className="relative flex min-h-screen bg-[#10283E]">
+       <div className="tymly-page">
         <DashboardBackground />
 
         <DashboardSidebar role="staff" />
 
-        <main className="relative z-10 min-h-screen min-w-0 flex-1 px-4 py-8 sm:px-8">
-            <div className="mx-auto max-w-7xl">
+        <main className="tymly-main">
+            <div className="tymly-page-container">
 
-                {/* Page header */}
-                <header className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/20 bg-white/[0.09] px-5 py-5 shadow-[0_12px_35px_rgba(0,0,0,0.16),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-2xl">
+                {/* PAGE HEADER */}
+                <header className="tymly-header">
+                    <div className="tymly-dashboard-brand">
+                        <div className="tymly-dashboard-logo">
+                            <svg
+                                width="29"
+                                height="29"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="#A9DCEC"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            >
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M12 7v5l3 2" />
+                            </svg>
+                        </div>
 
-                    <div>
-                        <p className="text-[10px] font-bold tracking-[0.22em] text-[#A9DCEC]">
-                            TYMLY / STAFF
-                        </p>
+                        <div>
+                            <h1 className="tymly-dashboard-brand-name">
+                                TYMLY<span>.</span>
+                            </h1>
 
-                        <h1 className="mt-2 text-xl font-extrabold tracking-wide text-white sm:text-2xl">
-                            My Timekeeping
-                        </h1>
-
-                        <p className="mt-1 text-xs text-white/60">
-                            View your current shift and monitor your working hours.
-                        </p>
+                            <p className="tymly-dashboard-brand-label">
+                                TIMEKEEPING MANAGEMENT
+                            </p>
+                        </div>
                     </div>
 
-                    <div className="flex items-center gap-2 rounded-xl border border-white/20 bg-white/[0.08] px-4 py-3 backdrop-blur-xl">
-                        <span className="h-2 w-2 rounded-full bg-[#A9DCEC] shadow-[0_0_10px_rgba(169,220,236,0.9)]" />
-                        <span className="text-xs font-semibold tracking-wide text-[#C8D9E6]">
+                    <div className="tymly-dashboard-portal">
+                        <span className="tymly-dashboard-portal-dot" />
+                        <span className="tymly-dashboard-portal-text">
                             STAFF PORTAL
                         </span>
                     </div>
-
                 </header>
 
+                <div className="tymly-page-intro">
+                    <p className="tymly-eyebrow">STAFF / TIMEKEEPING</p>
+                    <h2 className="tymly-page-title">My Timekeeping</h2>
+                    <p className="tymly-page-description">
+                        Monitor your current shift, record attendance actions, and track your working hours.
+                    </p>
+
+                    <div className="tymly-title-accent" />
+                </div>
+
             {/* Current Attendance Status */}
-            <section className="rounded-2xl border border-white/20 bg-gradient-to-br from-white/[0.16] via-white/[0.09] to-white/[0.04] p-6 shadow-[0_12px_35px_rgba(3,15,27,0.20)] backdrop-blur-2xl">
-                
-                <div className="mb-6 rounded-2xl border border-[#A9DCEC]/30 bg-[#0B2033]/60 p-6 text-center shadow-lg">
-                <p className="text-xs font-semibold tracking-[0.2em] text-[#A9DCEC]">
+            <section className="tymly-glass-card">
+
+                <div className="tymly-shift-history-card mb-6 text-center">
+                <p className="tymly-eyebrow">
                     CURRENT PHILIPPINE TIME
                 </p>
 
-                <p className="mt-3 text-4xl font-extrabold tracking-wide text-white sm:text-5xl">
+                <p className="tymly-timekeeping-clock">
                     {currentTime.toLocaleTimeString('en-PH', {
                     timeZone: 'Asia/Manila',
                     hour: '2-digit',
@@ -263,7 +297,7 @@ function StaffTimekeeping() {
                     })}
                 </p>
 
-                <p className="mt-2 text-sm text-white/60">
+                <p className="tymly-timekeeping-date">
                     {currentTime.toLocaleDateString('en-PH', {
                     timeZone: 'Asia/Manila',
                     weekday: 'long',
@@ -275,119 +309,115 @@ function StaffTimekeeping() {
                 </div>
 
                 {/* Attendance Action Buttons */}
-                <div className="mb-8 rounded-2xl border border-white/20 bg-gradient-to-br from-white/[0.16] via-white/[0.09] to-white/[0.04] p-6 shadow-[0_12px_35px_rgba(3,15,27,0.20)] backdrop-blur-2xl">
-                <h2 className="mb-5 text-lg font-bold text-white">
-                    Attendance Actions
-                </h2>
-
-                <div className={`grid grid-cols-1 gap-4 ${
-                    attendance?.attendance_status === 'working'
-                        ? 'sm:grid-cols-2'
-                        : 'sm:max-w-md sm:mx-auto'
-                }`}>
-                    {attendance?.attendance_status === 'not_started' && (
-                    <button
-                        onClick={() => handleAttendanceAction('time-in')}
-                        disabled={actionLoading}
-                        className="group relative w-full overflow-hidden rounded-xl border border-white/75 bg-gradient-to-br from-white/90 via-[#E8FAFF]/80 to-[#A9DCEC]/65 px-4 py-3 text-sm font-extrabold text-[#123B53] shadow-[0_0_0_2px_rgba(207,244,252,0.10),0_0_22px_rgba(180,235,249,0.32),inset_0_1px_1px_rgba(255,255,255,0.95)] backdrop-blur-xl transition-all duration-200 hover:border-white hover:from-white hover:via-[#E8FAFF] hover:to-[#D1F0F8] hover:shadow-[0_0_26px_rgba(180,235,249,0.55)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                        {actionLoading ? 'Processing...' : 'Time In'}
-                    </button>
-                    )}
-
-                    {attendance?.attendance_status === 'working' && (
-                    <>
+                <div className="mb-8">
+                    <div className={`grid grid-cols-1 gap-4 ${
+                        attendance?.attendance_status === 'working'
+                            ? 'sm:grid-cols-2'
+                            : 'sm:max-w-md sm:mx-auto'
+                    }`}>
+                        {attendance?.attendance_status === 'not_started' && (
                         <button
-                        onClick={() => handleAttendanceAction('break-out')}
-                        disabled={actionLoading}
-                        className="group relative w-full overflow-hidden rounded-xl border border-white/75 bg-gradient-to-br from-white/90 via-[#E8FAFF]/80 to-[#A9DCEC]/65 px-4 py-3 text-sm font-extrabold text-[#123B53] shadow-[0_0_0_2px_rgba(207,244,252,0.10),0_0_22px_rgba(180,235,249,0.32),inset_0_1px_1px_rgba(255,255,255,0.95)] backdrop-blur-xl transition-all duration-200 hover:border-white hover:from-white hover:via-[#E8FAFF] hover:to-[#D1F0F8] hover:shadow-[0_0_26px_rgba(180,235,249,0.55)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+                            onClick={() => handleAttendanceAction('time-in')}
+                            disabled={actionLoading}
+                            className="tymly-timekeeping-action"
                         >
-                        {actionLoading ? 'Processing...' : 'Break Out'}
+                            {actionLoading ? 'Processing...' : 'Time In'}
                         </button>
+                        )}
 
+                        {attendance?.attendance_status === 'working' && (
+                        <>
+                            <button
+                            onClick={() => handleAttendanceAction('break-out')}
+                            disabled={actionLoading}
+                            className="tymly-timekeeping-action"
+                            >
+                            {actionLoading ? 'Processing...' : 'Break Out'}
+                            </button>
+
+                            <button
+                            onClick={() => handleAttendanceAction('time-out')}
+                            disabled={actionLoading}
+                            className="tymly-timekeeping-action"
+                            >
+                            {actionLoading ? 'Processing...' : 'Time Out'}
+                            </button>
+                        </>
+                        )}
+
+                        {attendance?.attendance_status === 'on_break' && (
                         <button
-                        onClick={() => handleAttendanceAction('time-out')}
-                        disabled={actionLoading}
-                        className="group relative w-full overflow-hidden rounded-xl border border-white/75 bg-gradient-to-br from-white/90 via-[#E8FAFF]/80 to-[#A9DCEC]/65 px-4 py-3 text-sm font-extrabold text-[#123B53] shadow-[0_0_0_2px_rgba(207,244,252,0.10),0_0_22px_rgba(180,235,249,0.32),inset_0_1px_1px_rgba(255,255,255,0.95)] backdrop-blur-xl transition-all duration-200 hover:border-white hover:from-white hover:via-[#E8FAFF] hover:to-[#D1F0F8] hover:shadow-[0_0_26px_rgba(180,235,249,0.55)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+                            onClick={() => handleAttendanceAction('break-in')}
+                            disabled={actionLoading}
+                            className="tymly-timekeeping-action"
                         >
-                        {actionLoading ? 'Processing...' : 'Time Out'}
+                            {actionLoading ? 'Processing...' : 'Break In'}
                         </button>
-                    </>
+                        )}
+
+                        {attendance?.attendance_status === 'break_limit_reached' && (
+                        <button
+                            onClick={() => handleAttendanceAction('time-out')}
+                            disabled={actionLoading}
+                            className="tymly-timekeeping-action"
+                        >
+                            {actionLoading ? 'Processing...' : 'Time Out'}
+                        </button>
+                        )}
+
+                        {attendance?.time_out && (
+                            <p className="col-span-full rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-center text-sm font-semibold text-[#A9DCEC]">
+                                Attendance {attendanceStatusLabel}
+                            </p>
+                        )}
+                    </div>
+
+                    {message && (
+                        <p className="tymly-dashboard-message !text-[#A9DCEC]">
+                            {message}
+                        </p>
                     )}
 
-                    {attendance?.attendance_status === 'on_break' && (
-                    <button
-                        onClick={() => handleAttendanceAction('break-in')}
-                        disabled={actionLoading}
-                        className="group relative w-full overflow-hidden rounded-xl border border-white/75 bg-gradient-to-br from-white/90 via-[#E8FAFF]/80 to-[#A9DCEC]/65 px-4 py-3 text-sm font-extrabold text-[#123B53] shadow-[0_0_0_2px_rgba(207,244,252,0.10),0_0_22px_rgba(180,235,249,0.32),inset_0_1px_1px_rgba(255,255,255,0.95)] backdrop-blur-xl transition-all duration-200 hover:border-white hover:from-white hover:via-[#E8FAFF] hover:to-[#D1F0F8] hover:shadow-[0_0_26px_rgba(180,235,249,0.55)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                        {actionLoading ? 'Processing...' : 'Break In'}
-                    </button>
-                    )}
-
-                    {attendance?.attendance_status === 'break_limit_reached' && (
-                    <button
-                        onClick={() => handleAttendanceAction('time-out')}
-                        disabled={actionLoading}
-                        className="group relative w-full overflow-hidden rounded-xl border border-white/75 bg-gradient-to-br from-white/90 via-[#E8FAFF]/80 to-[#A9DCEC]/65 px-4 py-3 text-sm font-extrabold text-[#123B53] shadow-[0_0_0_2px_rgba(207,244,252,0.10),0_0_22px_rgba(180,235,249,0.32),inset_0_1px_1px_rgba(255,255,255,0.95)] backdrop-blur-xl transition-all duration-200 hover:border-white hover:from-white hover:via-[#E8FAFF] hover:to-[#D1F0F8] hover:shadow-[0_0_26px_rgba(180,235,249,0.55)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                        {actionLoading ? 'Processing...' : 'Time Out'}
-                    </button>
-                    )}
-
-                    {attendance?.time_out && (
-                        <p className="col-span-full rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-center text-sm font-semibold text-[#A9DCEC]">
-                            Attendance {attendanceStatusLabel}
+                    {error && (
+                        <p className="tymly-dashboard-error">
+                            {error}
                         </p>
                     )}
                 </div>
 
-                {message && (
-                    <p className="mt-4 text-center text-xs font-medium text-[#A9DCEC]">
-                    {message}
-                    </p>
-                )}
-
-                {error && (
-                    <p className="mt-4 text-center text-xs font-medium text-red-300">
-                    {error}
-                    </p>
-                )}
-                </div>
-
-                <h2 className="text-lg font-bold text-white">
+                <h2 className="tymly-section-title">
                     Current Shift
                 </h2>
 
-                <p className="mt-1 text-sm text-white/55">
+                <p className="tymly-section-description">
                     Your attendance status for today.
                 </p>
 
                 {loading ? (
-                    <p className="mt-6 text-sm text-white/60">
-                    Loading attendance information...
+                    <p className="tymly-dashboard-message">
+                        Loading attendance information...
                     </p>
                 ) : error ? (
-                    <p className="mt-6 text-sm text-red-300">
+                    <p className="tymly-dashboard-message !text-red-300">
                     {error}
                     </p>
                 ) : (
-                    
+
                 <div className="mt-6 space-y-6">
 
                     {/* Shift Summary */}
                     <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
 
                         <div>
-                            <p className="text-xs text-white/50">Status</p>
-                            <span className={`mt-2 inline-flex rounded-full border px-3 py-1 text-xs font-bold ${getStatusStyle(attendance?.attendance_status)}`}>
+                            <p className="tymly-stat-card-label">Status</p>
+                            <span className={`tymly-status-badge mt-2 ${getStatusStyle(attendance?.attendance_status)}`}>
                                 {attendanceStatusLabel}
                             </span>
                         </div>
 
                         <div>
-                            <p className="text-xs text-white/50">Time In</p>
-                            <p className="mt-2 font-bold text-white">
+                            <p className="tymly-stat-card-label">Time In</p>
+                            <p className="mt-2 text-sm font-bold text-white">
                                 {attendance?.time_in
                                     ? new Date(attendance.time_in).toLocaleTimeString('en-PH', {
                                         timeZone: 'Asia/Manila',
@@ -400,8 +430,8 @@ function StaffTimekeeping() {
                         </div>
 
                         <div>
-                            <p className="text-xs text-white/50">Time Out</p>
-                            <p className="mt-2 font-bold text-white">
+                            <p className="tymly-stat-card-label">Time Out</p>
+                            <p className="mt-2 text-sm font-bold text-white">
                                 {attendance?.time_out
                                     ? new Date(attendance.time_out).toLocaleTimeString('en-PH', {
                                         timeZone: 'Asia/Manila',
@@ -414,15 +444,15 @@ function StaffTimekeeping() {
                         </div>
 
                         <div>
-                            <p className="text-xs text-white/50">Hours Worked</p>
-                            <p className="mt-2 font-bold text-white">
+                            <p className="tymly-stat-card-label">Hours Worked</p>
+                            <p className="mt-2 text-sm font-bold text-white">
                                 {liveHoursWorked.toFixed(2)} hrs
                             </p>
                         </div>
 
                         <div>
-                            <p className="text-xs text-white/50">Remaining Break</p>
-                            <p className="mt-2 font-bold text-white">
+                            <p className="tymly-stat-card-label">Remaining Break</p>
+                            <p className="mt-2 text-sm font-bold text-white">
                                 {attendance?.remaining_break_minutes ?? 60} mins
                             </p>
                         </div>
@@ -431,16 +461,16 @@ function StaffTimekeeping() {
 
                     {/* Break Records */}
                     <div className="mt-5 border-t border-white/10 pt-4">
-                        <p className="mb-3 text-xs font-semibold tracking-wider text-[#A9DCEC]">
+                        <h3 className="tymly-eyebrow mb-3">
                             BREAK RECORDS
-                        </p>
+                        </h3>
 
                         {attendance?.break_records?.length > 0 ? (
                             <div className="space-y-3">
                                 {attendance.break_records.map((breakRecord, index) => (
                                     <div
                                         key={`current-break-${index}`}
-                                        className="grid gap-3 rounded-lg border border-white/10 bg-white/5 p-3 sm:grid-cols-2"
+                                        className="grid gap-3 rounded-lg border border-[#A9DCEC]/15 bg-white/[0.06] p-3 sm:grid-cols-2"
                                     >
                                         <div>
                                             <p className="text-xs text-white/50">Break Out</p>
@@ -471,7 +501,7 @@ function StaffTimekeeping() {
                                 ))}
                             </div>
                         ) : (
-                            <p className="text-sm text-white/45">
+                            <p className="tymly-dashboard-message">
                                 No breaks recorded for this shift.
                             </p>
                         )}
@@ -483,44 +513,44 @@ function StaffTimekeeping() {
                 </section>
 
                 {/* Previous Shifts */}
-                <section className="mt-8 rounded-2xl border border-white/20 bg-gradient-to-br from-white/[0.16] via-white/[0.09] to-white/[0.04] p-6 shadow-[0_12px_35px_rgba(3,15,27,0.20)] backdrop-blur-2xl">
+                <section className="tymly-glass-card mt-8">
 
                     <div className="mb-6">
-                        <h2 className="text-lg font-bold text-white">
+                        <h2 className="tymly-section-title">
                             Shift History
                         </h2>
 
-                        <p className="mt-1 text-sm text-white/55">
+                        <p className="tymly-section-description">
                             Review your recorded shifts and attendance activities.
                         </p>
                     </div>
 
                     {historyLoading ? (
-                        <p className="text-sm text-white/60">
+                        <p className="tymly-dashboard-message">
                             Loading shift history...
                         </p>
                     ) : historyError ? (
-                        <p className="text-sm text-red-300">
+                        <p className="tymly-dashboard-message">
                             {historyError}
                         </p>
                     ) : attendanceHistory.length === 0 ? (
-                        <p className="rounded-xl border border-white/10 bg-white/5 p-5 text-center text-sm text-white/60">
+                        <p className="tymly-dashboard-message">
                             No shift records found.
                         </p>
                     ) : (
                         <div className="space-y-5">
-                            {attendanceHistory.map((shift) => (
+                            {paginatedAttendanceHistory.map((shift) => (
                                 <div
                                     key={shift.attendance_id}
-                                    className="rounded-xl border border-[#A9DCEC]/20 bg-[#0B2033]/55 p-5"
+                                    className="tymly-shift-history-card"
                                 >
                                     <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                                         <div>
-                                            <p className="text-xs font-semibold tracking-wider text-[#A9DCEC]">
+                                            <p className="tymly-eyebrow">
                                                 WORK DATE
                                             </p>
 
-                                            <h3 className="mt-1 font-bold text-white">
+                                            <h3 className="tymly-dashboard-section-title">
                                                 {new Date(shift.work_date).toLocaleDateString('en-PH', {
                                                     timeZone: 'Asia/Manila',
                                                     weekday: 'long',
@@ -531,7 +561,7 @@ function StaffTimekeeping() {
                                             </h3>
                                         </div>
 
-                                        <span className={`inline-flex rounded-full border px-3 py-1 text-xs font-bold ${getStatusStyle(shift.shift_status)}`}>
+                                        <span className={`tymly-status-badge ${getStatusStyle(shift.shift_status)}`}>
                                             {shift.shift_status}
                                         </span>
                                     </div>
@@ -539,10 +569,10 @@ function StaffTimekeeping() {
                                     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
                                         <div>
-                                            <p className="text-xs text-white/50">
+                                            <p className="tymly-stat-card-label">
                                                 Time In
                                             </p>
-                                            <p className="mt-2 font-semibold text-white">
+                                            <p className="mt-2 text-sm font-semibold text-white">
                                                 {shift.time_in
                                                     ? new Date(shift.time_in).toLocaleTimeString('en-PH', {
                                                         timeZone: 'Asia/Manila',
@@ -555,10 +585,10 @@ function StaffTimekeeping() {
                                         </div>
 
                                         <div>
-                                            <p className="text-xs text-white/50">
+                                            <p className="tymly-stat-card-label">
                                                 Time Out
                                             </p>
-                                            <p className="mt-2 font-semibold text-white">
+                                            <p className="mt-2 text-sm font-semibold text-white">
                                                 {shift.time_out
                                                     ? new Date(shift.time_out).toLocaleTimeString('en-PH', {
                                                         timeZone: 'Asia/Manila',
@@ -571,10 +601,10 @@ function StaffTimekeeping() {
                                         </div>
 
                                         <div>
-                                            <p className="text-xs text-white/50">
+                                            <p className="tymly-stat-card-label">
                                                 Total Hours Worked
                                             </p>
-                                            <p className="mt-2 font-semibold text-white">
+                                            <p className="mt-2 text-sm font-semibold text-white">
                                                 {shift.time_out
                                                     ? `${Number(shift.total_hours).toFixed(2)} hrs`
                                                     : 'In Progress'}
@@ -584,16 +614,16 @@ function StaffTimekeeping() {
                                     </div>
 
                                     <div className="mt-5 border-t border-white/10 pt-4">
-                                        <p className="mb-3 text-xs font-semibold tracking-wider text-[#A9DCEC]">
+                                        <h3 className="tymly-eyebrow mb-3">
                                             BREAK RECORDS
-                                        </p>
+                                        </h3>
 
                                         {shift.break_records?.length > 0 ? (
                                             <div className="space-y-3">
                                                 {shift.break_records.map((breakRecord, index) => (
                                                     <div
                                                         key={`${shift.attendance_id}-${index}`}
-                                                        className="grid gap-3 rounded-lg border border-white/10 bg-white/5 p-3 sm:grid-cols-2"
+                                                        className="grid gap-3 rounded-lg border border-[#A9DCEC]/15 bg-white/[0.06] p-3 sm:grid-cols-2"
                                                     >
                                                         <div>
                                                             <p className="text-xs text-white/50">
@@ -635,11 +665,77 @@ function StaffTimekeeping() {
                                     </div>
 
                                 </div>
-                            ))}
-                        </div>
-                    )}
+
+                                                       ))}
+
+                           <div className="tymly-pagination">
+                               <div className="tymly-pagination-summary">
+                                   Showing {attendanceHistory.length === 0 ? 0 : startIndex + 1}
+                                   {'–'}
+                                   {endIndex}
+                                   {' of '}
+                                   {attendanceHistory.length} attendance records
+                               </div>
+
+                               <div className="tymly-pagination-controls">
+                                   <div className="tymly-pagination-page-size">
+                                       <label
+                                           htmlFor="staff-timekeeping-page-size"
+                                           className="tymly-pagination-label"
+                                       >
+                                           Rows per page
+                                       </label>
+
+                                       <select
+                                           id="staff-timekeeping-page-size"
+                                           value={pageSize}
+                                           onChange={(e) => {
+                                               setPageSize(Number(e.target.value));
+                                               setCurrentPage(1);
+                                           }}
+                                           className="tymly-select !w-auto !py-2"
+                                       >
+                                           <option value={10}>10</option>
+                                           <option value={20}>20</option>
+                                           <option value={50}>50</option>
+                                           <option value={70}>70</option>
+                                       </select>
+                                   </div>
+
+                                   <div className="tymly-pagination-navigation">
+                                       <button
+                                           type="button"
+                                           onClick={() => setCurrentPage((page) => Math.max(page - 1, 1))}
+                                           disabled={currentPage === 1}
+                                           className="tymly-pagination-button"
+                                       >
+                                           Previous
+                                       </button>
+
+                                       <span className="tymly-pagination-current">
+                                           Page {currentPage} of {Math.max(totalPages, 1)}
+                                       </span>
+
+                                       <button
+                                           type="button"
+                                           onClick={() => setCurrentPage((page) => Math.min(page + 1, totalPages))}
+                                           disabled={currentPage >= totalPages}
+                                           className="tymly-pagination-button"
+                                       >
+                                           Next
+                                       </button>
+                                   </div>
+                               </div>
+                           </div>
+                       </div>
+                   )}
 
                 </section>
+
+                {/* Footer */}
+                <footer className="tymly-dashboard-footer mt-9">
+                    TYMLY · Time. People. Payroll.
+                </footer>
 
             </div>
         </main>

@@ -17,6 +17,9 @@ function AdminPayroll() {
     const [periodStart, setPeriodStart] = useState('');
     const [periodEnd, setPeriodEnd] = useState('');
 
+    const [currentPage, setCurrentPage] = useState(1);
+    const [pageSize, setPageSize] = useState(10);
+
     // Fetch payroll records
     const fetchPayrollRecords = async () => {
         try {
@@ -158,6 +161,31 @@ function AdminPayroll() {
         });
     }, [payrollRecords, searchTerm]);
 
+    // Reset pagination when search or page size changes
+    useEffect(() => {
+        setCurrentPage(1);
+    }, [searchTerm, pageSize]);
+
+    // Pagination calculations
+    const totalPages = Math.max(
+        1,
+        Math.ceil(filteredRecords.length / pageSize)
+    );
+
+    const paginatedRecords = filteredRecords.slice(
+        (currentPage - 1) * pageSize,
+        currentPage * pageSize
+    );
+
+    const startRecord = filteredRecords.length === 0
+        ? 0
+        : (currentPage - 1) * pageSize + 1;
+
+    const endRecord = Math.min(
+        currentPage * pageSize,
+        filteredRecords.length
+    );
+
     // Summary calculations
     const totalEmployees = payrollRecords.length;
 
@@ -179,100 +207,138 @@ function AdminPayroll() {
     ).size;
 
     return (
-        <div className="relative flex min-h-screen bg-[#10283E]">
+        <div className="tymly-page">
             <DashboardBackground />
             <DashboardSidebar role="admin" />
 
-            <main className="relative z-10 min-h-screen min-w-0 flex-1 overflow-hidden px-4 py-8 sm:px-8 lg:px-10">
-                <div className="relative z-10 mx-auto max-w-7xl">
+            <main className="tymly-main">
+                <div className="tymly-page-container">
 
-                    {/* Page Header */}
-                    <header className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/20 bg-white/[0.09] px-5 py-5 shadow-[0_12px_35px_rgba(0,0,0,0.16),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-2xl">
-                        <div>
-                            <p className="text-[10px] font-bold tracking-[0.22em] text-[#A9DCEC]">
-                                TYMLY / ADMINISTRATION
-                            </p>
+                    {/* PAGE HEADER */}
+                    <header className="tymly-header">
 
-                            <h1 className="mt-2 text-xl font-extrabold tracking-wide text-white sm:text-2xl">
-                                Payroll Management
-                            </h1>
+                        <div className="tymly-dashboard-brand">
 
-                            <p className="mt-1 text-xs text-white/60">
-                                Generate and manage employee payroll records.
-                            </p>
+                            <div className="tymly-dashboard-logo">
+                                <svg
+                                    width="29"
+                                    height="29"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="#A9DCEC"
+                                    strokeWidth="1.8"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                >
+                                    <rect x="5" y="2" width="14" height="20" rx="2" />
+                                    <path d="M8 6h8M8 11h2m4 0h2M8 15h2m4 0h2M8 19h2m4 0h2" />
+                                </svg>
+                            </div>
+
+                            <div>
+                                <h1 className="tymly-dashboard-brand-name">
+                                    TYMLY<span>.</span>
+                                </h1>
+
+                                <p className="tymly-dashboard-brand-label">
+                                    PAYROLL MANAGEMENT
+                                </p>
+                            </div>
+
                         </div>
 
-                        <div className="flex items-center gap-2 rounded-xl border border-white/20 bg-white/[0.08] px-4 py-3 backdrop-blur-xl">
-                            <span className="h-2 w-2 rounded-full bg-[#A9DCEC] shadow-[0_0_10px_rgba(169,220,236,0.9)]" />
-                            <span className="text-xs font-semibold tracking-wide text-[#C8D9E6]">
+                        <div className="tymly-dashboard-portal">
+                            <span className="tymly-dashboard-portal-dot" />
+                            <span className="tymly-dashboard-portal-text">
                                 ADMIN PORTAL
                             </span>
                         </div>
+
                     </header>
 
+                    {/* PAYROLL SECTION */}
+                    <section className="tymly-page-intro">
+                        <p className="tymly-eyebrow">
+                            ADMINISTRATOR / PAYROLL
+                        </p>
+
+                        <h2 className="tymly-page-title">
+                            Payroll Management
+                        </h2>
+
+                        <p className="tymly-page-description">
+                            Generate employee payroll, review gross earnings, and monitor payroll records.
+                        </p>
+
+                        <div className="tymly-title-accent" />
+                    </section>
+
                     {/* Summary Cards */}
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                    <div className="tymly-dashboard-stat-grid tymly-leave-stat-grid">
 
-                        <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 shadow-lg backdrop-blur-xl">
-                            <p className="text-sm text-slate-300">
-                                Payroll Records
-                            </p>
-                            <h2 className="mt-2 text-3xl font-bold text-white">
-                                {totalEmployees}
-                            </h2>
-                            <p className="mt-1 text-xs text-slate-400">
-                                Generated employee records
-                            </p>
+                        <div className="tymly-glass-card">
+                            <div className="tymly-stat-card-content">
+                                <div>
+                                    <p className="tymly-stat-card-label">Total Employees</p>
+                                    <h2 className="tymly-stat-card-value">{totalEmployees}</h2>
+                                    <p className="tymly-stat-card-description">
+                                        Employees with payroll records
+                                    </p>
+                                </div>
+                            </div>
                         </div>
 
-                        <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 shadow-lg backdrop-blur-xl">
-                            <p className="text-sm text-slate-300">
-                                Payroll Periods
-                            </p>
-                            <h2 className="mt-2 text-3xl font-bold text-[#A9DCEC]">
-                                {totalPayrollPeriods}
-                            </h2>
-                            <p className="mt-1 text-xs text-slate-400">
-                                Unique generated periods
-                            </p>
+                        <div className="tymly-glass-card">
+                            <div className="tymly-stat-card-content">
+                                <div>
+                                    <p className="tymly-stat-card-label">Total Hours</p>
+                                    <h2 className="tymly-stat-card-value">{totalHours.toFixed(2)}</h2>
+                                    <p className="tymly-stat-card-description">
+                                        Recorded working hours
+                                    </p>
+                                </div>
+                            </div>
                         </div>
 
-                        <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 shadow-lg backdrop-blur-xl">
-                            <p className="text-sm text-slate-300">
-                                Total Hours
-                            </p>
-                            <h2 className="mt-2 text-3xl font-bold text-emerald-300">
-                                {totalHours.toFixed(2)}
-                            </h2>
-                            <p className="mt-1 text-xs text-slate-400">
-                                Recorded working hours
-                            </p>
+                        <div className="tymly-glass-card">
+                            <div className="tymly-stat-card-content">
+                                <div>
+                                    <p className="tymly-stat-card-label">Total Gross Pay</p>
+                                    <h2 className="tymly-stat-card-value">{formatCurrency(totalGrossPay)}</h2>
+                                    <p className="tymly-stat-card-description">
+                                        Combined employee earnings
+                                    </p>
+                                </div>
+                            </div>
                         </div>
 
-                        <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 shadow-lg backdrop-blur-xl">
-                            <p className="text-sm text-slate-300">
-                                Total Gross Payroll
-                            </p>
-                            <h2 className="mt-2 text-2xl font-bold text-amber-300">
-                                {formatCurrency(totalGrossPay)}
-                            </h2>
-                            <p className="mt-1 text-xs text-slate-400">
-                                Total generated gross pay
-                            </p>
+                        <div className="tymly-glass-card">
+                            <div className="tymly-stat-card-content">
+                                <div>
+                                    <p className="tymly-stat-card-label">Payroll Periods</p>
+                                    <h2 className="tymly-stat-card-value">{totalPayrollPeriods}</h2>
+                                    <p className="tymly-stat-card-description">
+                                        Generated payroll periods
+                                    </p>
+                                </div>
+                            </div>
                         </div>
 
                     </div>
 
-                    {/* Generate Payroll Panel */}
-                    <section className="mt-8 rounded-2xl border border-white/25 bg-gradient-to-br from-white/[0.15] via-white/[0.09] to-white/[0.05] p-5 shadow-[0_18px_45px_rgba(0,0,0,0.20),inset_0_1px_0_rgba(255,255,255,0.24)] backdrop-blur-2xl sm:p-7">
+                    {/* GENERATE PAYROLL PANEL */}
+                    <div className="tymly-glass-card mt-8 sm:p-7">
 
-                        <div>
-                            <h2 className="text-xl font-bold text-white">
-                                Generate Payroll
-                            </h2>
-                            <p className="mt-1 text-sm text-white/60">
-                                Select a payroll period to calculate employee gross pay.
-                            </p>
+                        {/* PANEL HEADING */}
+                        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                            <div>
+                                <h2 className="tymly-section-title">
+                                    Generate Payroll
+                                </h2>
+                                <p className="tymly-section-description">
+                                    Select a payroll period to calculate employee earnings.
+                                </p>
+                            </div>
                         </div>
 
                         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -280,7 +346,7 @@ function AdminPayroll() {
                             <div>
                                 <label
                                     htmlFor="periodStart"
-                                    className="mb-2 block text-xs font-semibold text-[#A9DCEC]"
+                                    className="mb-2 block text-sm font-semibold text-white/80"
                                 >
                                     Period Start
                                 </label>
@@ -290,14 +356,14 @@ function AdminPayroll() {
                                     type="date"
                                     value={periodStart}
                                     onChange={(e) => setPeriodStart(e.target.value)}
-                                    className="w-full rounded-xl border border-white/25 bg-[#17445D] px-4 py-3 text-sm text-white outline-none transition focus:border-[#A9DCEC] focus:ring-2 focus:ring-[#A9DCEC]/20"
+                                   className="tymly-input w-full"
                                 />
                             </div>
 
                             <div>
                                 <label
                                     htmlFor="periodEnd"
-                                    className="mb-2 block text-xs font-semibold text-[#A9DCEC]"
+                                    className="mb-2 block text-sm font-semibold text-white/80"
                                 >
                                     Period End
                                 </label>
@@ -308,25 +374,19 @@ function AdminPayroll() {
                                     min={periodStart || undefined}
                                     value={periodEnd}
                                     onChange={(e) => setPeriodEnd(e.target.value)}
-                                    className="w-full rounded-xl border border-white/25 bg-[#17445D] px-4 py-3 text-sm text-white outline-none transition focus:border-[#A9DCEC] focus:ring-2 focus:ring-[#A9DCEC]/20"
+                                    className="tymly-input w-full"
                                 />
                             </div>
 
                         </div>
 
-                        <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-
-                            <p className="max-w-xl text-xs leading-relaxed text-white/50">
-                                Gross pay is calculated using total completed
-                                attendance hours multiplied by the employee's
-                                hourly rate.
-                            </p>
+                        <div className="mt-5 flex justify-end">
 
                             <button
                                 type="button"
                                 onClick={handleGeneratePayroll}
                                 disabled={generating || loading}
-                                className="rounded-xl border border-white/40 bg-gradient-to-r from-white via-[#E8FAFF] to-[#A9DCEC] px-6 py-3 text-sm font-bold text-[#123B53] shadow-[0_5px_20px_rgba(169,220,236,0.20)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50"
+                                className="rounded-xl border border-[#A9DCEC]/50 bg-gradient-to-r from-white via-[#E8FAFF] to-[#A9DCEC] px-7 py-3 text-sm font-bold text-[#123B53] shadow-[0_4px_18px_rgba(169,220,236,0.16)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_22px_rgba(169,220,236,0.25)] disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 {generating ? 'Generating...' : 'Generate Payroll'}
                             </button>
@@ -398,18 +458,18 @@ function AdminPayroll() {
                             </div>
                         )}
 
-                    </section>
+                    </div>
 
                     {/* Payroll Records */}
-                    <section className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] shadow-xl backdrop-blur-xl">
+                    <section className="tymly-glass-card mt-6 !p-0">
 
                         <div className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:p-6">
 
                             <div>
-                                <h2 className="text-xl font-bold text-white">
+                                <h2 className="tymly-section-title">
                                     Payroll Records
                                 </h2>
-                                <p className="mt-1 text-sm text-white/60">
+                                <p className="tymly-section-description">
                                     View all previously generated employee payroll.
                                 </p>
                             </div>
@@ -418,7 +478,7 @@ function AdminPayroll() {
                                 type="button"
                                 onClick={fetchPayrollRecords}
                                 disabled={loading}
-                                className="flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/[0.12] px-4 py-3 text-sm font-semibold text-white transition hover:border-[#A9DCEC]/60 hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-50"
+                                className="flex items-center justify-center gap-2 rounded-xl border border-[#A9DCEC]/40 bg-white/[0.12] px-4 py-3 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl transition hover:border-[#A9DCEC]/70 hover:bg-white/[0.20] disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 <svg
                                     width="17"
@@ -460,24 +520,23 @@ function AdminPayroll() {
                                     onChange={(e) => setSearchTerm(e.target.value)}
                                     placeholder="Search employee name or code..."
                                     aria-label="Search payroll records"
-                                    className="w-full rounded-xl border border-white/25 bg-[#102D42]/50 py-3 pl-11 pr-4 text-sm text-white outline-none backdrop-blur-xl placeholder:text-white/45 transition focus:border-[#A9DCEC] focus:ring-2 focus:ring-[#A9DCEC]/20"
-                                />
+                                    className="tymly-input w-full !pl-11"                                />
                             </div>
                         </div>
 
                         {/* Payroll Table */}
-                        <div className="overflow-x-auto">
-                            <table className="w-full min-w-[1050px] text-left">
+                        <div className="tymly-dashboard-table-wrapper">
+                            <table className="tymly-dashboard-table min-w-[1100px]">
 
-                                <thead className="border-y border-white/10 bg-white/[0.04]">
-                                    <tr className="text-xs uppercase tracking-wider text-slate-400">
-                                        <th className="px-5 py-4">Employee</th>
-                                        <th className="px-5 py-4">Department</th>
-                                        <th className="px-5 py-4">Payroll Period</th>
-                                        <th className="px-5 py-4">Total Hours</th>
-                                        <th className="px-5 py-4">Hourly Rate</th>
-                                        <th className="px-5 py-4">Gross Pay</th>
-                                        <th className="px-5 py-4">Generated</th>
+                                <thead className="border-b border-[#A9DCEC]/20 bg-[#17445D]/90">
+                                    <tr className="text-xs font-bold uppercase tracking-wider text-[#DDF7FF]">
+                                        <th className="px-5 py-7">Employee</th>
+                                        <th className="px-5 py-7">Department</th>
+                                        <th className="px-5 py-7">Payroll Period</th>
+                                        <th className="px-5 py-7">Total Hours</th>
+                                        <th className="px-5 py-7">Hourly Rate</th>
+                                        <th className="px-5 py-7">Gross Pay</th>
+                                        <th className="px-5 py-7">Generated</th>
                                     </tr>
                                 </thead>
 
@@ -485,24 +544,24 @@ function AdminPayroll() {
 
                                     {loading ? (
                                         <tr>
-                                            <td colSpan="7" className="px-5 py-10 text-center text-sm text-slate-400">
+                                            <td colSpan="7" className="tymly-dashboard-message">
                                                 Loading payroll records...
                                             </td>
                                         </tr>
                                     ) : error && payrollRecords.length === 0 ? (
                                         <tr>
-                                            <td colSpan="7" className="px-5 py-10 text-center text-sm text-red-300">
+                                            <td colSpan="7" className="tymly-dashboard-message !text-red-300">
                                                 {error}
                                             </td>
                                         </tr>
                                     ) : filteredRecords.length === 0 ? (
                                         <tr>
-                                            <td colSpan="7" className="px-5 py-10 text-center text-sm text-slate-400">
+                                           <td colSpan="7" className="tymly-dashboard-message">
                                                 No payroll records found.
                                             </td>
                                         </tr>
                                     ) : (
-                                        filteredRecords.map((record) => (
+                                        paginatedRecords.map((record) => (
                                             <tr
                                                 key={record.payroll_id}
                                                 className="text-sm text-slate-200 transition hover:bg-white/[0.03]"
@@ -549,11 +608,67 @@ function AdminPayroll() {
                             </table>
                         </div>
 
-                        <div className="border-t border-white/10 px-5 py-4 text-xs text-slate-400">
-                            Showing {filteredRecords.length} of {payrollRecords.length} payroll records
+                        <div className="tymly-pagination">
+
+                            <div className="tymly-pagination-summary">
+                                Showing {startRecord}–{endRecord} of {filteredRecords.length} payroll records
+                            </div>
+
+                            <div className="tymly-pagination-controls">
+
+                                <div className="tymly-pagination-page-size">
+                                    <label className="tymly-pagination-label">
+                                        Rows per page
+                                    </label>
+
+                                    <select
+                                        value={pageSize}
+                                        onChange={(e) => setPageSize(Number(e.target.value))}
+                                        className="tymly-select !w-auto !py-2"
+                                    >
+                                        <option value={10}>10</option>
+                                        <option value={20}>20</option>
+                                        <option value={50}>50</option>
+                                        <option value={70}>70</option>
+                                    </select>
+                                </div>
+
+                                <div className="tymly-pagination-navigation">
+
+                                    <button
+                                        type="button"
+                                        onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+                                        disabled={currentPage === 1}
+                                        className="tymly-pagination-button"
+                                    >
+                                        Previous
+                                    </button>
+
+                                    <span className="tymly-pagination-current">
+                                        Page {currentPage} of {totalPages}
+                                    </span>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
+                                        disabled={currentPage === totalPages}
+                                        className="tymly-pagination-button"
+                                    >
+                                        Next
+                                    </button>
+
+                                </div>
+
+                            </div>
+
                         </div>
 
                     </section>
+
+                {/* Footer */}
+                <footer className="tymly-dashboard-footer mt-9">
+                    TYMLY · Time. People. Payroll.
+                </footer>
 
                 </div>
             </main>

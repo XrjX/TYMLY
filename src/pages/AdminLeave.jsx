@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 
 import DashboardBackground from '../components/DashboardBackground';
@@ -11,6 +10,9 @@ function AdminLeave() {
 
     const [searchTerm, setSearchTerm] = useState('');
     const [statusFilter, setStatusFilter] = useState('all');
+
+    const [currentPage, setCurrentPage] = useState(1);
+    const [pageSize, setPageSize] = useState(20);
 
     const [selectedRequest, setSelectedRequest] = useState(null);
     const [adminRemarks, setAdminRemarks] = useState('');
@@ -59,6 +61,11 @@ function AdminLeave() {
             setLoading(false);
         }
     };
+
+    // Reset pagination when search or filter changes
+    useEffect(() => {
+        setCurrentPage(1);
+    }, [searchTerm, statusFilter, pageSize]);
 
     // Approve or reject a leave request
     const handleReview = async () => {
@@ -131,6 +138,27 @@ function AdminLeave() {
         return matchesSearch && matchesStatus;
     });
 
+    // Pagination
+    const totalPages = Math.max(
+        1,
+        Math.ceil(filteredRequests.length / pageSize)
+    );
+
+    const paginatedRequests = filteredRequests.slice(
+        (currentPage - 1) * pageSize,
+        currentPage * pageSize
+    );
+
+    const startRecord =
+        filteredRequests.length === 0
+            ? 0
+            : (currentPage - 1) * pageSize + 1;
+
+    const endRecord = Math.min(
+        currentPage * pageSize,
+        filteredRequests.length
+    );
+
     // Summary counts
     const totalRequests = requests.length;
 
@@ -173,99 +201,136 @@ function AdminLeave() {
     };
 
     return (
-        <div className="relative flex min-h-screen bg-[#10283E]">
+        <div className="tymly-page">
             <DashboardBackground />
             <DashboardSidebar role="admin" />
 
             <main className="relative z-10 min-h-screen min-w-0 flex-1 overflow-hidden px-4 py-8 sm:px-8 lg:px-10">
                 <div className="relative z-10 mx-auto max-w-7xl">
 
-                    {/* Page Header */}
-                    <header className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/20 bg-white/[0.09] px-5 py-5 shadow-[0_12px_35px_rgba(0,0,0,0.16),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-2xl">
-                        <div>
-                            <p className="text-[10px] font-bold tracking-[0.22em] text-[#A9DCEC]">
-                                TYMLY / ADMINISTRATION
-                            </p>
+                    {/* PAGE HEADER */}
+                    <header className="tymly-header">
 
-                            <h1 className="mt-2 text-xl font-extrabold tracking-wide text-white sm:text-2xl">
-                                Leave Management
-                            </h1>
+                        <div className="tymly-dashboard-brand">
 
-                            <p className="mt-1 text-xs text-white/60">
-                                Review and manage employee leave requests.
-                            </p>
+                            <div className="tymly-dashboard-logo">
+                                <svg
+                                    width="29"
+                                    height="29"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="#A9DCEC"
+                                    strokeWidth="1.8"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                >
+                                    <path d="M8 3h8l4 4v14H4V3z" />
+                                    <path d="M8 12h8M8 16h8M14 3v5h6" />
+                                </svg>
+                            </div>
+
+                            <div>
+                                <h1 className="tymly-dashboard-brand-name">
+                                    TYMLY<span>.</span>
+                                </h1>
+
+                                <p className="tymly-dashboard-brand-label">
+                                    LEAVE MANAGEMENT
+                                </p>
+                            </div>
+
                         </div>
 
-                        <div className="flex items-center gap-2 rounded-xl border border-white/20 bg-white/[0.08] px-4 py-3 backdrop-blur-xl">
-                            <span className="h-2 w-2 rounded-full bg-[#A9DCEC] shadow-[0_0_10px_rgba(169,220,236,0.9)]" />
-                            <span className="text-xs font-semibold tracking-wide text-[#C8D9E6]">
+                        <div className="tymly-dashboard-portal">
+                            <span className="tymly-dashboard-portal-dot" />
+                            <span className="tymly-dashboard-portal-text">
                                 ADMIN PORTAL
                             </span>
                         </div>
+
                     </header>
 
+                    {/* PAGE INTRO */}
+                    <section className="tymly-page-intro">
+                        <p className="tymly-eyebrow">
+                            ADMINISTRATOR / LEAVE
+                        </p>
+
+                        <h2 className="tymly-page-title">
+                            Leave Management
+                        </h2>
+
+                        <p className="tymly-page-description">
+                            Review and manage employee leave requests.
+                        </p>
+
+                        <div className="tymly-title-accent" />
+                    </section>
+
                     {/* Summary Cards */}
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                        <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 shadow-lg backdrop-blur-xl">
-                            <p className="text-sm text-slate-300">
-                                Total Requests
-                            </p>
-                            <h2 className="mt-2 text-3xl font-bold text-white">
-                                {totalRequests}
-                            </h2>
-                            <p className="mt-1 text-xs text-slate-400">
-                                All employee leave requests
-                            </p>
+                    <div className="tymly-dashboard-stat-grid tymly-leave-stat-grid">
+
+                        <div className="tymly-glass-card">
+                            <div className="tymly-stat-card-content">
+                                <div>
+                                    <p className="tymly-stat-card-label">Total Requests</p>
+                                    <h2 className="tymly-stat-card-value">{totalRequests}</h2>
+                                    <p className="tymly-stat-card-description">
+                                        All employee leave requests
+                                    </p>
+                                </div>
+                            </div>
                         </div>
 
-                        <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 shadow-lg backdrop-blur-xl">
-                            <p className="text-sm text-slate-300">
-                                Pending Requests
-                            </p>
-                            <h2 className="mt-2 text-3xl font-bold text-amber-300">
-                                {pendingRequests}
-                            </h2>
-                            <p className="mt-1 text-xs text-slate-400">
-                                Waiting for admin review
-                            </p>
+                        <div className="tymly-glass-card">
+                            <div className="tymly-stat-card-content">
+                                <div>
+                                    <p className="tymly-stat-card-label">Pending Requests</p>
+                                    <h2 className="tymly-stat-card-value">{pendingRequests}</h2>
+                                    <p className="tymly-stat-card-description">
+                                        Waiting for admin review
+                                    </p>
+                                </div>
+                            </div>
                         </div>
 
-                        <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 shadow-lg backdrop-blur-xl">
-                            <p className="text-sm text-slate-300">
-                                Approved Requests
-                            </p>
-                            <h2 className="mt-2 text-3xl font-bold text-emerald-300">
-                                {approvedRequests}
-                            </h2>
-                            <p className="mt-1 text-xs text-slate-400">
-                                Leave requests approved
-                            </p>
+                        <div className="tymly-glass-card">
+                            <div className="tymly-stat-card-content">
+                                <div>
+                                    <p className="tymly-stat-card-label">Approved Requests</p>
+                                    <h2 className="tymly-stat-card-value">{approvedRequests}</h2>
+                                    <p className="tymly-stat-card-description">
+                                        Leave requests approved
+                                    </p>
+                                </div>
+                            </div>
                         </div>
 
-                        <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 shadow-lg backdrop-blur-xl">
-                            <p className="text-sm text-slate-300">
-                                Rejected Requests
-                            </p>
-                            <h2 className="mt-2 text-3xl font-bold text-red-300">
-                                {rejectedRequests}
-                            </h2>
-                            <p className="mt-1 text-xs text-slate-400">
-                                Leave requests rejected
-                            </p>
+                        <div className="tymly-glass-card">
+                            <div className="tymly-stat-card-content">
+                                <div>
+                                    <p className="tymly-stat-card-label">Rejected Requests</p>
+                                    <h2 className="tymly-stat-card-value">{rejectedRequests}</h2>
+                                    <p className="tymly-stat-card-description">
+                                        Leave requests rejected
+                                    </p>
+                                </div>
+                            </div>
                         </div>
+
                     </div>
-                    
-                    {/* Search and Filters */}
-                    <div className="mt-8 rounded-2xl border border-white/25 bg-gradient-to-br from-white/[0.15] via-white/[0.09] to-white/[0.05] p-5 shadow-[0_18px_45px_rgba(0,0,0,0.20),inset_0_1px_0_rgba(255,255,255,0.24)] backdrop-blur-2xl sm:p-7">
+
+                    {/* Leave Requests and Filters */}
+                    <div className="tymly-glass-card mt-8 sm:p-7">
 
                         {/* Panel Heading */}
                         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                             <div>
-                                <h2 className="text-xl font-bold text-white">
-                                    Employee Leave Requests
+                                <h2 className="tymly-section-title">
+                                    Leave Requests
                                 </h2>
-                                <p className="mt-1 text-sm text-white/60">
-                                    View and review submitted leave requests.
+                                <p className="tymly-section-description">
+                                    View and manage employee leave requests.
                                 </p>
                             </div>
 
@@ -275,15 +340,7 @@ function AdminLeave() {
                                 disabled={loading}
                                 className="flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/[0.12] px-4 py-3 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] backdrop-blur-xl transition hover:border-[#A9DCEC]/60 hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-50"
                             >
-                                <svg
-                                    width="17"
-                                    height="17"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    strokeLinecap="round"
-                                >
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                                     <path d="M20 7v5h-5M4 17v-5h5" />
                                     <path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2" />
                                 </svg>
@@ -291,10 +348,10 @@ function AdminLeave() {
                             </button>
                         </div>
 
-                        {/* Search and Status Filter */}
+                        {/* SEARCH AND FILTERS */}
                         <div className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2">
 
-                            {/* Search Employee */}
+                            {/* SEARCH EMPLOYEE */}
                             <div className="relative">
                                 <svg
                                     className="absolute left-4 top-1/2 -translate-y-1/2 text-[#A9DCEC]"
@@ -312,20 +369,19 @@ function AdminLeave() {
 
                                 <input
                                     type="text"
+                                    placeholder="Search name or employee code..."
                                     value={searchTerm}
                                     onChange={(e) => setSearchTerm(e.target.value)}
-                                    placeholder="Search name or employee code..."
-                                    aria-label="Search employee"
-                                    className="w-full rounded-xl border border-white/25 bg-[#102D42]/50 py-3 pl-11 pr-4 text-sm text-white outline-none backdrop-blur-xl placeholder:text-white/45 transition focus:border-[#A9DCEC] focus:ring-2 focus:ring-[#A9DCEC]/20"
+                                    className="tymly-input w-full !pl-11"
                                 />
                             </div>
 
-                            {/* Request Status */}
+                            {/* STATUS FILTER */}
                             <select
                                 value={statusFilter}
                                 onChange={(e) => setStatusFilter(e.target.value)}
-                                aria-label="Filter by request status"
-                                className="w-full rounded-xl border border-white/25 bg-[#17445D] px-4 py-3 text-sm text-white outline-none transition focus:border-[#A9DCEC] focus:ring-2 focus:ring-[#A9DCEC]/20"
+                                aria-label="Filter by leave status"
+                                className="tymly-select w-full"
                             >
                                 <option value="all">All Requests</option>
                                 <option value="pending">Pending</option>
@@ -337,42 +393,44 @@ function AdminLeave() {
                     </div>
 
                     {/* Requests Table */}
-                    <div className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] shadow-xl backdrop-blur-xl">
-                        <div className="overflow-x-auto">
-                            <table className="w-full min-w-[1000px] text-left">
-                                <thead className="border-b border-white/10 bg-white/[0.04]">
-                                    <tr className="text-xs uppercase tracking-wider text-slate-400">
-                                        <th className="px-5 py-4">Employee</th>
-                                        <th className="px-5 py-4">Department</th>
-                                        <th className="px-5 py-4">Leave Type</th>
-                                        <th className="px-5 py-4">Start Date</th>
-                                        <th className="px-5 py-4">End Date</th>
-                                        <th className="px-5 py-4">Status</th>
-                                        <th className="px-5 py-4">Actions</th>
+                    <div className="tymly-glass-card mt-6 !p-0">
+
+                        <div className="tymly-dashboard-table-wrapper">
+                            <table className="tymly-dashboard-table min-w-[1100px]">
+
+                                <thead className="border-b border-[#A9DCEC]/20 bg-[#17445D]/90">
+                                    <tr className="text-xs font-bold uppercase tracking-wider text-[#DDF7FF]">
+                                        <th className="px-5 py-7">Employee</th>
+                                        <th className="px-5 py-7">Department</th>
+                                        <th className="px-5 py-7">Leave Type</th>
+                                        <th className="px-5 py-7">Start Date</th>
+                                        <th className="px-5 py-7">End Date</th>
+                                        <th className="px-5 py-7">Status</th>
+                                        <th className="px-5 py-7">Actions</th>
                                     </tr>
                                 </thead>
 
                                 <tbody className="divide-y divide-white/10">
                                     {loading ? (
                                         <tr>
-                                            <td colSpan="7" className="px-5 py-10 text-center text-sm text-slate-400">
+                                            <td colSpan="7" className="tymly-dashboard-message">
                                                 Loading leave requests...
                                             </td>
                                         </tr>
                                     ) : error ? (
                                         <tr>
-                                            <td colSpan="7" className="px-5 py-10 text-center text-sm text-red-300">
+                                            <td colSpan="7" className="tymly-dashboard-message !text-red-300">
                                                 {error}
                                             </td>
                                         </tr>
                                     ) : filteredRequests.length === 0 ? (
                                         <tr>
-                                            <td colSpan="7" className="px-5 py-10 text-center text-sm text-slate-400">
+                                            <td colSpan="7" className="tymly-dashboard-message">
                                                 No leave requests found.
                                             </td>
                                         </tr>
                                     ) : (
-                                        filteredRequests.map((request) => (
+                                        paginatedRequests.map((request) => (
                                             <tr
                                                 key={request.request_id}
                                                 className="text-sm text-slate-200 transition hover:bg-white/[0.03]"
@@ -394,11 +452,11 @@ function AdminLeave() {
                                                     {request.leave_type}
                                                 </td>
 
-                                                <td className="whitespace-nowrap px-5 py-4">
+                                                <td className="px-5 py-4 whitespace-nowrap">
                                                     {formatDate(request.start_date)}
                                                 </td>
 
-                                                <td className="whitespace-nowrap px-5 py-4">
+                                                <td className="px-5 py-4 whitespace-nowrap">
                                                     {formatDate(request.end_date)}
                                                 </td>
 
@@ -433,11 +491,64 @@ function AdminLeave() {
                                         ))
                                     )}
                                 </tbody>
+
                             </table>
                         </div>
 
-                        <div className="border-t border-white/10 px-5 py-4 text-xs text-slate-400">
-                            Showing {filteredRequests.length} of {requests.length} leave requests
+                        {/* Pagination */}
+                        <div className="tymly-pagination">
+
+                            <div className="tymly-pagination-summary">
+                                Showing {startRecord}–{endRecord} of {filteredRequests.length} leave requests
+                            </div>
+
+                            <div className="tymly-pagination-controls">
+
+                                <div className="tymly-pagination-page-size">
+                                    <label className="tymly-pagination-label">
+                                        Rows per page
+                                    </label>
+
+                                    <select
+                                        value={pageSize}
+                                        onChange={(e) => setPageSize(Number(e.target.value))}
+                                        className="tymly-select !w-auto !py-2"
+                                    >
+                                        <option value={10}>10</option>
+                                        <option value={20}>20</option>
+                                        <option value={50}>50</option>
+                                        <option value={70}>70</option>
+                                    </select>
+                                </div>
+
+                                <div className="tymly-pagination-navigation">
+
+                                    <button
+                                        type="button"
+                                        onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+                                        disabled={currentPage === 1}
+                                        className="tymly-pagination-button"
+                                    >
+                                        Previous
+                                    </button>
+
+                                    <span className="tymly-pagination-current">
+                                        Page {currentPage} of {totalPages}
+                                    </span>
+
+                                    <button
+                                        type="button"
+                                        onClick={() =>
+                                            setCurrentPage((prev) => Math.min(prev + 1, totalPages))
+                                        }
+                                        disabled={currentPage === totalPages}
+                                        className="tymly-pagination-button"
+                                    >
+                                        Next
+                                    </button>
+
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -445,6 +556,7 @@ function AdminLeave() {
                 {/* Leave Request Details Modal */}
                 {selectedRequest && (
                     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+
                         <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/25 bg-gradient-to-br from-[#17445D] to-[#10283E] p-6 shadow-2xl sm:p-8">
 
                             {/* Modal Header */}
@@ -469,8 +581,8 @@ function AdminLeave() {
                                     type="button"
                                     onClick={closeDetails}
                                     disabled={reviewing}
+                                    className="rounded-lg border border-[#A9DCEC]/20 bg-[#A9DCEC]/10 px-3 py-2 text-xl text-[#DDF7FF] transition hover:bg-[#A9DCEC]/20 hover:text-white disabled:opacity-50"
                                     aria-label="Close leave request details"
-                                    className="rounded-lg px-3 py-2 text-xl text-white/70 transition hover:bg-white/10 hover:text-white disabled:opacity-50"
                                 >
                                     ×
                                 </button>
@@ -478,6 +590,7 @@ function AdminLeave() {
 
                             {/* Leave Information */}
                             <div className="grid grid-cols-1 gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-4 sm:grid-cols-2">
+
                                 <div>
                                     <p className="text-xs text-[#A9DCEC]">Department</p>
                                     <p className="mt-1 text-sm text-white">
@@ -527,15 +640,16 @@ function AdminLeave() {
                                         {formatDate(selectedRequest.end_date)}
                                     </p>
                                 </div>
+
                             </div>
 
                             {/* Reason */}
                             <div className="mt-5">
-                                <p className="text-xs font-semibold text-[#A9DCEC]">
+                                <h3 className="text-base font-semibold text-white">
                                     Reason for Leave
-                                </p>
+                                </h3>
 
-                                <p className="mt-2 whitespace-pre-wrap rounded-xl border border-white/10 bg-white/[0.04] p-4 text-sm text-[#C8D9E6]">
+                                <p className="mt-3 whitespace-pre-wrap rounded-xl border border-white/10 bg-white/[0.04] p-4 text-sm text-[#C8D9E6]">
                                     {selectedRequest.reason || 'No reason provided.'}
                                 </p>
                             </div>
@@ -544,7 +658,7 @@ function AdminLeave() {
                             <div className="mt-5">
                                 <label
                                     htmlFor="adminRemarks"
-                                    className="text-xs font-semibold text-[#A9DCEC]"
+                                    className="text-base font-semibold text-white"
                                 >
                                     Admin Remarks
                                 </label>
@@ -556,10 +670,10 @@ function AdminLeave() {
                                         onChange={(e) => setAdminRemarks(e.target.value)}
                                         placeholder="Enter remarks for this leave request (optional)..."
                                         rows="3"
-                                        className="mt-2 w-full resize-none rounded-xl border border-white/10 bg-white/[0.04] p-4 text-sm text-white outline-none placeholder:text-slate-400 focus:border-[#A9DCEC]"
+                                        className="tymly-textarea mt-3 w-full resize-none"
                                     />
                                 ) : (
-                                    <p className="mt-2 whitespace-pre-wrap rounded-xl border border-white/10 bg-white/[0.04] p-4 text-sm text-[#C8D9E6]">
+                                    <p className="mt-3 whitespace-pre-wrap rounded-xl border border-white/10 bg-white/[0.04] p-4 text-sm text-[#C8D9E6]">
                                         {selectedRequest.admin_remarks || 'No remarks provided.'}
                                     </p>
                                 )}
@@ -574,17 +688,19 @@ function AdminLeave() {
 
                             {/* Modal Actions */}
                             <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+
                                 <button
                                     type="button"
                                     onClick={closeDetails}
                                     disabled={reviewing}
-                                    className="rounded-xl bg-[#A9DCEC] px-5 py-2.5 text-sm font-semibold text-[#10283E] transition hover:bg-[#8bc9df] disabled:opacity-50"
+                                    className="rounded-xl border border-[#A9DCEC]/30 bg-gradient-to-r from-[#A9DCEC] to-[#E8FAFF] px-5 py-2.5 text-sm font-semibold text-[#10283E] shadow-sm transition hover:brightness-105 disabled:opacity-50"
                                 >
                                     Close
                                 </button>
 
                                 {selectedRequest.status === 'Pending' && (
                                     <div className="flex flex-wrap gap-3">
+
                                         <button
                                             type="button"
                                             onClick={() => setConfirmStatus('Rejected')}
@@ -602,19 +718,26 @@ function AdminLeave() {
                                         >
                                             Approve
                                         </button>
+
                                     </div>
                                 )}
+
                             </div>
+
                         </div>
                     </div>
                 )}
 
+
                 {/* Confirmation Modal */}
                 {confirmStatus && selectedRequest && (
                     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 p-4">
-                        <div className="w-full max-w-md rounded-2xl border border-[#A9DCEC]/30 bg-gradient-to-br from-[#17445D] to-[#10283E] p-6 shadow-[0_0_30px_rgba(169,220,236,0.20),0_20px_60px_rgba(0,0,0,0.55)]">
 
+                        <div className="w-full max-w-md rounded-2xl border border-white/25 bg-gradient-to-br from-[#17445D] to-[#10283E] p-6 shadow-2xl sm:p-7">
+
+                            {/* Confirmation Icon */}
                             <div className="text-center">
+
                                 <div
                                     className={`mx-auto flex h-14 w-14 items-center justify-center rounded-full border ${
                                         confirmStatus === 'Approved'
@@ -645,18 +768,21 @@ function AdminLeave() {
                                     </span>?
                                 </p>
 
-                                <p className="mt-2 text-xs text-slate-400">
+                                <p className="mt-2 text-xs text-[#A9DCEC]/70">
                                     This action will update the leave request status.
                                 </p>
 
                                 {reviewMessage && (
-                                    <p className="mt-4 rounded-lg border border-red-400/20 bg-red-400/10 p-3 text-sm text-red-300">
+                                    <p className="mt-4 rounded-xl border border-red-400/20 bg-red-400/10 p-3 text-sm text-red-300">
                                         {reviewMessage}
                                     </p>
                                 )}
+
                             </div>
 
-                            <div className="mt-7 flex justify-center gap-3">
+                            {/* Confirmation Actions */}
+                            <div className="mt-7 flex flex-wrap justify-center gap-3">
+
                                 <button
                                     type="button"
                                     onClick={() => {
@@ -665,7 +791,7 @@ function AdminLeave() {
                                         setReviewMessage('');
                                     }}
                                     disabled={reviewing}
-                                    className="rounded-xl bg-[#A9DCEC] px-5 py-2.5 text-sm font-semibold text-[#10283E] transition hover:bg-[#8bc9df] disabled:opacity-50"
+                                    className="rounded-xl border border-[#A9DCEC]/30 bg-gradient-to-r from-[#A9DCEC] to-[#E8FAFF] px-5 py-2.5 text-sm font-semibold text-[#10283E] shadow-sm transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                     Cancel
                                 </button>
@@ -684,10 +810,18 @@ function AdminLeave() {
                                         ? 'Processing...'
                                         : `Yes, ${confirmStatus}`}
                                 </button>
+
                             </div>
+
                         </div>
                     </div>
                 )}
+
+                {/* Footer */}
+                <footer className="tymly-dashboard-footer mt-9">
+                    TYMLY · Time. People. Payroll.
+                </footer>
+
             </main>
         </div>
     );

@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+@import "./components.css";
+@import "./dashboard.css";
+@import "./forms.css";
+@import "./layout.css";
+@import "./sidebar.css";
+@import "./variables.css";

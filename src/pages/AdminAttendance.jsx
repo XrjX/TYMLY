@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import DashboardBackground from '../components/DashboardBackground';
 import DashboardSidebar from '../components/DashboardSidebar';
@@ -10,6 +9,8 @@ function AdminAttendance() {
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedDate, setSelectedDate] = useState('');
     const [statusFilter, setStatusFilter] = useState('all');
+    const [currentPage, setCurrentPage] = useState(1);
+    const [pageSize, setPageSize] = useState(20);
     const [selectedRecord, setSelectedRecord] = useState(null);
 
     const fetchAttendance = async () => {
@@ -68,6 +69,17 @@ function AdminAttendance() {
         return matchesSearch && matchesDate && matchesStatus;
     });
 
+    const totalPages = Math.ceil(filteredRecords.length / pageSize);
+
+    const paginatedRecords = filteredRecords.slice(
+        (currentPage - 1) * pageSize,
+        currentPage * pageSize
+    );
+
+    useEffect(() => {
+        setCurrentPage(1);
+    }, [searchTerm, selectedDate, statusFilter, pageSize]);
+
     const today = new Date().toLocaleDateString('en-CA');
 
     const totalRecords = records.length;
@@ -82,121 +94,125 @@ function AdminAttendance() {
     ).length;
 
     return (
-        <div className="relative flex min-h-screen bg-[#10283E]">
+        <div className="tymly-page">
             <DashboardBackground />
             <DashboardSidebar role="admin" />
 
-            <main className="relative z-10 min-h-screen min-w-0 flex-1 overflow-hidden px-4 py-8 sm:px-8 lg:px-10">
-                <div className="relative z-10 mx-auto max-w-7xl">
+            <main className="tymly-main">
+                <div className="tymly-page-container">
 
                     {/* PAGE HEADER */}
-<header className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/25 bg-gradient-to-r from-white/[0.15] to-white/[0.07] px-5 py-5 shadow-[0_12px_35px_rgba(0,0,0,0.16),inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-2xl">
+                    <header className="tymly-header">
 
-    <div className="flex items-center gap-3">
+                        <div className="tymly-dashboard-brand">
 
-        {/* Attendance Calendar Icon */}
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/25 bg-white/[0.13] shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_4px_15px_rgba(0,0,0,0.12)]">
+                            <div className="tymly-dashboard-logo">
+                                <svg
+                                    width="29"
+                                    height="29"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="#A9DCEC"
+                                    strokeWidth="1.8"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                >
+                                    <rect x="3" y="5" width="18" height="16" rx="2" />
+                                    <path d="M16 3v4M8 3v4M3 10h18" />
+                                    <path d="m9 15 2 2 4-4" />
+                                </svg>
+                            </div>
 
-            <svg
-                width="29"
-                height="29"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#A9DCEC"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-            >
-                <rect x="3" y="5" width="18" height="16" rx="2" />
-                <path d="M16 3v4M8 3v4M3 10h18" />
-                <path d="m9 15 2 2 4-4" />
-            </svg>
+                            <div>
+                                <h1 className="tymly-dashboard-brand-name">
+                                    TYMLY<span>.</span>
+                                </h1>
 
-        </div>
+                                <p className="tymly-dashboard-brand-label">
+                                    ATTENDANCE MANAGEMENT
+                                </p>
+                            </div>
 
-        <div>
-            <h1 className="text-xl font-extrabold tracking-wider text-white">
-                TYMLY<span className="text-[#A9DCEC]">.</span>
-            </h1>
+                        </div>
 
-            <p className="text-[10px] font-semibold tracking-[0.2em] text-[#C8D9E6]">
-                ATTENDANCE
-            </p>
-        </div>
+                        <div className="tymly-dashboard-portal">
+                            <span className="tymly-dashboard-portal-dot" />
+                            <span className="tymly-dashboard-portal-text">
+                                ADMIN PORTAL
+                            </span>
+                        </div>
 
-    </div>
-
-    <div className="flex items-center gap-2 rounded-xl border border-white/20 bg-white/[0.09] px-4 py-3 backdrop-blur-xl">
-        <span className="h-2 w-2 animate-pulse rounded-full bg-[#A9DCEC] shadow-[0_0_12px_rgba(169,220,236,0.9)]" />
-        <span className="text-xs font-semibold tracking-wide text-[#C8D9E6]">
-            ADMIN PORTAL
-        </span>
-    </div>
-
-</header>
+                    </header>
 
                     {/* ATTENDANCE SECTION */}
-<section className="mb-9">
-    <p className="text-xs font-semibold tracking-[0.22em] text-[#A9DCEC]">
-        ADMINISTRATOR / ATTENDANCE
-    </p>
+                    <section className="tymly-page-intro">
+                        <p className="tymly-eyebrow">
+                            ADMINISTRATOR / ATTENDANCE
+                        </p>
 
-    <h2 className="mt-3 text-3xl font-extrabold text-white sm:text-4xl">
-        Attendance Management
-    </h2>
+                        <h2 className="tymly-page-title">
+                            Attendance Management
+                        </h2>
 
-    <p className="mt-2 text-sm text-white/65">
-        Monitor employee attendance, working hours, and shift completion.
-    </p>
+                        <p className="tymly-page-description">
+                            Monitor employee attendance, working hours, and shift completion.
+                        </p>
 
-    <div className="mt-5 h-1 w-16 rounded-full bg-gradient-to-r from-[#A9DCEC] to-[#397C98] shadow-[0_0_12px_rgba(169,220,236,0.5)]" />
-</section>
+                        <div className="tymly-title-accent" />
+
+                    </section>
 
                     {/* Statistics */}
-                    <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                    <div className="tymly-dashboard-stat-grid">
 
-                        <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 shadow-lg backdrop-blur-xl">
-                            <p className="text-sm text-slate-300">Total Records</p>
-                            <h2 className="mt-2 text-3xl font-bold text-white">
-                                {totalRecords}
-                            </h2>
-                            <p className="mt-1 text-xs text-slate-400">
-                                All attendance records
-                            </p>
+                        <div className="tymly-glass-card">
+                            <div className="tymly-stat-card-content">
+                                <div>
+                                    <p className="tymly-stat-card-label">Total Records</p>
+                                    <h2 className="tymly-stat-card-value">{totalRecords}</h2>
+                                    <p className="tymly-stat-card-description">
+                                        All attendance records
+                                    </p>
+                                </div>
+                            </div>
                         </div>
 
-                        <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 shadow-lg backdrop-blur-xl">
-                            <p className="text-sm text-slate-300">Present Today</p>
-                            <h2 className="mt-2 text-3xl font-bold text-[#A9DCEC]">
-                                {presentToday}
-                            </h2>
-                            <p className="mt-1 text-xs text-slate-400">
-                                Employees with a time-in record today
-                            </p>
+                        <div className="tymly-glass-card">
+                            <div className="tymly-stat-card-content">
+                                <div>
+                                    <p className="tymly-stat-card-label">Present Today</p>
+                                    <h2 className="tymly-stat-card-value">{presentToday}</h2>
+                                    <p className="tymly-stat-card-description">
+                                        Employees with a time-in record today
+                                    </p>
+                                </div>
+                            </div>
                         </div>
 
-                        <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 shadow-lg backdrop-blur-xl">
-                            <p className="text-sm text-slate-300">Incomplete Shifts</p>
-                            <h2 className="mt-2 text-3xl font-bold text-amber-300">
-                                {incompleteShifts}
-                            </h2>
-                            <p className="mt-1 text-xs text-slate-400">
-                                Employees who have not timed out
-                            </p>
+                        <div className="tymly-glass-card">
+                            <div className="tymly-stat-card-content">
+                                <div>
+                                    <p className="tymly-stat-card-label">Incomplete Shifts</p>
+                                    <h2 className="tymly-stat-card-value">{incompleteShifts}</h2>
+                                    <p className="tymly-stat-card-description">
+                                        Employees who have not timed out
+                                    </p>
+                                </div>
+                            </div>
                         </div>
 
                     </div>
-                    
+
                     {/* Attendance Records and Filters */}
-                    <div className="mt-8 rounded-2xl border border-white/25 bg-gradient-to-br from-white/[0.15] via-white/[0.09] to-white/[0.05] p-5 shadow-[0_18px_45px_rgba(0,0,0,0.20),inset_0_1px_0_rgba(255,255,255,0.24)] backdrop-blur-2xl sm:p-7">
+                    <div className="tymly-glass-card mt-8 sm:p-7">
 
                         {/* Panel Heading */}
                         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                             <div>
-                                <h2 className="text-xl font-bold text-white">
+                                <h2 className="tymly-section-title">
                                     Attendance Records
                                 </h2>
-                                <p className="mt-1 text-sm text-white/60">
+                                <p className="tymly-section-description">
                                     View and monitor employee attendance history.
                                 </p>
                             </div>
@@ -239,7 +255,7 @@ function AdminAttendance() {
                                     placeholder="Search name or employee code..."
                                     value={searchTerm}
                                     onChange={(e) => setSearchTerm(e.target.value)}
-                                    className="w-full rounded-xl border border-white/25 bg-[#102D42]/50 py-3 pl-11 pr-4 text-sm text-white outline-none backdrop-blur-xl placeholder:text-white/45 transition focus:border-[#A9DCEC] focus:ring-2 focus:ring-[#A9DCEC]/20"
+                                    className="tymly-input w-full !pl-11"
                                 />
                             </div>
 
@@ -249,7 +265,7 @@ function AdminAttendance() {
                                 value={selectedDate}
                                 onChange={(e) => setSelectedDate(e.target.value)}
                                 aria-label="Filter by work date"
-                                className="w-full rounded-xl border border-white/25 bg-[#17445D] px-4 py-3 text-sm text-white outline-none transition focus:border-[#A9DCEC] focus:ring-2 focus:ring-[#A9DCEC]/20"
+                                className="tymly-input w-full"
                             />
 
                             {/* SHIFT STATUS FILTER */}
@@ -257,7 +273,7 @@ function AdminAttendance() {
                                 value={statusFilter}
                                 onChange={(e) => setStatusFilter(e.target.value)}
                                 aria-label="Filter by shift status"
-                                className="w-full rounded-xl border border-white/25 bg-[#17445D] px-4 py-3 text-sm text-white outline-none transition focus:border-[#A9DCEC] focus:ring-2 focus:ring-[#A9DCEC]/20"
+                                className="tymly-select w-full"
                             >
                                 <option value="all">All Shifts</option>
                                 <option value="in_progress">In Progress</option>
@@ -271,44 +287,44 @@ function AdminAttendance() {
 
 
                     {/* Attendance Table */}
-                    <div className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] shadow-xl backdrop-blur-xl">
+                    <div className="tymly-glass-card mt-6 !p-0">
 
-                        <div className="overflow-x-auto">
-                            <table className="w-full min-w-[1100px] text-left">
-                                <thead className="border-b border-white/10 bg-white/[0.04]">
-                                    <tr className="text-xs uppercase tracking-wider text-slate-400">
-                                        <th className="px-5 py-4">Employee</th>
-                                        <th className="px-5 py-4">Department</th>
-                                        <th className="px-5 py-4">Work Date</th>
-                                        <th className="px-5 py-4">Time In</th>
-                                        <th className="px-5 py-4">Time Out</th>
-                                        <th className="px-5 py-4">Hours Worked</th>
-                                        <th className="px-5 py-4">Attendance / Work Status</th>
-                                        <th className="px-5 py-4">Actions</th>
+                        <div className="tymly-dashboard-table-wrapper">
+                            <table className="tymly-dashboard-table min-w-[1100px]">
+                                <thead className="border-b border-[#A9DCEC]/20 bg-[#17445D]/90">
+                                   <tr className="text-xs font-bold uppercase tracking-wider text-[#DDF7FF]">
+                                        <th className="px-5 py-7">Employee</th>
+                                        <th className="px-5 py-7">Department</th>
+                                        <th className="px-5 py-7">Work Date</th>
+                                        <th className="px-5 py-7">Time In</th>
+                                        <th className="px-5 py-7">Time Out</th>
+                                        <th className="px-5 py-7">Hours Worked</th>
+                                        <th className="px-5 py-7">Attendance / Work Status</th>
+                                        <th className="px-5 py-7">Actions</th>
                                     </tr>
                                 </thead>
 
                                 <tbody className="divide-y divide-white/10">
                                     {loading ? (
                                         <tr>
-                                            <td colSpan="8" className="px-5 py-10 text-center text-sm text-slate-400">
+                                            <td colSpan="8" className="tymly-dashboard-message">
                                                 Loading attendance records...
                                             </td>
                                         </tr>
                                     ) : error ? (
                                         <tr>
-                                            <td colSpan="8" className="px-5 py-10 text-center text-sm text-red-300">
+                                            <td colSpan="8" className="tymly-dashboard-message !text-red-300">
                                                 {error}
                                             </td>
                                         </tr>
                                     ) : filteredRecords.length === 0 ? (
                                         <tr>
-                                            <td colSpan="8" className="px-5 py-10 text-center text-sm text-slate-400">
+                                            <td colSpan="8" className="tymly-dashboard-message">
                                                 No attendance records found.
                                             </td>
                                         </tr>
                                     ) : (
-                                        filteredRecords.map((record) => (
+                                        paginatedRecords.map((record) => (
                                             <tr key={record.attendance_id} className="text-sm text-slate-200 transition hover:bg-white/[0.03]">
 
                                                 <td className="px-5 py-4">
@@ -402,8 +418,63 @@ function AdminAttendance() {
                             </table>
                         </div>
 
-                        <div className="border-t border-white/10 px-5 py-4 text-xs text-slate-400">
-                            Showing {filteredRecords.length} of {records.length} attendance records
+                        <div className="tymly-pagination">
+                            <div className="tymly-pagination-summary">
+                                Showing {filteredRecords.length === 0 ? 0 : (currentPage - 1) * pageSize + 1}
+                                {'–'}
+                                {Math.min(currentPage * pageSize, filteredRecords.length)}
+                                {' of '}
+                                {filteredRecords.length} attendance records
+                            </div>
+
+                            <div className="tymly-pagination-controls">
+
+                                <div className="tymly-pagination-page-size">
+                                    <label
+                                        htmlFor="attendance-page-size"
+                                        className="tymly-pagination-label"
+                                    >
+                                        Rows per page
+                                    </label>
+
+                                    <select
+                                        id="attendance-page-size"
+                                        value={pageSize}
+                                        onChange={(e) => setPageSize(Number(e.target.value))}
+                                        className="tymly-select !w-auto !py-2"
+                                    >
+                                        <option value={10}>10</option>
+                                        <option value={20}>20</option>
+                                        <option value={50}>50</option>
+                                        <option value={70}>70</option>
+                                    </select>
+                                </div>
+
+                                <div className="tymly-pagination-navigation">
+                                    <button
+                                        type="button"
+                                        onClick={() => setCurrentPage((page) => Math.max(page - 1, 1))}
+                                        disabled={currentPage === 1}
+                                        className="tymly-pagination-button"
+                                    >
+                                        Previous
+                                    </button>
+
+                                    <span className="tymly-pagination-current">
+                                        Page {currentPage} of {Math.max(totalPages, 1)}
+                                    </span>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => setCurrentPage((page) => Math.min(page + 1, totalPages))}
+                                        disabled={currentPage >= totalPages}
+                                        className="tymly-pagination-button"
+                                    >
+                                        Next
+                                    </button>
+                                </div>
+
+                            </div>
                         </div>
 
                     </div>
@@ -436,7 +507,7 @@ function AdminAttendance() {
                                     <button
                                         type="button"
                                         onClick={() => setSelectedRecord(null)}
-                                        className="rounded-lg px-3 py-2 text-xl text-white/70 transition hover:bg-white/10 hover:text-white"
+                                        className="rounded-lg border border-[#A9DCEC]/20 bg-[#A9DCEC]/10 px-3 py-2 text-xl text-[#DDF7FF] transition hover:bg-[#A9DCEC]/20 hover:text-white"
                                         aria-label="Close attendance details"
                                     >
                                         ×
@@ -605,7 +676,7 @@ function AdminAttendance() {
                                     <button
                                         type="button"
                                         onClick={() => setSelectedRecord(null)}
-                                        className="rounded-xl bg-[#A9DCEC] px-5 py-2.5 text-sm font-semibold text-[#10283E] transition hover:bg-[#8bc9df]"
+                                        className="rounded-xl border border-[#A9DCEC]/30 bg-gradient-to-r from-[#A9DCEC] to-[#E8FAFF] px-5 py-2.5 text-sm font-semibold text-[#10283E] shadow-sm transition hover:brightness-105"
                                     >
                                         Close
                                     </button>
@@ -614,6 +685,10 @@ function AdminAttendance() {
                             </div>
                         </div>
                     )}
+
+                    {/* Footer */}
+                    <footer className="tymly-dashboard-footer mt-9">
+                    </footer>
 
                 </div>
             </main>

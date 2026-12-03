@@ -152,276 +152,337 @@ function StaffPayroll() {
     );
 
     return (
-        <div className="relative flex min-h-screen bg-[#10283E]">
+        <div className="tymly-page">
             <DashboardBackground />
-
             <DashboardSidebar role="staff" />
 
-            <main className="relative z-10 min-h-screen min-w-0 flex-1 overflow-hidden px-4 py-8 sm:px-8 lg:px-10">
-                <div className="relative z-10 mx-auto max-w-7xl space-y-6">
-                            {/* Page Header */}
+            <main className="tymly-main">
+                <div className="tymly-page-container">
+
+                    {/* PAGE HEADER */}
+                    <header className="tymly-header">
+
+                        <div className="tymly-dashboard-brand">
+
+                            <div className="tymly-dashboard-logo">
+                                <svg
+                                    width="29"
+                                    height="29"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="#A9DCEC"
+                                    strokeWidth="1.8"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                >
+                                    <rect x="5" y="2" width="14" height="20" rx="2" />
+                                    <path d="M8 6h8M8 11h2m4 0h2M8 15h2m4 0h2M8 19h2m4 0h2" />
+                                </svg>
+                            </div>
+
                             <div>
-                                <p className="text-xs font-semibold tracking-[0.3em] text-[#A9DCEC]">
-                                    TYMLY / EMPLOYEE PORTAL
+                                <h1 className="tymly-dashboard-brand-name">
+                                    TYMLY<span>.</span>
+                                </h1>
+
+                                <p className="tymly-dashboard-brand-label">
+                                    PAYROLL MANAGEMENT
                                 </p>
-
-                                <div className="flex flex-wrap items-center justify-between gap-3 mt-2">
-                                    <div>
-                                        <h1 className="text-3xl font-bold text-white">
-                                            My Payroll
-                                        </h1>
-                                        <p className="text-sm text-white/60 mt-1">
-                                            View your payroll records and payslips.
-                                        </p>
-                                    </div>
-
-                                    <span className="text-xs font-semibold tracking-widest text-[#A9DCEC] border border-white/15 rounded-full px-4 py-2">
-                                        STAFF PORTAL
-                                    </span>
-                                </div>
                             </div>
 
-                            {/* Summary Cards */}
-                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        </div>
 
-                                <div className="rounded-2xl border border-white/10 bg-white/[0.07] backdrop-blur-xl p-5">
-                                    <p className="text-sm text-white/60">Payroll Records</p>
-                                    <p className="text-3xl font-bold text-white mt-2">
+                        <div className="tymly-dashboard-portal">
+                            <span className="tymly-dashboard-portal-dot" />
+                            <span className="tymly-dashboard-portal-text">
+                                STAFF PORTAL
+                            </span>
+                        </div>
+
+                    </header>
+
+                    {/* PAYROLL SECTION */}
+                    <section className="tymly-page-intro">
+
+                        <p className="tymly-eyebrow">
+                            STAFF / PAYROLL
+                        </p>
+
+                        <h2 className="tymly-page-title">
+                            My Payroll
+                        </h2>
+
+                        <p className="tymly-page-description">
+                            View your payroll records, review your earnings, and download your payslips.
+                        </p>
+
+                        <div className="tymly-title-accent" />
+
+                    </section>
+
+                    {/* SUMMARY CARDS */}
+                    <div className="tymly-dashboard-stat-grid">
+
+                        <div className="tymly-glass-card">
+                            <div className="tymly-stat-card-content">
+                                <div>
+                                    <p className="tymly-stat-card-label">Payroll Records</p>
+                                    <h2 className="tymly-stat-card-value">
                                         {payrollRecords.length}
+                                    </h2>
+                                    <p className="tymly-stat-card-description">
+                                        Your generated payroll records
                                     </p>
                                 </div>
+                            </div>
+                        </div>
 
-                                <div className="rounded-2xl border border-white/10 bg-white/[0.07] backdrop-blur-xl p-5">
-                                    <p className="text-sm text-white/60">Total Hours</p>
-                                    <p className="text-3xl font-bold text-white mt-2">
+                        <div className="tymly-glass-card">
+                            <div className="tymly-stat-card-content">
+                                <div>
+                                    <p className="tymly-stat-card-label">Total Hours</p>
+                                    <h2 className="tymly-stat-card-value">
                                         {totalHours.toFixed(2)}
+                                    </h2>
+                                    <p className="tymly-stat-card-description">
+                                        Recorded working hours
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="tymly-glass-card">
+                            <div className="tymly-stat-card-content">
+                                <div>
+                                    <p className="tymly-stat-card-label">Total Gross Pay</p>
+                                    <h2 className="tymly-stat-card-value">
+                                        {formatCurrency(totalGrossPay)}
+                                    </h2>
+                                    <p className="tymly-stat-card-description">
+                                        Combined gross earnings
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    {/* Payroll Records */}
+                    <section className="tymly-glass-card mt-8 !p-0">
+
+                        <div className="p-5 sm:p-6">
+                            <h2 className="tymly-section-title">Payroll History</h2>
+                            <p className="tymly-section-description">Your generated payroll records.</p>
+                        </div>
+
+                        {loading ? (
+                            <div className="text-center py-12 text-white/60">
+                                Loading payroll records...
+                            </div>
+                        ) : error ? (
+                            <div className="rounded-xl border border-red-400/20 bg-red-400/10 p-4 text-sm text-red-200">
+                                {error}
+                            </div>
+                        ) : payrollRecords.length === 0 ? (
+                            <div className="text-center py-12">
+                                <p className="text-white font-medium">
+                                    No payroll records yet.
+                                </p>
+                                <p className="text-sm text-white/50 mt-2">
+                                    Your generated payslips will appear here.
+                                </p>
+                            </div>
+                        ) : (
+                            <div className="tymly-dashboard-table-wrapper">
+                                <table className="tymly-dashboard-table min-w-[900px]">
+                                    <thead className="border-b border-[#A9DCEC]/20 bg-[#17445D]/90">
+                                        <tr className="text-xs font-bold uppercase tracking-wider text-[#DDF7FF]">
+                                            <th className="px-5 py-7">Payroll Period</th>
+                                            <th className="px-5 py-7">Total Hours</th>
+                                            <th className="px-5 py-7">Hourly Rate</th>
+                                            <th className="px-5 py-7">Gross Pay</th>
+                                            <th className="px-5 py-7">Generated</th>
+                                            <th className="px-5 py-7 text-center">Action</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        {payrollRecords.map((record) => (
+                                            <tr
+                                                key={record.payroll_id}
+                                                className="text-sm text-slate-200 transition hover:bg-white/[0.03]"
+                                            >
+                                                <td className="px-5 py-5 font-medium text-white">
+                                                    {formatDate(record.period_start)}
+                                                    <span className="text-white/40 mx-2">—</span>
+                                                    {formatDate(record.period_end)}
+                                                </td>
+
+                                                <td className="px-5 py-5">
+                                                    {Number(record.total_hours).toFixed(2)} hrs
+                                                </td>
+
+                                                <td className="px-5 py-5">
+                                                    {formatPDFCurrency(record.hourly_rate)}
+                                                </td>
+
+                                                <td className="px-5 py-5 font-semibold text-[#A9DCEC]">
+                                                    {formatPDFCurrency(record.gross_pay)}
+                                                </td>
+
+                                                <td className="px-5 py-5 text-white/50"
+>
+                                                    {formatDate(record.generated_at)}
+                                                </td>
+
+                                                <td className="px-5 py-5 text-center">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setSelectedPayroll(record)}
+                                                        className="rounded-lg border border-[#A9DCEC]/20 bg-[#A9DCEC]/10 px-4 py-2 text-xs font-semibold text-[#DDF7FF] transition hover:bg-[#A9DCEC]/20"
+                                                    >
+                                                        View Payslip
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        )}
+
+                    </section>
+
+                    {/* Payslip Modal */}
+                    {selectedPayroll && (
+                        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+                            <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-white/25 bg-gradient-to-br from-[#17445D] to-[#10283E] p-6 shadow-2xl sm:p-8">
+
+                                <div className="mb-7 flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+                                    <div>
+                                        <p className="text-xs font-bold tracking-[0.2em] text-[#A9DCEC]">
+                                            TYMLY / EMPLOYEE PORTAL
+                                        </p>
+                                        <h2 className="mt-2 text-2xl font-bold text-white">
+                                            Payslip
+                                        </h2>
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => setSelectedPayroll(null)}
+                                        className="rounded-lg border border-[#A9DCEC]/20 bg-[#A9DCEC]/10 px-3 py-2 text-xl text-[#DDF7FF] transition hover:bg-[#A9DCEC]/20 hover:text-white"
+                                        aria-label="Close payslip details"
+                                    >
+                                        ×
+                                    </button>
+                                </div>
+
+                                <div className="mt-5 space-y-4 text-sm">
+                                    <div className="rounded-xl border border-white/10 bg-white/[0.05] p-4">
+                                        <p className="text-xs uppercase tracking-widest text-white/40">
+                                            Employee Information
+                                        </p>
+
+                                        <h3 className="mt-2 text-lg font-bold text-white">
+                                            {selectedPayroll.first_name} {selectedPayroll.last_name}
+                                        </h3>
+
+                                        <p className="mt-1 text-sm text-white/60">
+                                            {selectedPayroll.employee_code}
+                                        </p>
+
+                                        <div className="mt-3 grid grid-cols-2 gap-3">
+                                            <div>
+                                                <p className="text-xs text-white/40">Department</p>
+                                                <p className="mt-1 text-sm text-white">
+                                                    {selectedPayroll.department || '—'}
+                                                </p>
+                                            </div>
+
+                                            <div>
+                                                <p className="text-xs text-white/40">Position</p>
+                                                <p className="mt-1 text-sm text-white">
+                                                    {selectedPayroll.position || '—'}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p className="text-white/50">Payroll Period</p>
+                                        <p className="mt-1 font-semibold text-white">
+                                            {formatDate(selectedPayroll.period_start)} — {formatDate(selectedPayroll.period_end)}
+                                        </p>
+                                    </div>
+
+                                    <div className="flex justify-between border-b border-white/10 pb-3">
+                                        <span className="text-white/60">Total Hours</span>
+                                        <span className="font-medium text-white">
+                                            {Number(selectedPayroll.total_hours).toFixed(2)} hrs
+                                        </span>
+                                    </div>
+
+                                    <div className="flex justify-between border-b border-white/10 pb-3">
+                                        <span className="text-white/60">Hourly Rate</span>
+                                        <span className="font-medium text-white">
+                                            {formatCurrency(selectedPayroll.hourly_rate)}
+                                        </span>
+                                    </div>
+
+                                    <div className="flex justify-between border-b border-white/10 pb-3">
+                                        <span className="text-white/60">Gross Pay</span>
+                                        <span className="font-bold text-[#A9DCEC]">
+                                            {formatCurrency(selectedPayroll.gross_pay)}
+                                        </span>
+                                    </div>
+
+                                    <div className="flex justify-between">
+                                        <span className="text-white/60">Generated Date</span>
+                                        <span className="text-white">
+                                            {formatDate(selectedPayroll.generated_at)}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.04] p-4 text-center">
+                                    <p className="text-xs uppercase tracking-widest text-white/50">
+                                        Total Gross Pay
+                                    </p>
+                                    <p className="mt-2 text-3xl font-bold text-[#A9DCEC]">
+                                        {formatCurrency(selectedPayroll.gross_pay)}
                                     </p>
                                 </div>
 
-                                <div className="rounded-2xl border border-white/10 bg-white/[0.07] backdrop-blur-xl p-5">
-                                    <p className="text-sm text-white/60">Total Gross Pay</p>
-                                    <p className="text-3xl font-bold text-[#A9DCEC] mt-2">
-                                        {formatCurrency(totalGrossPay)}
-                                    </p>
-                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => downloadPayslip(selectedPayroll)}
+                                    className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl border border-[#A9DCEC]/30 bg-gradient-to-r from-[#A9DCEC] to-[#E8FAFF] px-5 py-3 text-sm font-semibold text-[#10283E] shadow-sm transition hover:brightness-105"
+                                >
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="18"
+                                        height="18"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    >
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                        <polyline points="7 10 12 15 17 10" />
+                                        <line x1="12" y1="15" x2="12" y2="3" />
+                                    </svg>
+
+                                    Download Payslip PDF
+                                </button>
 
                             </div>
-
-                            {/* Payroll Records */}
-                            <section className="rounded-2xl border border-white/10 bg-white/[0.07] backdrop-blur-xl p-5 sm:p-6">
-
-                                <div className="mb-5">
-                                    <h2 className="text-lg font-semibold text-white">
-                                        Payroll History
-                                    </h2>
-                                    <p className="text-sm text-white/50 mt-1">
-                                        Your generated payroll records.
-                                    </p>
-                                </div>
-
-                                {loading ? (
-                                    <div className="text-center py-12 text-white/60">
-                                        Loading payroll records...
-                                    </div>
-                                ) : error ? (
-                                    <div className="rounded-xl border border-red-400/20 bg-red-400/10 p-4 text-sm text-red-200">
-                                        {error}
-                                    </div>
-                                ) : payrollRecords.length === 0 ? (
-                                    <div className="text-center py-12">
-                                        <p className="text-white font-medium">
-                                            No payroll records yet.
-                                        </p>
-                                        <p className="text-sm text-white/50 mt-2">
-                                            Your generated payslips will appear here.
-                                        </p>
-                                    </div>
-                                ) : (
-                                    <div className="overflow-x-auto">
-                                        <table className="w-full min-w-[700px] text-left">
-                                            <thead>
-                                                <tr className="border-b border-white/10 text-xs uppercase tracking-wider text-white/50">
-                                                    <th className="px-4 py-4">Payroll Period</th>
-                                                    <th className="px-4 py-4">Total Hours</th>
-                                                    <th className="px-4 py-4">Hourly Rate</th>
-                                                    <th className="px-4 py-4">Gross Pay</th>
-                                                    <th className="px-4 py-4">Generated</th>
-                                                    <th className="px-4 py-4 text-center">Action</th>
-                                                </tr>
-                                            </thead>
-
-                                            <tbody>
-                                                {payrollRecords.map((record) => (
-                                                    <tr
-                                                        key={record.payroll_id}
-                                                        className="border-b border-white/[0.06] text-sm text-white/80 hover:bg-white/[0.04]"
-                                                    >
-                                                        <td className="px-4 py-4 font-medium text-white">
-                                                            {formatDate(record.period_start)}
-                                                            <span className="text-white/40 mx-2">—</span>
-                                                            {formatDate(record.period_end)}
-                                                        </td>
-
-                                                        <td className="px-4 py-4">
-                                                            {Number(record.total_hours).toFixed(2)} hrs
-                                                        </td>
-
-                                                        <td className="px-4 py-4">
-                                                            {formatPDFCurrency(record.hourly_rate)}
-                                                        </td>
-
-                                                        <td className="px-4 py-4 font-semibold text-[#A9DCEC]">
-                                                            {formatPDFCurrency(record.gross_pay)}
-                                                        </td>
-
-                                                        <td className="px-4 py-4 text-white/50">
-                                                            {formatDate(record.generated_at)}
-                                                        </td>
-
-                                                        <td className="px-4 py-4 text-center">
-                                                            <button
-                                                                type="button"
-                                                                onClick={() => setSelectedPayroll(record)}
-                                                                className="rounded-lg border border-[#A9DCEC]/30 bg-[#A9DCEC]/10 px-4 py-2 text-xs font-semibold text-[#A9DCEC] transition hover:bg-[#A9DCEC]/20"
-                                                            >
-                                                                View Payslip
-                                                            </button>
-                                                        </td>
-                                                    </tr>
-                                                ))}
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                )}
-
-                            </section>
-
-                            {/* Payslip Modal */}
-                            {selectedPayroll && (
-                                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-                                    <div className="w-full max-w-lg rounded-2xl border border-white/15 bg-[#15364F] p-6 shadow-2xl">
-
-                                        <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                                            <div>
-                                                <p className="text-xs font-semibold tracking-[0.25em] text-[#A9DCEC]">
-                                                    TYMLY / EMPLOYEE PORTAL
-                                                </p>
-                                                <h2 className="mt-2 text-2xl font-bold text-white">
-                                                    Payslip
-                                                </h2>
-                                            </div>
-
-                                            <button
-                                                type="button"
-                                                onClick={() => setSelectedPayroll(null)}
-                                                className="rounded-lg bg-[#A9DCEC]/15 px-3 py-2 text-sm text-[#A9DCEC] hover:bg-[#A9DCEC]/25"
-                                            >
-                                                Close
-                                            </button>
-                                        </div>
-
-                                        <div className="space-y-4 py-5 text-sm">
-                                            <div className="rounded-xl border border-white/10 bg-white/[0.05] p-4">
-                                                <p className="text-xs uppercase tracking-widest text-white/40">
-                                                    Employee Information
-                                                </p>
-
-                                                <h3 className="mt-2 text-lg font-bold text-white">
-                                                    {selectedPayroll.first_name} {selectedPayroll.last_name}
-                                                </h3>
-
-                                                <p className="mt-1 text-sm text-white/60">
-                                                    {selectedPayroll.employee_code}
-                                                </p>
-
-                                                <div className="mt-3 grid grid-cols-2 gap-3">
-                                                    <div>
-                                                        <p className="text-xs text-white/40">Department</p>
-                                                        <p className="mt-1 text-sm text-white">
-                                                            {selectedPayroll.department || '—'}
-                                                        </p>
-                                                    </div>
-
-                                                    <div>
-                                                        <p className="text-xs text-white/40">Position</p>
-                                                        <p className="mt-1 text-sm text-white">
-                                                            {selectedPayroll.position || '—'}
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                            </div>
-<div>
-                                                <p className="text-white/50">Payroll Period</p>
-                                                <p className="mt-1 font-semibold text-white">
-                                                    {formatDate(selectedPayroll.period_start)} — {formatDate(selectedPayroll.period_end)}
-                                                </p>
-                                            </div>
-
-                                            <div className="flex justify-between border-b border-white/10 pb-3">
-                                                <span className="text-white/60">Total Hours</span>
-                                                <span className="font-medium text-white">
-                                                    {Number(selectedPayroll.total_hours).toFixed(2)} hrs
-                                                </span>
-                                            </div>
-
-                                            <div className="flex justify-between border-b border-white/10 pb-3">
-                                                <span className="text-white/60">Hourly Rate</span>
-                                                <span className="font-medium text-white">
-                                                    {formatCurrency(selectedPayroll.hourly_rate)}
-                                                </span>
-                                            </div>
-
-                                            <div className="flex justify-between border-b border-white/10 pb-3">
-                                                <span className="text-white/60">Gross Pay</span>
-                                                <span className="font-bold text-[#A9DCEC]">
-                                                    {formatCurrency(selectedPayroll.gross_pay)}
-                                                </span>
-                                            </div>
-
-                                            <div className="flex justify-between">
-                                                <span className="text-white/60">Generated Date</span>
-                                                <span className="text-white">
-                                                    {formatDate(selectedPayroll.generated_at)}
-                                                </span>
-                                            </div>
-                                        </div>
-
-                                        <div className="rounded-xl border border-[#A9DCEC]/20 bg-[#A9DCEC]/10 p-4 text-center">
-                                            <p className="text-xs uppercase tracking-widest text-white/50">
-                                                Total Gross Pay
-                                            </p>
-                                            <p className="mt-2 text-3xl font-bold text-[#A9DCEC]">
-                                                {formatCurrency(selectedPayroll.gross_pay)}
-                                            </p>
-                                        </div>
-
-                                        <button
-                                            type="button"
-                                            onClick={() => downloadPayslip(selectedPayroll)}
-                                            className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-[#A9DCEC]/30 bg-gradient-to-r from-[#A9DCEC]/20 to-white/10 px-5 py-3 font-semibold text-[#DDF7FF] transition hover:from-[#A9DCEC]/30 hover:to-white/15"
-                                        >
-                                            <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                width="18"
-                                                height="18"
-                                                viewBox="0 0 24 24"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                strokeWidth="2"
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                            >
-                                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                                                <polyline points="7 10 12 15 17 10" />
-                                                <line x1="12" y1="15" x2="12" y2="3" />
-                                            </svg>
-
-                                            Download Payslip PDF
-                                        </button>
-
-                                    </div>
-                                </div>
-                            )}
+                        </div>
+                    )}
+                    <footer className="tymly-dashboard-footer mt-9">
+                        TYMLY · Time. People. Payroll.
+                    </footer>
                 </div>
             </main>
         </div>

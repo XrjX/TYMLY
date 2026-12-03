@@ -1,0 +1,32 @@
+:root {
+  /* TYMLY Brand Colors */
+  --tymly-navy: #10283E;
+  --tymly-blue: #17445D;
+  --tymly-teal: #397C98;
+
+  /* Accent Colors */
+  --tymly-accent: #A9DCEC;
+  --tymly-light: #C8D9E6;
+  --tymly-glow: #8CCDE0;
+
+  /* Text Colors */
+  --tymly-text-primary: #FFFFFF;
+  --tymly-text-secondary: rgb(255 255 255 / 65%);
+  --tymly-text-muted: rgb(255 255 255 / 45%);
+
+  /* Glass Surfaces */
+  --tymly-glass: rgb(255 255 255 / 10%);
+  --tymly-glass-strong: rgb(255 255 255 / 17%);
+  --tymly-glass-border: rgb(255 255 255 / 25%);
+
+  /* Borders and Shadows */
+  --tymly-border-radius: 1rem;
+  --tymly-shadow: 0 12px 30px rgb(0 0 0 / 16%);
+  --tymly-glow-shadow: 0 0 20px rgb(169 220 236 / 10%);
+
+  /* Typography */
+  --tymly-font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+
+  /* Transitions */
+  --tymly-transition: 300ms ease;
+}

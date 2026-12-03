@@ -1,0 +1,754 @@
+/* =========================================
+   TYMLY DASHBOARD STYLES
+========================================= */
+
+/* DASHBOARD GRID */
+.tymly-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .tymly-dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .tymly-dashboard-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* DASHBOARD SECTION HEADER */
+.tymly-dashboard-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+/* DASHBOARD STATISTIC */
+.tymly-stat-value {
+  color: white;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.tymly-stat-label {
+  color: rgb(255 255 255 / 65%);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.tymly-stat-icon {
+  display: flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 0.875rem;
+
+  background: rgb(255 255 255 / 12%);
+  color: var(--tymly-accent);
+}
+
+/* DASHBOARD ACTIVITY PANEL */
+.tymly-activity-panel {
+  overflow: hidden;
+
+  border: 1px solid var(--tymly-glass-border);
+  border-radius: var(--tymly-border-radius);
+
+  background: rgb(255 255 255 / 8%);
+
+  box-shadow: var(--tymly-shadow);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ACTIVITY ROW */
+.tymly-activity-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+
+  padding: 1rem 1.25rem;
+
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+
+  transition: background var(--tymly-transition);
+}
+
+.tymly-activity-row:last-child {
+  border-bottom: none;
+}
+
+.tymly-activity-row:hover {
+  background: rgb(255 255 255 / 7%);
+}
+
+/* EMPTY DASHBOARD STATE */
+.tymly-empty-state {
+  padding: 2.5rem 1rem;
+  color: rgb(255 255 255 / 55%);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* DASHBOARD RESPONSIVE ADJUSTMENTS */
+@media (max-width: 480px) {
+  .tymly-stat-value {
+    font-size: 1.75rem;
+  }
+
+  .tymly-activity-row {
+    align-items: flex-start;
+  }
+}
+
+
+/* =========================================
+   ADMIN DASHBOARD - SPECIFIC STYLES
+========================================= */
+
+/* HEADER DETAILS */
+.tymly-dashboard-logo {
+  display: flex;
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--tymly-glass-border);
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 13%);
+
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 20%),
+    0 4px 15px rgb(0 0 0 / 12%);
+}
+
+.tymly-dashboard-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.tymly-dashboard-brand-name {
+  color: white;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.tymly-dashboard-brand-name span {
+  color: var(--tymly-accent);
+}
+
+.tymly-dashboard-brand-label {
+  color: var(--tymly-light);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.tymly-dashboard-portal {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  padding: 0.75rem 1rem;
+
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 9%);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.tymly-dashboard-portal-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: var(--tymly-accent);
+
+  box-shadow: 0 0 12px rgb(169 220 236 / 90%);
+  animation: tymly-pulse 2s ease-in-out infinite;
+}
+
+.tymly-dashboard-portal-text {
+  color: var(--tymly-light);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+@keyframes tymly-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* SECTION HEADINGS */
+.tymly-dashboard-section-heading {
+  margin-bottom: 1.25rem;
+}
+
+.tymly-dashboard-section-title {
+  color: white;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.tymly-dashboard-section-description {
+  margin-top: 0.25rem;
+  color: rgb(255 255 255 / 55%);
+  font-size: 0.875rem;
+}
+
+/* DASHBOARD ERROR */
+.tymly-dashboard-error {
+  margin-bottom: 1rem;
+  padding: 1rem;
+
+  border: 1px solid rgb(252 165 165 / 30%);
+  border-radius: 0.75rem;
+  background: rgb(239 68 68 / 10%);
+
+  color: #FECACA;
+  font-size: 0.875rem;
+
+  backdrop-filter: blur(16px);
+}
+
+/* DASHBOARD CARD GRIDS */
+.tymly-dashboard-stat-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .tymly-dashboard-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .tymly-dashboard-stat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tymly-dashboard-quick-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .tymly-dashboard-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .tymly-dashboard-quick-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* STATISTIC CARD */
+.tymly-stat-card {
+  min-width: 0;
+}
+
+.tymly-stat-card-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.tymly-stat-card-label {
+  color: rgb(255 255 255 / 75%);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.tymly-stat-card-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0.75rem;
+
+  color: var(--tymly-accent);
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 14%);
+
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 20%);
+
+  transition:
+    border-color var(--tymly-transition),
+    background var(--tymly-transition),
+    box-shadow var(--tymly-transition);
+}
+
+.tymly-glass-card:hover .tymly-stat-card-icon {
+  border-color: rgb(169 220 236 / 50%);
+  background: rgb(169 220 236 / 20%);
+  box-shadow: 0 0 18px rgb(169 220 236 / 22%);
+}
+
+.tymly-stat-card-value {
+  position: relative;
+  margin-top: 0.75rem;
+
+  color: white;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.tymly-stat-card-description {
+  position: relative;
+  margin-top: 0.5rem;
+
+  color: var(--tymly-accent);
+  font-size: 0.75rem;
+}
+
+.tymly-stat-card-highlight {
+  position: relative;
+  width: 3rem;
+  height: 0.25rem;
+  margin-top: 1.25rem;
+
+  border-radius: 9999px;
+  background: rgb(169 220 236 / 70%);
+
+  transition:
+    width var(--tymly-transition),
+    background var(--tymly-transition);
+}
+
+.tymly-stat-card:hover .tymly-stat-card-highlight {
+  width: 5rem;
+  background: var(--tymly-accent);
+}
+
+/* QUICK ACCESS CARD */
+.tymly-quick-card {
+  display: block;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.tymly-quick-card-glow {
+  position: absolute;
+  top: -2rem;
+  right: -2rem;
+
+  width: 8rem;
+  height: 8rem;
+
+  border-radius: 50%;
+  background: rgb(169 220 236 / 10%);
+  filter: blur(24px);
+
+  pointer-events: none;
+  transition: background var(--tymly-transition);
+}
+
+.tymly-quick-card:hover .tymly-quick-card-glow {
+  background: rgb(169 220 236 / 25%);
+}
+
+.tymly-quick-card-content {
+  position: relative;
+}
+
+.tymly-quick-card-icon {
+  width: fit-content;
+}
+
+.tymly-quick-card-title {
+  margin-top: 1.25rem;
+  color: white;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.tymly-quick-card-description {
+  margin-top: 0.5rem;
+  color: rgb(255 255 255 / 60%);
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+}
+
+.tymly-quick-card-action {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  margin-top: 1.25rem;
+
+  color: var(--tymly-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+
+  transition:
+    gap var(--tymly-transition),
+    color var(--tymly-transition);
+}
+
+.tymly-quick-card:hover .tymly-quick-card-action {
+  gap: 1rem;
+  color: white;
+}
+
+/* ATTENDANCE TABLE */
+.tymly-dashboard-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tymly-dashboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.tymly-dashboard-table thead {
+  background: rgb(23 68 93 / 90%);
+  color: #DDF7FF;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tymly-dashboard-table th {
+  padding: 1.5rem 1.25rem;
+  border-bottom: 1px solid rgb(169 220 236 / 20%);
+  white-space: nowrap;
+}
+
+.tymly-dashboard-table td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+  color: rgb(255 255 255 / 80%);
+  white-space: nowrap;
+}
+
+.tymly-dashboard-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.tymly-dashboard-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tymly-dashboard-table tbody tr:hover {
+  background: rgb(255 255 255 / 5%);
+}
+
+.tymly-dashboard-table .tymly-table-employee {
+  color: white;
+  font-weight: 500;
+}
+
+.tymly-dashboard-table .tymly-table-highlight {
+  color: #C8F1FF;
+  font-weight: 600;
+}
+
+/* ATTENDANCE EMPTY / LOADING STATE */
+.tymly-dashboard-message {
+  padding: 1.5rem 1rem;
+  color: rgb(255 255 255 / 60%);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.tymly-dashboard-empty-title {
+  color: rgb(255 255 255 / 80%);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.tymly-dashboard-empty-description {
+  margin-top: 0.5rem;
+  color: rgb(255 255 255 / 50%);
+  font-size: 0.75rem;
+}
+
+/* DASHBOARD FOOTER */
+.tymly-dashboard-footer {
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(255 255 255 / 15%);
+
+  color: rgb(255 255 255 / 40%);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* Staff Timekeeping - Shift History Card */
+.tymly-shift-history-card {
+  border: 1px solid rgb(169 220 236 / 25%);
+  border-radius: 0.75rem;
+  background: linear-gradient(
+    135deg,
+    rgb(23 68 93 / 65%),
+    rgb(18 59 83 / 55%),
+    rgb(11 32 51 / 45%)
+  );
+  padding: 1.5rem;
+  backdrop-filter: blur(16px);
+  transition: background 0.2s ease;
+}
+
+.tymly-shift-history-card:hover {
+  background: linear-gradient(
+    135deg,
+    rgb(23 68 93 / 75%),
+    rgb(18 59 83 / 65%),
+    rgb(11 32 51 / 55%)
+  );
+}
+
+/* Staff Timekeeping - Philippine Clock */
+.tymly-timekeeping-clock {
+  margin-top: 0.75rem;
+  color: white;
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+}
+
+.tymly-timekeeping-date {
+  margin-top: 0.5rem;
+  color: rgb(255 255 255 / 60%);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 640px) {
+  .tymly-timekeeping-clock {
+    font-size: 3rem;
+  }
+}
+
+/* Staff Timekeeping - Attendance Action Button */
+.tymly-timekeeping-action {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 75%);
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, rgb(255 255 255 / 90%), rgb(232 250 255 / 80%), rgb(169 220 236 / 65%));
+  padding: 0.75rem 1rem;
+  color: #123B53;
+  font-size: 0.875rem;
+  font-weight: 800;
+  box-shadow: 0 0 0 2px rgb(207 244 252 / 10%), 0 0 22px rgb(180 235 249 / 32%), inset 0 1px 1px rgb(255 255 255 / 95%);
+  backdrop-filter: blur(16px);
+  transition: all 0.2s ease;
+}
+
+.tymly-timekeeping-action:hover:not(:disabled) {
+  border-color: white;
+  background: linear-gradient(135deg, white, #E8FAFF, #D1F0F8);
+  box-shadow: 0 0 26px rgb(180 235 249 / 55%);
+}
+
+.tymly-timekeeping-action:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.tymly-timekeeping-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ADMIN LEAVE - FOUR STAT CARDS */
+.tymly-leave-stat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+
+/* =========================================
+   TYMLY LOGIN PAGE
+========================================= */
+
+/* LOGIN CONTAINER */
+.tymly-login-page {
+    position: relative;
+    display: flex;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 2.5rem 1rem;
+    background: linear-gradient(
+        135deg,
+        #10283E,
+        #17445D,
+        #397C98
+    );
+}
+
+/* LOGIN MAIN PANEL */
+.tymly-login-panel {
+    position: relative;
+    z-index: 10;
+    display: grid;
+    width: 100%;
+    max-width: 64rem;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 30%);
+    border-radius: 1.5rem;
+    background: linear-gradient(
+        to bottom right,
+        rgb(255 255 255 / 13%),
+        rgb(255 255 255 / 7.5%),
+        rgb(255 255 255 / 3.5%)
+    );
+    box-shadow:
+        0 25px 80px rgb(1 12 24 / 48%),
+        inset 0 1px 0 rgb(255 255 255 / 35%);
+    backdrop-filter: blur(32px) saturate(150%);
+    -webkit-backdrop-filter: blur(32px) saturate(150%);
+}
+
+@media (min-width: 768px) {
+    .tymly-login-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* LOGIN BRANDING PANEL */
+.tymly-login-branding {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    min-height: 450px;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    border-bottom: 1px solid rgb(255 255 255 / 10%);
+    padding: 2rem;
+    color: white;
+}
+
+@media (min-width: 640px) {
+    .tymly-login-branding {
+        padding: 3rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .tymly-login-branding {
+        border-right: 1px solid rgb(255 255 255 / 15%);
+        border-bottom: none;
+    }
+}
+
+/* LOGIN FORM PANEL */
+.tymly-login-form-panel {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .tymly-login-form-panel {
+        padding: 2.5rem;
+    }
+}
+
+/* LOGIN CARD */
+.tymly-login-card {
+    position: relative;
+    width: 100%;
+    max-width: 24rem;
+    overflow: hidden;
+    border: 1px solid var(--tymly-glass-border);
+    border-radius: 1rem;
+    padding: 1.75rem;
+    background: linear-gradient(
+        to bottom right,
+        rgb(255 255 255 / 18%),
+        rgb(255 255 255 / 10%),
+        rgb(255 255 255 / 5.5%)
+    );
+    box-shadow:
+        0 20px 55px rgb(0 0 0 / 25%),
+        inset 0 1px 0 rgb(255 255 255 / 40%);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+}
+
+@media (min-width: 640px) {
+    .tymly-login-card {
+        padding: 2.25rem;
+    }
+}
+
+/* LOGIN INPUTS */
+.tymly-login-input {
+    width: 100%;
+    border: 1px solid rgb(255 255 255 / 25%);
+    border-radius: 0.75rem;
+    background: rgb(16 45 66 / 45%);
+    padding-block: 0.875rem;
+    padding-left: 2.75rem;
+    color: white;
+    font-size: 0.875rem;
+    outline: none;
+    box-shadow: inset 0 2px 6px rgb(0 0 0 / 12%);
+    transition: all 0.2s ease;
+}
+
+.tymly-login-input::placeholder {
+    color: rgb(255 255 255 / 40%);
+}
+
+.tymly-login-input:hover {
+    border-color: rgb(255 255 255 / 40%);
+    background: rgb(16 45 66 / 55%);
+}
+
+.tymly-login-input:focus {
+    border-color: var(--tymly-accent);
+    background: rgb(16 45 66 / 65%);
+    box-shadow: 0 0 0 2px rgb(169 220 236 / 25%);
+}
+
+.tymly-login-input:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}

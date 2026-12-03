@@ -205,43 +205,74 @@ function StaffLeave() {
     };
 
     return (
-        <div className="relative flex min-h-screen bg-[#10283E]">
+        <div className="tymly-page">
             <DashboardBackground />
-
             <DashboardSidebar role="staff" />
 
-            <main className="relative z-10 min-h-screen min-w-0 flex-1 px-4 py-8 sm:px-8">
-                <div className="mx-auto max-w-7xl">
+            <main className="relative z-10 min-h-screen min-w-0 flex-1 overflow-hidden px-4 py-8 sm:px-8 lg:px-10">
+                <div className="relative z-10 mx-auto max-w-7xl">
 
-                    {/* Page header */}
-                    <header className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/20 bg-white/[0.09] px-5 py-5 shadow-[0_12px_35px_rgba(0,0,0,0.16),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-2xl">
+                    {/* PAGE HEADER */}
+                    <header className="tymly-header">
+                        <div className="tymly-dashboard-brand">
 
-                        <div>
-                            <p className="text-[10px] font-bold tracking-[0.22em] text-[#A9DCEC]">
-                                TYMLY / STAFF
-                            </p>
+                            <div className="tymly-dashboard-logo">
+                                <svg
+                                    width="29"
+                                    height="29"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="#A9DCEC"
+                                    strokeWidth="1.8"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                >
+                                    <path d="M8 3h8l4 4v14H4V3z" />
+                                    <path d="M8 12h8M8 16h8M14 3v5h6" />
+                                </svg>
+                            </div>
 
-                            <h1 className="mt-2 text-xl font-extrabold tracking-wide text-white sm:text-2xl">
-                                My Leave
-                            </h1>
+                            <div>
+                                <h1 className="tymly-dashboard-brand-name">
+                                    TYMLY<span>.</span>
+                                </h1>
 
-                            <p className="mt-1 text-xs text-white/60">
-                                Submit leave requests and monitor their approval status.
-                            </p>
+                                <p className="tymly-dashboard-brand-label">
+                                    LEAVE MANAGEMENT
+                                </p>
+                            </div>
+
                         </div>
 
-                        <div className="flex items-center gap-2 rounded-xl border border-white/20 bg-white/[0.08] px-4 py-3 backdrop-blur-xl">
-                            <span className="h-2 w-2 rounded-full bg-[#A9DCEC] shadow-[0_0_10px_rgba(169,220,236,0.9)]" />
-                            <span className="text-xs font-semibold tracking-wide text-[#C8D9E6]">
+                        <div className="tymly-dashboard-portal">
+                            <span className="tymly-dashboard-portal-dot" />
+                            <span className="tymly-dashboard-portal-text">
                                 STAFF PORTAL
                             </span>
                         </div>
-
                     </header>
+
+                    {/* PAGE INTRO */}
+                    <section className="tymly-page-intro">
+                        <p className="tymly-eyebrow">
+                            STAFF / LEAVE
+                        </p>
+
+                        <h2 className="tymly-page-title">
+                            My Leave
+                        </h2>
+
+                        <p className="tymly-page-description">
+                            Submit and manage your leave requests, and monitor their approval status.
+                        </p>
+
+                        <div className="tymly-title-accent" />
+                    </section>
+
                     {/* Leave Request Form */}
                     <section
                         id="leave-request-form"
-                        className="rounded-2xl border border-white/25 bg-gradient-to-br from-white/[0.22] via-white/[0.14] to-white/[0.08] p-6 shadow-[0_12px_35px_rgba(3,15,27,0.20)] backdrop-blur-2xl"
+                        className="tymly-glass-card !p-6"
                     >
 
                         <h2 className="text-lg font-bold text-white">
@@ -266,7 +297,7 @@ function StaffLeave() {
                                     value={formData.leave_type}
                                     onChange={handleInputChange}
                                     required
-                                    className="w-full rounded-xl border border-white/20 bg-[#0B2033] px-4 py-3 text-sm text-white outline-none focus:border-[#A9DCEC]"
+                                    className="tymly-select w-full"
                                 >
                                     <option value="Annual Leave">Annual Leave</option>
                                     <option value="Sick Leave">Sick Leave</option>
@@ -291,7 +322,7 @@ function StaffLeave() {
                                             timeZone: 'Asia/Manila'
                                         })}
                                         required
-                                        className="w-full rounded-xl border border-white/20 bg-[#0B2033] px-4 py-3 text-sm text-white outline-none focus:border-[#A9DCEC]"
+                                        className="tymly-input w-full"
                                     />
                                 </div>
 
@@ -309,7 +340,7 @@ function StaffLeave() {
                                             timeZone: 'Asia/Manila'
                                         })}
                                         required
-                                        className="w-full rounded-xl border border-white/20 bg-[#0B2033] px-4 py-3 text-sm text-white outline-none focus:border-[#A9DCEC]"
+                                        className="tymly-input w-full"
                                     />
                                 </div>
 
@@ -326,7 +357,7 @@ function StaffLeave() {
                                     onChange={handleInputChange}
                                     rows="4"
                                     placeholder="Enter your reason for requesting leave..."
-                                    className="w-full resize-y rounded-xl border border-white/20 bg-[#0B2033] px-4 py-3 text-sm text-white outline-none placeholder:text-white/35 focus:border-[#A9DCEC]"
+                                    className="tymly-textarea w-full resize-y"
                                 />
                             </div>
 
@@ -381,7 +412,7 @@ function StaffLeave() {
                     </section>
 
                     {/* Leave Request History */}
-                    <section className="mt-8 rounded-2xl border border-white/20 bg-gradient-to-br from-white/[0.16] via-white/[0.09] to-white/[0.04] p-6 shadow-[0_12px_35px_rgba(3,15,27,0.20)] backdrop-blur-2xl">
+                    <section className="tymly-glass-card mt-8 !p-6">
 
                         <div className="mb-6">
                             <h2 className="text-lg font-bold text-white">
@@ -409,21 +440,21 @@ function StaffLeave() {
 
                                     <div
                                         key={request.request_id}
-                                        className="rounded-xl border border-[#A9DCEC]/20 bg-[#0B2033]/55 p-5"
+                                        className="tymly-shift-history-card"
                                     >
                                         <div className="flex flex-wrap items-center justify-between gap-3">
 
                                             <div>
-                                                <p className="text-xs font-semibold tracking-wider text-[#A9DCEC]">
+                                                <p className="tymly-eyebrow">
                                                     REQUEST #{leaveRequests.length - index}
                                                 </p>
 
-                                                <h3 className="mt-2 text-lg font-bold text-white">
+                                                <h3 className="tymly-dashboard-section-title">
                                                     {request.leave_type}
                                                 </h3>
                                             </div>
 
-                                            <span className={`inline-flex rounded-full border px-3 py-1 text-xs font-bold ${getStatusStyle(request.status)}`}>
+                                            <span className={`tymly-status-badge ${getStatusStyle(request.status)}`}>
                                                 {request.status}
                                             </span>
 
@@ -432,7 +463,7 @@ function StaffLeave() {
                                         <div className="mt-5 grid gap-5 sm:grid-cols-2">
 
                                             <div>
-                                                <p className="text-xs text-white/50">
+                                                <p className="tymly-stat-card-label">
                                                     Start Date
                                                 </p>
                                                 <p className="mt-1 font-semibold text-white">
@@ -441,7 +472,7 @@ function StaffLeave() {
                                             </div>
 
                                             <div>
-                                                <p className="text-xs text-white/50">
+                                                <p className="tymly-stat-card-label">
                                                     End Date
                                                 </p>
                                                 <p className="mt-1 font-semibold text-white">
@@ -450,7 +481,7 @@ function StaffLeave() {
                                             </div>
 
                                             <div className="sm:col-span-2">
-                                                <p className="text-xs text-white/50">
+                                                <p className="tymly-stat-card-label">
                                                     Reason
                                                 </p>
                                                 <p className="mt-1 text-sm text-white/80">
@@ -461,7 +492,7 @@ function StaffLeave() {
                                         </div>
 
                                         <div className="mt-5 border-t border-white/10 pt-4">
-                                            <p className="text-xs font-semibold tracking-wider text-[#A9DCEC]">
+                                            <p className="tymly-eyebrow">
                                                 ADMIN REMARKS
                                             </p>
 
@@ -476,7 +507,7 @@ function StaffLeave() {
                                                 <button
                                                     type="button"
                                                     onClick={() => handleEdit(request)}
-                                                    className="rounded-lg border border-[#A9DCEC]/40 bg-[#A9DCEC]/10 px-4 py-2 text-xs font-bold text-[#A9DCEC] transition hover:bg-[#A9DCEC]/20"
+                                                    className="rounded-xl border border-[#A9DCEC]/40 bg-[#A9DCEC]/10 px-5 py-2.5 text-sm font-semibold text-[#A9DCEC] transition hover:bg-[#A9DCEC]/20 disabled:cursor-not-allowed disabled:opacity-50"
                                                 >
                                                     Edit
                                                 </button>
@@ -484,7 +515,7 @@ function StaffLeave() {
                                                 <button
                                                     type="button"
                                                     onClick={() => setDeletingRequest(request)}
-                                                    className="rounded-lg border border-red-400/30 bg-red-400/10 px-4 py-2 text-xs font-bold text-red-300 transition hover:bg-red-400/20"
+                                                    className="rounded-xl border border-red-400/30 bg-red-400/10 px-5 py-2.5 text-sm font-semibold text-red-300 transition hover:bg-red-400/20 disabled:cursor-not-allowed disabled:opacity-50"
                                                 >
                                                     Delete
                                                 </button>

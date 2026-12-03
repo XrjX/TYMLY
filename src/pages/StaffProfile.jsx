@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import DashboardSidebar from '../components/DashboardSidebar';
 import DashboardBackground from '../components/DashboardBackground';
+import { UserRound } from 'lucide-react';
 
 function StaffProfile() {
     const [staff, setStaff] = useState(null);
@@ -63,45 +64,66 @@ function StaffProfile() {
     ];
 
     return (
-        <div className="relative flex min-h-screen bg-[#10283E]">
+        <div className="tymly-page">
             <DashboardBackground />
 
             <DashboardSidebar role="staff" />
 
-            <main className="relative z-10 min-h-screen min-w-0 flex-1 px-4 py-8 sm:px-8">
-                <div className="mx-auto max-w-7xl">
+            <main className="tymly-main">
+                <div className="tymly-page-container">
 
-                    {/* Header */}
-                    <header className="mb-10 flex items-center justify-between rounded-2xl border border-white/25 bg-gradient-to-r from-white/[0.13] to-white/[0.05] px-5 py-4 shadow-[0_12px_35px_rgba(3,15,27,0.20)] backdrop-blur-2xl">
-                        <div>
-                            <h1 className="text-xl font-extrabold tracking-wider text-white">
-                                TYMLY<span className="text-[#A9DCEC]">.</span>
-                            </h1>
-                            <p className="text-[10px] font-semibold tracking-[0.2em] text-[#C8D9E6]">
+                    <header className="tymly-header">
+                        <div className="tymly-dashboard-brand">
+                            <div className="tymly-dashboard-logo">
+                                <svg
+                                    width="29"
+                                    height="29"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="#A9DCEC"
+                                    strokeWidth="1.8"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                >
+                                    <circle cx="12" cy="8" r="4" />
+                                    <path d="M4 21a8 8 0 0 1 16 0" />
+                                </svg>
+                            </div>
+
+                            <div>
+                                <h1 className="tymly-dashboard-brand-name">
+                                    TYMLY<span>.</span>
+                                </h1>
+
+                                <p className="tymly-dashboard-brand-label">
+                                    MY PROFILE
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="tymly-dashboard-portal">
+                            <span className="tymly-dashboard-portal-dot" />
+                            <span className="tymly-dashboard-portal-text">
                                 STAFF PORTAL
-                            </p>
+                            </span>
                         </div>
                     </header>
 
                     {/* Page title */}
-                    <section className="mb-9">
-                        <p className="text-xs font-semibold tracking-[0.22em] text-[#A9DCEC]">
-                            STAFF / PERSONAL INFORMATION
-                        </p>
+                    <section className="tymly-page-intro">
+                        <p className="tymly-eyebrow">STAFF / PERSONAL INFORMATION</p>
 
-                        <h2 className="mt-3 text-3xl font-extrabold text-white sm:text-4xl">
-                            My Profile
-                        </h2>
+                        <h2 className="tymly-page-title">My Profile</h2>
 
-                        <p className="mt-2 text-sm text-white/65">
+                        <p className="tymly-page-description">
                             View your personal and employment information.
                         </p>
 
-                        <div className="mt-5 h-1 w-16 rounded-full bg-[#A9DCEC] shadow-[0_0_12px_rgba(169,220,236,0.65)]" />
+                        <div className="tymly-title-accent" />
                     </section>
 
                     {/* Profile content */}
-                    <section className="rounded-2xl border border-white/20 bg-gradient-to-br from-white/[0.13] via-white/[0.07] to-white/[0.04] p-6 shadow-[0_12px_35px_rgba(3,15,27,0.20)] backdrop-blur-2xl sm:p-8">
+                    <section className="tymly-glass-card">
 
                         {loading ? (
                             <p className="py-10 text-center text-sm text-white/60">
@@ -115,13 +137,13 @@ function StaffProfile() {
                             <>
                                 {/* Profile heading */}
                                 <div className="mb-8 flex flex-wrap items-center gap-4 border-b border-white/15 pb-6">
-                                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#A9DCEC]/30 bg-[#A9DCEC]/15 text-2xl font-extrabold text-[#C8F1FF]">
+                                    <div className="tymly-dashboard-logo flex h-16 w-16 items-center justify-center rounded-2xl text-2xl font-extrabold text-[#C8F1FF]">
                                         {staff.first_name?.charAt(0)}
                                         {staff.last_name?.charAt(0)}
                                     </div>
 
                                     <div>
-                                        <h3 className="text-xl font-bold text-white">
+                                        <h3 className="tymly-section-title">
                                             {staff.first_name} {staff.last_name}
                                         </h3>
                                         <p className="mt-1 text-sm text-[#A9DCEC]">
@@ -135,15 +157,19 @@ function StaffProfile() {
 
                                 {/* Employee information */}
                                 <div>
-                                    <h3 className="mb-5 text-lg font-bold text-white">
-                                        Employee Information
-                                    </h3>
-
+                                    <div className="mb-5">
+                                        <h3 className="tymly-section-title">
+                                            Employee Information
+                                        </h3>
+                                        <p className="tymly-section-description">
+                                            Your registered personal and employment details.
+                                        </p>
+                                    </div>
                                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                                         {profileFields.map((field) => (
                                             <div
                                                 key={field.label}
-                                                className="rounded-xl border border-white/15 bg-white/[0.06] p-4"
+                                                className="tymly-shift-history-card"
                                             >
                                                 <p className="text-xs font-semibold uppercase tracking-wider text-white/45">
                                                     {field.label}

@@ -381,18 +381,17 @@ function AdminReports() {
     const payrollSummary = payroll?.summary || {};
 
     return (
-        <div className="relative flex min-h-screen bg-[#10283E]">
+        <div className="tymly-page">
             <DashboardBackground />
             <DashboardSidebar role="admin" />
 
-            <main className="relative z-10 min-h-screen min-w-0 flex-1 overflow-hidden px-4 py-8 sm:px-8 lg:px-10">
-                <div className="relative z-10 mx-auto max-w-7xl">
+            <main className="tymly-main">
+                <div className="tymly-page-container">
 
                     {/* PAGE HEADER */}
-                    <header className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/25 bg-gradient-to-r from-white/[0.15] to-white/[0.07] px-5 py-5 shadow-[0_12px_35px_rgba(0,0,0,0.16),inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-2xl">
-
-                        <div className="flex items-center gap-3">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/25 bg-white/[0.13] shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_4px_15px_rgba(0,0,0,0.12)]">
+                    <header className="tymly-header">
+                        <div className="tymly-dashboard-brand">
+                            <div className="tymly-dashboard-logo">
                                 <svg
                                     width="29"
                                     height="29"
@@ -410,49 +409,38 @@ function AdminReports() {
                             </div>
 
                             <div>
-                                <h1 className="text-xl font-extrabold tracking-wider text-white">
-                                    TYMLY<span className="text-[#A9DCEC]">.</span>
+                                <h1 className="tymly-dashboard-brand-name">
+                                    TYMLY<span>.</span>
                                 </h1>
-                                <p className="text-[10px] font-semibold tracking-[0.2em] text-[#C8D9E6]">
-                                    REPORTS
-                                </p>
+                                <p className="tymly-dashboard-brand-label">REPORTS</p>
                             </div>
                         </div>
 
-                        <div className="flex items-center gap-2 rounded-xl border border-white/20 bg-white/[0.09] px-4 py-3 backdrop-blur-xl">
-                            <span className="h-2 w-2 animate-pulse rounded-full bg-[#A9DCEC] shadow-[0_0_12px_rgba(169,220,236,0.9)]" />
-                            <span className="text-xs font-semibold tracking-wide text-[#C8D9E6]">
-                                ADMIN PORTAL
-                            </span>
+                        <div className="tymly-dashboard-portal">
+                            <span className="tymly-dashboard-portal-dot" />
+                            <span className="tymly-dashboard-portal-text">ADMIN PORTAL</span>
                         </div>
                     </header>
 
-                    {/* PAGE TITLE */}
-                    <section className="mb-9">
-                        <p className="text-xs font-semibold tracking-[0.22em] text-[#A9DCEC]">
-                            ADMINISTRATOR / REPORTS
-                        </p>
-
-                        <h2 className="mt-3 text-3xl font-extrabold text-white sm:text-4xl">
-                            Reports & Analytics
-                        </h2>
-
-                        <p className="mt-2 text-sm text-white/65">
+                    <section className="tymly-page-intro">
+                        <p className="tymly-eyebrow">ADMINISTRATION / REPORTS</p>
+                        <h2 className="tymly-page-title">Reports & Analytics</h2>
+                        <p className="tymly-page-description">
                             Review attendance, employee leave, working hours, and payroll reports.
                         </p>
-
-                        <div className="mt-5 h-1 w-16 rounded-full bg-gradient-to-r from-[#A9DCEC] to-[#397C98] shadow-[0_0_12px_rgba(169,220,236,0.5)]" />
+                        <div className="tymly-title-accent" />
                     </section>
 
                     {/* DATE FILTERS */}
-                    <section className="rounded-2xl border border-white/25 bg-gradient-to-br from-white/[0.15] via-white/[0.09] to-white/[0.05] p-5 shadow-[0_18px_45px_rgba(0,0,0,0.20),inset_0_1px_0_rgba(255,255,255,0.24)] backdrop-blur-2xl sm:p-7">
+                    <section className="tymly-glass-card mt-8 sm:p-7">
 
+                        {/* PANEL HEADING */}
                         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                             <div>
-                                <h2 className="text-xl font-bold text-white">
+                                <h2 className="tymly-section-title">
                                     Report Period
                                 </h2>
-                                <p className="mt-1 text-sm text-white/60">
+                                <p className="tymly-section-description">
                                     Select a date range to generate your reports.
                                 </p>
                             </div>
@@ -463,46 +451,62 @@ function AdminReports() {
                                 disabled={loading || !summary}
                                 className="rounded-xl border border-[#A9DCEC]/30 bg-[#A9DCEC]/15 px-5 py-3 text-sm font-semibold text-[#C8F0FF] transition hover:bg-[#A9DCEC]/25 disabled:cursor-not-allowed disabled:opacity-40"
                             >
-                                ↓ Export CSV
+                                ↓ Export Excel
                             </button>
                         </div>
 
-                        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+                        {/* DATE INPUTS */}
+                        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+
                             <div>
-                                <label className="mb-2 block text-xs font-semibold text-[#C8D9E6]">
-                                    START DATE
+                                <label
+                                    htmlFor="startDate"
+                                    className="mb-2 block text-sm font-semibold text-white/80"
+                                >
+                                    Start Date
                                 </label>
+
                                 <input
+                                    id="startDate"
                                     type="date"
                                     value={startDate}
                                     onChange={(e) => setStartDate(e.target.value)}
-                                    className="w-full rounded-xl border border-white/25 bg-[#17445D] px-4 py-3 text-sm text-white outline-none transition focus:border-[#A9DCEC] focus:ring-2 focus:ring-[#A9DCEC]/20"
+                                    className="tymly-input w-full"
                                 />
                             </div>
 
                             <div>
-                                <label className="mb-2 block text-xs font-semibold text-[#C8D9E6]">
-                                    END DATE
+                                <label
+                                    htmlFor="endDate"
+                                    className="mb-2 block text-sm font-semibold text-white/80"
+                                >
+                                    End Date
                                 </label>
+
                                 <input
+                                    id="endDate"
                                     type="date"
+                                    min={startDate || undefined}
                                     value={endDate}
                                     onChange={(e) => setEndDate(e.target.value)}
-                                    className="w-full rounded-xl border border-white/25 bg-[#17445D] px-4 py-3 text-sm text-white outline-none transition focus:border-[#A9DCEC] focus:ring-2 focus:ring-[#A9DCEC]/20"
+                                    className="tymly-input w-full"
                                 />
                             </div>
 
-                            <div className="flex items-end">
-                                <button
-                                    type="button"
-                                    onClick={fetchReports}
-                                    disabled={loading}
-                                    className="w-full rounded-xl border border-white/30 bg-white/[0.14] px-5 py-3 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:border-[#A9DCEC]/60 hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-50"
-                                >
-                                    {loading ? 'Generating...' : 'Generate Report'}
-                                </button>
-                            </div>
                         </div>
+
+                        {/* GENERATE REPORT BUTTON */}
+                        <div className="mt-5 flex justify-end">
+                            <button
+                                type="button"
+                                onClick={fetchReports}
+                                disabled={loading}
+                                className="rounded-xl border border-[#A9DCEC]/50 bg-gradient-to-r from-white via-[#E8FAFF] to-[#A9DCEC] px-7 py-3 text-sm font-bold text-[#123B53] shadow-[0_4px_18px_rgba(169,220,236,0.16)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_22px_rgba(169,220,236,0.25)] disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                                {loading ? 'Generating...' : 'Generate Report'}
+                            </button>
+                        </div>
+
                     </section>
 
                     {/* ERROR MESSAGE */}
@@ -520,59 +524,78 @@ function AdminReports() {
                     ) : !error && summary && (
                         <>
                             {/* OVERVIEW */}
-                            <section className="mt-8">
+                            <section className="mt-10">
                                 <div className="mb-5">
                                     <p className="text-xs font-semibold tracking-[0.2em] text-[#A9DCEC]">
                                         REPORT OVERVIEW
                                     </p>
-                                    <h2 className="mt-2 text-xl font-bold text-white">
+                                    <h2 className="mt-2 text-xl font-bold text-white sm:text-2xl">
                                         Overall Performance
                                     </h2>
+                                    <p className="mt-1 text-sm text-white/60">
+                                        A snapshot of employee activity and payroll for the selected period.
+                                    </p>
+                                    <div className="tymly-title-accent mt-3" />
                                 </div>
 
-                                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                                <div className="tymly-dashboard-stat-grid tymly-leave-stat-grid">
 
-                                    {[
-                                        {
-                                            label: 'Active Employees',
-                                            value: summary.total_employees ?? 0,
-                                            description: 'Currently active employees',
-                                            color: 'text-white',
-                                        },
-                                        {
-                                            label: 'Attendance Rate',
-                                            value: `${Number(summary.attendance_rate || 0).toFixed(2)}%`,
-                                            description: `${summary.present_days || 0} of ${summary.expected_days || 0} expected days`,
-                                            color: 'text-[#A9DCEC]',
-                                        },
-                                        {
-                                            label: 'Total Hours',
-                                            value: formatHours(summary.total_hours),
-                                            description: 'Completed working hours',
-                                            color: 'text-white',
-                                        },
-                                        {
-                                            label: 'Total Payroll',
-                                            value: formatCurrency(summary.total_payroll),
-                                            description: 'Recorded gross payroll',
-                                            color: 'text-[#A9DCEC]',
-                                        },
-                                    ].map((card) => (
-                                        <div
-                                            key={card.label}
-                                            className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 shadow-lg backdrop-blur-xl"
-                                        >
-                                            <p className="text-sm text-slate-300">
-                                                {card.label}
-                                            </p>
-                                            <h3 className={`mt-3 break-words text-2xl font-bold ${card.color}`}>
-                                                {card.value}
-                                            </h3>
-                                            <p className="mt-2 text-xs text-slate-400">
-                                                {card.description}
-                                            </p>
+                                    <div className="tymly-glass-card">
+                                        <div className="tymly-stat-card-content">
+                                            <div>
+                                                <p className="tymly-stat-card-label">Active Employees</p>
+                                                <h2 className="tymly-stat-card-value">
+                                                    {summary.total_employees ?? 0}
+                                                </h2>
+                                                <p className="tymly-stat-card-description">
+                                                    Currently active employees
+                                                </p>
+                                            </div>
                                         </div>
-                                    ))}
+                                    </div>
+
+                                    <div className="tymly-glass-card">
+                                        <div className="tymly-stat-card-content">
+                                            <div>
+                                                <p className="tymly-stat-card-label">Attendance Rate</p>
+                                                <h2 className="tymly-stat-card-value">
+                                                    {Number(summary.attendance_rate || 0).toFixed(2)}%
+                                                </h2>
+                                                <p className="tymly-stat-card-description">
+                                                    {summary.present_days || 0} of {summary.expected_days || 0} expected days
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="tymly-glass-card">
+                                        <div className="tymly-stat-card-content">
+                                            <div>
+                                                <p className="tymly-stat-card-label">Total Hours</p>
+                                                <h2 className="tymly-stat-card-value">
+                                                    {formatHours(summary.total_hours)}
+                                                </h2>
+                                                <p className="tymly-stat-card-description">
+                                                    Completed working hours
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="tymly-glass-card">
+                                        <div className="tymly-stat-card-content">
+                                            <div>
+                                                <p className="tymly-stat-card-label">Total Payroll</p>
+                                                <h2 className="tymly-stat-card-value">
+                                                    {formatCurrency(summary.total_payroll)}
+                                                </h2>
+                                                <p className="tymly-stat-card-description">
+                                                    Recorded gross payroll
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
                                 </div>
                             </section>
 
@@ -582,43 +605,106 @@ function AdminReports() {
                                     <p className="text-xs font-semibold tracking-[0.2em] text-[#A9DCEC]">
                                         ATTENDANCE REPORT
                                     </p>
-                                    <h2 className="mt-2 text-xl font-bold text-white">
+                                    <h2 className="text-xl font-bold text-white sm:text-2xl">
                                         Attendance Summary
                                     </h2>
                                     <p className="mt-1 text-sm text-white/60">
                                         Employee attendance performance within the selected period.
                                     </p>
+                                    <div className="tymly-title-accent mt-3" />
                                 </div>
 
                                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6">
-                                    {[
-                                        ['Expected Days', attendanceSummary.expected_days, 'text-white'],
-                                        ['Present', attendanceSummary.present_days, 'text-emerald-300'],
-                                        ['Absent', attendanceSummary.absent_days, 'text-red-300'],
-                                        ['Late', attendanceSummary.late_days, 'text-amber-300'],
-                                        ['Undertime', attendanceSummary.undertime_days, 'text-orange-300'],
-                                        ['Overtime', attendanceSummary.overtime_days, 'text-purple-300'],
-                                    ].map(([label, value, color]) => (
-                                        <div key={label} className="rounded-xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur-xl">
-                                            <p className="text-xs text-slate-400">{label}</p>
-                                            <p className={`mt-2 text-2xl font-bold ${color}`}>
-                                                {value ?? 0}
-                                            </p>
+
+                                <div className="tymly-glass-card">
+                                    <div className="tymly-stat-card-content">
+                                        <div>
+                                            <p className="tymly-stat-card-label">Expected Days</p>
+                                            <h2 className="tymly-stat-card-value">
+                                                {attendanceSummary.expected_days ?? 0}
+                                            </h2>
+                                            <p className="tymly-stat-card-description">Scheduled workdays</p>
                                         </div>
-                                    ))}
+                                    </div>
                                 </div>
 
-                                <div className="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] shadow-xl backdrop-blur-xl">
-                                    <div className="border-b border-white/10 px-5 py-4">
-                                        <h3 className="font-semibold text-white">
+                                <div className="tymly-glass-card">
+                                    <div className="tymly-stat-card-content">
+                                        <div>
+                                            <p className="tymly-stat-card-label">Present</p>
+                                            <h2 className="tymly-stat-card-value">
+                                                {attendanceSummary.present_days ?? 0}
+                                            </h2>
+                                            <p className="tymly-stat-card-description">Recorded present days</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="tymly-glass-card">
+                                    <div className="tymly-stat-card-content">
+                                        <div>
+                                            <p className="tymly-stat-card-label">Absent</p>
+                                            <h2 className="tymly-stat-card-value">
+                                                {attendanceSummary.absent_days ?? 0}
+                                            </h2>
+                                            <p className="tymly-stat-card-description">Recorded absences</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="tymly-glass-card">
+                                    <div className="tymly-stat-card-content">
+                                        <div>
+                                            <p className="tymly-stat-card-label">Late</p>
+                                            <h2 className="tymly-stat-card-value">
+                                                {attendanceSummary.late_days ?? 0}
+                                            </h2>
+                                            <p className="tymly-stat-card-description">Late arrivals</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="tymly-glass-card">
+                                    <div className="tymly-stat-card-content">
+                                        <div>
+                                            <p className="tymly-stat-card-label">Undertime</p>
+                                            <h2 className="tymly-stat-card-value">
+                                                {attendanceSummary.undertime_days ?? 0}
+                                            </h2>
+                                            <p className="tymly-stat-card-description">Incomplete work hours</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="tymly-glass-card">
+                                    <div className="tymly-stat-card-content">
+                                        <div>
+                                            <p className="tymly-stat-card-label">Overtime</p>
+                                            <h2 className="tymly-stat-card-value">
+                                                {attendanceSummary.overtime_days ?? 0}
+                                            </h2>
+                                            <p className="tymly-stat-card-description">Additional work hours</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                                <div className="tymly-glass-card mt-5 !p-0">
+                                    <div className="p-5 sm:p-6">
+                                        <h3 className="tymly-section-title">
                                             Employee Attendance Records
                                         </h3>
+
+                                        <p className="tymly-section-description">
+                                            Employee attendance records for the selected period.
+                                        </p>
                                     </div>
 
-                                    <div className="overflow-x-auto">
-                                        <table className="w-full min-w-[850px] text-left">
-                                            <thead className="border-b border-white/10 bg-white/[0.04]">
-                                                <tr className="text-xs uppercase tracking-wider text-slate-400">
+                                    <div className="tymly-dashboard-table-wrapper">
+                                        <table className="tymly-dashboard-table min-w-[900px]">
+                                            <thead className="border-b border-[#A9DCEC]/20 bg-[#17445D]/90">
+                                                <tr className="text-xs font-bold uppercase tracking-wider text-[#DDF7FF]">
                                                     <th className="px-5 py-4">Employee</th>
                                                     <th className="px-5 py-4">Expected</th>
                                                     <th className="px-5 py-4">Present</th>
@@ -629,7 +715,7 @@ function AdminReports() {
                                             </thead>
                                             <tbody className="divide-y divide-white/10">
                                                 {(attendance?.employees || []).map((employee) => (
-                                                    <tr key={employee.employee_code} className="text-sm text-slate-200 hover:bg-white/[0.03]">
+                                                    <tr key={employee.employee_code} className="text-xs text-slate-200 transition hover:bg-white/[0.03]">
                                                         <td className="px-5 py-4">
                                                             <p className="font-medium text-white">
                                                                 {employee.employee_name}
@@ -647,7 +733,7 @@ function AdminReports() {
                                                 ))}
                                                 {(!attendance?.employees || attendance.employees.length === 0) && (
                                                     <tr>
-                                                        <td colSpan="6" className="px-5 py-8 text-center text-sm text-slate-400">
+                                                        <td colSpan="6" className="tymly-dashboard-message">
                                                             No attendance records found.
                                                         </td>
                                                     </tr>
@@ -664,41 +750,81 @@ function AdminReports() {
                                     <p className="text-xs font-semibold tracking-[0.2em] text-[#A9DCEC]">
                                         LEAVE REPORT
                                     </p>
-                                    <h2 className="mt-2 text-xl font-bold text-white">
+                                    <h2 className="text-xl font-bold text-white sm:text-2xl">
                                         Leave Requests Summary
                                     </h2>
                                     <p className="mt-1 text-sm text-white/60">
                                         Overview of employee leave requests during the selected period.
                                     </p>
+                                    <div className="tymly-title-accent mt-3" />
                                 </div>
 
                                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-                                    {[
-                                        ['Total Requests', leaveSummary.total_requests, 'text-white'],
-                                        ['Pending', leaveSummary.pending, 'text-amber-300'],
-                                        ['Approved', leaveSummary.approved, 'text-emerald-300'],
-                                        ['Rejected', leaveSummary.rejected, 'text-red-300'],
-                                    ].map(([label, value, color]) => (
-                                        <div key={label} className="rounded-xl border border-white/10 bg-white/[0.06] p-5 backdrop-blur-xl">
-                                            <p className="text-sm text-slate-400">{label}</p>
-                                            <p className={`mt-2 text-2xl font-bold ${color}`}>
-                                                {value ?? 0}
-                                            </p>
-                                        </div>
-                                    ))}
-                                </div>
 
-                                <div className="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] shadow-xl backdrop-blur-xl">
-                                    <div className="border-b border-white/10 px-5 py-4">
-                                        <h3 className="font-semibold text-white">
-                                            Leave Requests by Employee
-                                        </h3>
+                                    <div className="tymly-glass-card">
+                                        <div className="tymly-stat-card-content">
+                                            <div>
+                                                <p className="tymly-stat-card-label">Total Requests</p>
+                                                <h2 className="tymly-stat-card-value">
+                                                    {leaveSummary.total_requests ?? 0}
+                                                </h2>
+                                                <p className="tymly-stat-card-description">Leave requests in selected period</p>
+                                            </div>
+                                        </div>
                                     </div>
 
-                                    <div className="overflow-x-auto">
-                                        <table className="w-full min-w-[650px] text-left">
-                                            <thead className="border-b border-white/10 bg-white/[0.04]">
-                                                <tr className="text-xs uppercase tracking-wider text-slate-400">
+                                    <div className="tymly-glass-card">
+                                        <div className="tymly-stat-card-content">
+                                            <div>
+                                                <p className="tymly-stat-card-label">Pending</p>
+                                                <h2 className="tymly-stat-card-value">
+                                                    {leaveSummary.pending ?? 0}
+                                                </h2>
+                                                <p className="tymly-stat-card-description">Awaiting review</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="tymly-glass-card">
+                                        <div className="tymly-stat-card-content">
+                                            <div>
+                                                <p className="tymly-stat-card-label">Approved</p>
+                                                <h2 className="tymly-stat-card-value">
+                                                    {leaveSummary.approved ?? 0}
+                                                </h2>
+                                                <p className="tymly-stat-card-description">Approved leave requests</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="tymly-glass-card">
+                                        <div className="tymly-stat-card-content">
+                                            <div>
+                                                <p className="tymly-stat-card-label">Rejected</p>
+                                                <h2 className="tymly-stat-card-value">
+                                                    {leaveSummary.rejected ?? 0}
+                                                </h2>
+                                                <p className="tymly-stat-card-description">Rejected leave requests</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div className="tymly-glass-card mt-5 !p-0">
+                                    <div className="p-5 sm:p-6">
+                                        <h3 className="tymly-section-title">
+                                            Leave Requests by Employee
+                                        </h3>
+                                        <p className="tymly-section-description">
+                                            Employee leave requests for the selected period.
+                                        </p>
+                                    </div>
+
+                                    <div className="tymly-dashboard-table-wrapper">
+                                        <table className="tymly-dashboard-table min-w-[900px]">
+                                            <thead className="border-b border-[#A9DCEC]/20 bg-[#17445D]/90">
+                                                <tr className="text-xs font-bold uppercase tracking-wider text-[#DDF7FF]">
                                                     <th className="px-5 py-4">Employee</th>
                                                     <th className="px-5 py-4">Total Requests</th>
                                                     <th className="px-5 py-4">Pending</th>
@@ -708,7 +834,7 @@ function AdminReports() {
                                             </thead>
                                             <tbody className="divide-y divide-white/10">
                                                 {(leave?.employees || []).map((employee) => (
-                                                    <tr key={employee.employee_code} className="text-sm text-slate-200 hover:bg-white/[0.03]">
+                                                    <tr key={employee.employee_code} className="text-xs text-slate-200 transition hover:bg-white/[0.03]">
                                                         <td className="px-5 py-4">
                                                             <p className="font-medium text-white">
                                                                 {employee.employee_name}
@@ -725,7 +851,7 @@ function AdminReports() {
                                                 ))}
                                                 {(!leave?.employees || leave.employees.length === 0) && (
                                                     <tr>
-                                                        <td colSpan="5" className="px-5 py-8 text-center text-sm text-slate-400">
+                                                        <td colSpan="5" className="tymly-dashboard-message">
                                                             No leave requests found.
                                                         </td>
                                                     </tr>
@@ -742,40 +868,69 @@ function AdminReports() {
                                     <p className="text-xs font-semibold tracking-[0.2em] text-[#A9DCEC]">
                                         PAYROLL REPORT
                                     </p>
-                                    <h2 className="mt-2 text-xl font-bold text-white">
+                                    <h2 className="text-xl font-bold text-white sm:text-2xl">
                                         Payroll Summary
                                     </h2>
                                     <p className="mt-1 text-sm text-white/60">
                                         Recorded gross payroll and completed working hours.
                                     </p>
+                                    <div className="tymly-title-accent mt-3" />
                                 </div>
 
                                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                                    {[
-                                        ['Payroll Records', payrollSummary.total_records, 'text-white'],
-                                        ['Total Hours', formatHours(payrollSummary.total_hours), 'text-[#A9DCEC]'],
-                                        ['Gross Payroll', formatCurrency(payrollSummary.total_gross_pay), 'text-emerald-300'],
-                                    ].map(([label, value, color]) => (
-                                        <div key={label} className="rounded-xl border border-white/10 bg-white/[0.06] p-5 backdrop-blur-xl">
-                                            <p className="text-sm text-slate-400">{label}</p>
-                                            <p className={`mt-2 break-words text-2xl font-bold ${color}`}>
-                                                {value ?? 0}
-                                            </p>
-                                        </div>
-                                    ))}
-                                </div>
 
-                                <div className="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] shadow-xl backdrop-blur-xl">
-                                    <div className="border-b border-white/10 px-5 py-4">
-                                        <h3 className="font-semibold text-white">
-                                            Employee Payroll Records
-                                        </h3>
+                                    <div className="tymly-glass-card">
+                                        <div className="tymly-stat-card-content">
+                                            <div>
+                                                <p className="tymly-stat-card-label">Payroll Records</p>
+                                                <h2 className="tymly-stat-card-value">
+                                                    {payrollSummary.total_records ?? 0}
+                                                </h2>
+                                                <p className="tymly-stat-card-description">Generated payroll records</p>
+                                            </div>
+                                        </div>
                                     </div>
 
-                                    <div className="overflow-x-auto">
-                                        <table className="w-full min-w-[850px] text-left">
-                                            <thead className="border-b border-white/10 bg-white/[0.04]">
-                                                <tr className="text-xs uppercase tracking-wider text-slate-400">
+                                    <div className="tymly-glass-card">
+                                        <div className="tymly-stat-card-content">
+                                            <div>
+                                                <p className="tymly-stat-card-label">Total Hours</p>
+                                                <h2 className="tymly-stat-card-value">
+                                                    {formatHours(payrollSummary.total_hours)}
+                                                </h2>
+                                                <p className="tymly-stat-card-description">Recorded working hours</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="tymly-glass-card">
+                                        <div className="tymly-stat-card-content">
+                                            <div>
+                                                <p className="tymly-stat-card-label">Gross Payroll</p>
+                                                <h2 className="tymly-stat-card-value">
+                                                    {formatCurrency(payrollSummary.total_gross_pay)}
+                                                </h2>
+                                                <p className="tymly-stat-card-description">Combined employee gross pay</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div className="tymly-glass-card mt-5 !p-0">
+                                    <div className="p-5 sm:p-6">
+                                        <h3 className="tymly-section-title">
+                                            Employee Payroll Records
+                                        </h3>
+                                        <p className="tymly-section-description">
+                                            Employee payroll records for the selected period.
+                                        </p>
+                                    </div>
+
+                                    <div className="tymly-dashboard-table-wrapper">
+                                        <table className="tymly-dashboard-table min-w-[900px]">
+                                            <thead className="border-b border-[#A9DCEC]/20 bg-[#17445D]/90">
+                                                <tr className="text-xs font-bold uppercase tracking-wider text-[#DDF7FF]">
                                                     <th className="px-5 py-4">Employee</th>
                                                     <th className="px-5 py-4">Department</th>
                                                     <th className="px-5 py-4">Total Hours</th>
@@ -785,7 +940,7 @@ function AdminReports() {
                                             </thead>
                                             <tbody className="divide-y divide-white/10">
                                                 {(payroll?.employees || []).map((employee) => (
-                                                    <tr key={employee.payroll_id || employee.employee_code} className="text-sm text-slate-200 hover:bg-white/[0.03]">
+                                                    <tr key={employee.payroll_id || employee.employee_code} className="text-xs text-slate-200 transition hover:bg-white/[0.03]">
                                                         <td className="px-5 py-4">
                                                             <p className="font-medium text-white">
                                                                 {employee.employee_name}
@@ -804,7 +959,7 @@ function AdminReports() {
                                                 ))}
                                                 {(!payroll?.employees || payroll.employees.length === 0) && (
                                                     <tr>
-                                                        <td colSpan="5" className="px-5 py-8 text-center text-sm text-slate-400">
+                                                        <td colSpan="5" className="tymly-dashboard-message">
                                                             No payroll records found.
                                                         </td>
                                                     </tr>
@@ -816,6 +971,11 @@ function AdminReports() {
                             </section>
                         </>
                     )}
+
+                    {/* Footer */}
+                    <footer className="tymly-dashboard-footer mt-9">
+                        TYMLY · Time. People. Payroll.
+                    </footer>
 
                 </div>
             </main>
