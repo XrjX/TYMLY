@@ -68,9 +68,13 @@ The system provides separate interfaces for administrators and employees, allowi
 
 ## Database
 
-TYMLY uses MySQL as its relational database management system.
+TYMLY uses MySQL-compatible relational database technology.
 
-The database is named `tymly_db` and includes tables for:
+- **Local Development:** MySQL Server
+- **Production Deployment:** TiDB Cloud
+- **Database Name:** `tymly_db`
+
+The database includes tables for:
 
 - Employees
 - User accounts
@@ -84,14 +88,15 @@ The database is named `tymly_db` and includes tables for:
 
 The database schema is available in [`database/tymly_db.sql`](database/tymly_db.sql).
 
-Note: The provided SQL file contains the database schema only. It does not include sample employee records or user login accounts. These must be configured separately before using the system.
+**Note:** The SQL file provides the database schema for setting up the application. Database records and user accounts must be configured separately.
 
 ## Project Requirements
 
 - Node.js and npm
-- MySQL Server
+- MySQL Server (for local development)
 - MySQL Workbench (recommended)
-- Git
+- Git and GitHub
+- TiDB Cloud account (for production database hosting)
 
 ## Installation and Setup
 
@@ -117,13 +122,13 @@ npm install
 
 ### 4. Configure the Database
 
-Create the MySQL database by importing the SQL schema file:
+For local development, create the MySQL database by importing the SQL schema file:
 
 `database/tymly_db.sql`
 
-Configure the database connection using the environment variables required by the backend.
+Configure the database connection using environment variables.
 
-Create a `.env` file inside the `backend` directory with the following variables:
+Create a `.env` file inside the `backend` directory:
 
 ```env
 PORT=5001
@@ -135,7 +140,11 @@ DB_NAME=tymly_db
 JWT_SECRET=your_jwt_secret
 ```
 
-Replace the placeholder values with your own local configuration. Do not upload your `.env` file to GitHub.
+Replace the placeholder values with your own local configuration.
+
+For production deployment, TYMLY uses TiDB Cloud. Configure the production database connection through the hosting platform's environment variables.
+
+**Important:** Never upload `.env` files, database credentials, or sensitive account information to GitHub.
 
 ### 5. Run the Backend
 
