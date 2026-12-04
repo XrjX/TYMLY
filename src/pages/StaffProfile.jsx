@@ -1,4 +1,4 @@
-
+import API_BASE_URL from '../api';
 import { useEffect, useState } from 'react';
 import DashboardSidebar from '../components/DashboardSidebar';
 import DashboardBackground from '../components/DashboardBackground';

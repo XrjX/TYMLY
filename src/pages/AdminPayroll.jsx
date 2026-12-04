@@ -1,4 +1,4 @@
-
+import API_BASE_URL from '../api';
 import { useEffect, useMemo, useState } from 'react';
 
 import DashboardBackground from '../components/DashboardBackground';
