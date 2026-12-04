@@ -166,6 +166,7 @@ Open the local URL displayed by Vite in your browser.
 
 ## Project Structure
 
+```text
 TYMLY/
 ├── backend/
 │   ├── config/
@@ -183,6 +184,7 @@ TYMLY/
 ├── .gitignore
 ├── package.json
 └── README.md
+```
 
 ## Project Information
 
