@@ -537,9 +537,11 @@ function Employees() {
 
                         {/* LOADING */}
                         {loading && (
-                            <div className="flex flex-col items-center justify-center gap-3 py-16 text-[#C8D9E6]">
-                                <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-[#A9DCEC]" />
-                                <p className="text-sm">Loading employee records...</p>
+                            <div className="tymly-loading-container">
+                                <div className="tymly-loading-spinner" />
+                                <p className="tymly-loading-text">
+                                    Loading employee records...
+                                </p>
                             </div>
                         )}
 
