@@ -26,9 +26,9 @@ function StaffCalendar() {
                 };
 
                 const [scheduleRes, holidayRes, leaveRes] = await Promise.all([
-                    fetch('http://localhost:5001/api/staff/schedule', { headers }),
-                    fetch('http://localhost:5001/api/staff/holidays', { headers }),
-                    fetch('http://localhost:5001/api/staff/approved-leaves', { headers }),
+                    fetch(`${API_BASE_URL}/api/staff/schedule`, { headers }),
+                    fetch(`${API_BASE_URL}/api/staff/holidays`, { headers }),
+                    fetch(`${API_BASE_URL}/api/staff/approved-leaves`, { headers }),
                 ]);
 
                 if (!scheduleRes.ok || !holidayRes.ok || !leaveRes.ok) {

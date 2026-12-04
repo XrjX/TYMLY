@@ -29,7 +29,7 @@ function StaffDashboard() {
     useEffect(() => {
       const fetchPayroll = async () => {
           try {
-              const response = await fetch('http://localhost:5001/api/staff/payroll', {
+              const response = await fetch(`${API_BASE_URL}/api/staff/payroll`, {
                   headers: {
                       Authorization: `Bearer ${localStorage.getItem('token')}`
                   }
@@ -62,9 +62,9 @@ function StaffDashboard() {
               };
 
               const [scheduleRes, holidayRes, leaveRes] = await Promise.all([
-                  fetch('http://localhost:5001/api/staff/schedule', { headers }),
-                  fetch('http://localhost:5001/api/staff/holidays', { headers }),
-                  fetch('http://localhost:5001/api/staff/approved-leaves', { headers })
+                  fetch(`${API_BASE_URL}/api/staff/schedule`, { headers }),
+                  fetch(`${API_BASE_URL}/api/staff/holidays`, { headers }),
+                  fetch(`${API_BASE_URL}/api/staff/approved-leaves`, { headers })
               ]);
 
               if (!scheduleRes.ok || !holidayRes.ok || !leaveRes.ok) {
@@ -92,7 +92,7 @@ function StaffDashboard() {
     useEffect(() => {
       const fetchLeaveRequests = async () => {
           try {
-              const response = await fetch('http://localhost:5001/api/leave', {
+              const response = await fetch(`${API_BASE_URL}/api/leave`, {
                   headers: {
                       Authorization: `Bearer ${localStorage.getItem('token')}`
                   }
@@ -151,7 +151,7 @@ function StaffDashboard() {
     const fetchAttendanceStatus = async () => {
       try {
         const response = await fetch(
-          'http://localhost:5001/api/attendance/status',
+          `${API_BASE_URL}/api/attendance/status`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem('token')}`
@@ -178,7 +178,7 @@ function StaffDashboard() {
       const fetchStaffProfile = async () => {
         try {
           const response = await fetch(
-            'http://localhost:5001/api/staff/me',
+            `${API_BASE_URL}/api/staff/me`,
             {
               headers: {
                 Authorization: `Bearer ${localStorage.getItem('token')}`
@@ -214,7 +214,7 @@ function StaffDashboard() {
         setAttendanceError('');
 
         const response = await fetch(
-          `http://localhost:5001/api/attendance/${action}`,
+          `${API_BASE_URL}/api/attendance/${action}`,
           {
             method: 'POST',
             headers: {

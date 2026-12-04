@@ -1,3 +1,4 @@
+import API_BASE_URL from '../api';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import DashboardSidebar from '../components/DashboardSidebar';
@@ -40,7 +41,7 @@ function AdminDashboard() {
         const token = localStorage.getItem('token');
 
         const response = await fetch(
-          'http://localhost:5001/api/dashboard',
+          `${API_BASE_URL}/api/dashboard`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

@@ -22,7 +22,7 @@ function StaffLeave() {
     const fetchLeaveRequests = async () => {
         try {
             const response = await fetch(
-                'http://localhost:5001/api/leave',
+                `${API_BASE_URL}/api/leave`,
                 {
                     headers: {
                         Authorization: `Bearer ${localStorage.getItem('token')}`
@@ -73,8 +73,8 @@ function StaffLeave() {
 
             const response = await fetch(
                 isEditing
-                    ? `http://localhost:5001/api/leave/${editingRequest.request_id}`
-                    : 'http://localhost:5001/api/leave',
+                    ? `${API_BASE_URL}/api/leave/${editingRequest.request_id}`
+                    : `${API_BASE_URL}/api/leave`,
                 {
                     method: isEditing ? 'PUT' : 'POST',
                     headers: {
@@ -149,7 +149,7 @@ function StaffLeave() {
             setMessage('');
 
             const response = await fetch(
-                `http://localhost:5001/api/leave/${deletingRequest.request_id}`,
+                `${API_BASE_URL}/api/leave/${deletingRequest.request_id}`,
                 {
                     method: 'DELETE',
                     headers: {

@@ -13,7 +13,7 @@ function StaffPayroll() {
     useEffect(() => {
         const fetchPayroll = async () => {
             try {
-                const response = await fetch('http://localhost:5001/api/staff/payroll', {
+                const response = await fetch(`${API_BASE_URL}/api/staff/payroll`, {
                     headers: {
                         Authorization: `Bearer ${localStorage.getItem('token')}`
                     }

@@ -18,7 +18,7 @@ function LogoutButton({ collapsed = false }) {
     try {
       if (token) {
         const response = await fetch(
-          'http://localhost:5001/api/auth/logout',
+          `${API_BASE_URL}/api/auth/logout`,
           {
             method: 'POST',
             headers: {

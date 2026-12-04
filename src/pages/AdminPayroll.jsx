@@ -27,7 +27,7 @@ function AdminPayroll() {
             setError('');
 
             const response = await fetch(
-                'http://localhost:5001/api/admin/payroll',
+                `${API_BASE_URL}/api/admin/payroll`,
                 {
                     headers: {
                         Authorization: `Bearer ${localStorage.getItem('token')}`,
@@ -70,7 +70,7 @@ function AdminPayroll() {
             setSuspiciousRecords([]);
 
             const response = await fetch(
-                'http://localhost:5001/api/admin/payroll/generate',
+                `${API_BASE_URL}/api/admin/payroll/generate`,
                 {
                     method: 'POST',
                     headers: {

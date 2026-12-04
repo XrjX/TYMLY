@@ -16,7 +16,7 @@ function ProtectedRoute({ allowedRole, children }) {
       }
 
       try {
-        const response = await fetch('http://localhost:5001/api/auth/me', {
+        const response = await fetch(`${API_BASE_URL}/api/auth/me`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },

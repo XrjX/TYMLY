@@ -28,7 +28,7 @@ function AdminLeave() {
             setError('');
 
             const response = await fetch(
-                'http://localhost:5001/api/admin/leave',
+                `${API_BASE_URL}/api/admin/leave`,
                 {
                     headers: {
                         Authorization: `Bearer ${localStorage.getItem('token')}`,
@@ -76,7 +76,7 @@ function AdminLeave() {
             setReviewMessage('');
 
             const response = await fetch(
-                `http://localhost:5001/api/admin/leave/${selectedRequest.request_id}`,
+                `${API_BASE_URL}/api/admin/leave/${selectedRequest.request_id}`,
                 {
                     method: 'PUT',
                     headers: {

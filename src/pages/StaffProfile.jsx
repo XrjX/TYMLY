@@ -13,7 +13,7 @@ function StaffProfile() {
         const fetchStaffProfile = async () => {
             try {
                 const response = await fetch(
-                    'http://localhost:5001/api/staff/me',
+                    `${API_BASE_URL}/api/staff/me`,
                     {
                         headers: {
                             Authorization: `Bearer ${localStorage.getItem('token')}`

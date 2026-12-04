@@ -15,7 +15,7 @@
       const fetchAttendanceHistory = async () => {
         try {
           const response = await fetch(
-            'http://localhost:5001/api/attendance/history',
+            `${API_BASE_URL}/api/attendance/history`,
             {
               headers: {
                 Authorization: `Bearer ${localStorage.getItem('token')}`

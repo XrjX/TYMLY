@@ -21,7 +21,7 @@ function AdminAttendance() {
             const token = localStorage.getItem('token');
 
             const response = await fetch(
-                'http://localhost:5001/api/admin/attendance',
+                `${API_BASE_URL}/api/admin/attendance`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`,

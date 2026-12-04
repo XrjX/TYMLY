@@ -94,7 +94,7 @@ function StaffTimekeeping() {
             setMessage('');
 
             const response = await fetch(
-                `http://localhost:5001/api/attendance/${action}`,
+                `${API_BASE_URL}/api/attendance/${action}`,
                 {
                     method: 'POST',
                     headers: {
@@ -113,7 +113,7 @@ function StaffTimekeeping() {
 
             // Refresh attendance information after recording an action
             const statusResponse = await fetch(
-                'http://localhost:5001/api/attendance/status',
+                `${API_BASE_URL}/api/attendance/status`,
                 {
                     headers: {
                     Authorization: `Bearer ${localStorage.getItem('token')}`
@@ -128,7 +128,7 @@ function StaffTimekeeping() {
             }
 
             const historyResponse = await fetch(
-                'http://localhost:5001/api/attendance/history',
+                `${API_BASE_URL}/api/attendance/history`,
                 {
                     headers: {
                         Authorization: `Bearer ${localStorage.getItem('token')}`
@@ -154,7 +154,7 @@ function StaffTimekeeping() {
         const fetchAttendanceStatus = async () => {
             try {
             const response = await fetch(
-                'http://localhost:5001/api/attendance/status',
+                `${API_BASE_URL}/api/attendance/status`,
                 {
                 headers: {
                     Authorization: `Bearer ${localStorage.getItem('token')}`
@@ -183,7 +183,7 @@ function StaffTimekeeping() {
         const fetchAttendanceHistory = async () => {
             try {
             const response = await fetch(
-                'http://localhost:5001/api/attendance/history',
+                `${API_BASE_URL}/api/attendance/history`,
                 {
                 headers: {
                     Authorization: `Bearer ${localStorage.getItem('token')}`

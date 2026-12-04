@@ -48,23 +48,23 @@ function AdminCalendar() {
 
             const [scheduleResponse, holidayResponse, leaveResponse, employeeResponse] =
                 await Promise.all([
-                    fetch('http://localhost:5001/api/admin/schedules', {
+                    fetch(`${API_BASE_URL}/api/admin/schedules`, {
                         headers: {
                             Authorization: `Bearer ${token}`,
                         },
                     }),
-                    fetch('http://localhost:5001/api/admin/holidays', {
+                    fetch(`${API_BASE_URL}/api/admin/holidays`, {
                         headers: {
                             Authorization: `Bearer ${token}`,
                         },
                     }),
-                    fetch('http://localhost:5001/api/admin/leave', {
+                    fetch(`${API_BASE_URL}/api/admin/leave`, {
                         headers: {
                             Authorization: `Bearer ${token}`,
                         },
                     }),
 
-                    fetch('http://localhost:5001/api/employees', {
+                    fetch(`${API_BASE_URL}/api/employees`, {
                         headers: {
                             Authorization: `Bearer ${token}`,
                         },
@@ -255,8 +255,8 @@ function AdminCalendar() {
             const token = localStorage.getItem('token');
 
             const url = editingSchedule
-                ? `http://localhost:5001/api/admin/schedules/${editingSchedule.schedule_id}`
-                : 'http://localhost:5001/api/admin/schedules';
+                ? `${API_BASE_URL}/api/admin/schedules/${editingSchedule.schedule_id}`
+                : `${API_BASE_URL}/api/admin/schedules`;
 
             const method = editingSchedule ? 'PUT' : 'POST';
 
@@ -309,8 +309,8 @@ function AdminCalendar() {
             const token = localStorage.getItem('token');
 
             const url = editingHoliday
-                ? `http://localhost:5001/api/admin/holidays/${editingHoliday.holiday_id}`
-                : 'http://localhost:5001/api/admin/holidays';
+                ? `${API_BASE_URL}/api/admin/holidays/${editingHoliday.holiday_id}`
+                : `${API_BASE_URL}/api/admin/holidays`;
 
             const method = editingHoliday ? 'PUT' : 'POST';
 
@@ -367,7 +367,7 @@ function AdminCalendar() {
             const token = localStorage.getItem('token');
 
             const response = await fetch(
-                `http://localhost:5001/api/admin/holidays/${holidayToDelete.holiday_id}`,
+                `${API_BASE_URL}/api/admin/holidays/${holidayToDelete.holiday_id}`,
                 {
                     method: 'DELETE',
                     headers: {

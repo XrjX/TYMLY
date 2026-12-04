@@ -64,7 +64,7 @@ function AdminReports() {
 
             const responses = await Promise.all(
                 endpoints.map((endpoint) =>
-                    fetch(`http://localhost:5001${endpoint}`, {
+                    fetch(`${API_BASE_URL}${endpoint}`, {
                         headers: {
                             Authorization: `Bearer ${token}`,
                         },

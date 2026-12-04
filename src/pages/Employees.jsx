@@ -46,7 +46,7 @@ function Employees() {
             const token = localStorage.getItem('token');
 
             const response = await fetch(
-                'http://localhost:5001/api/employees',
+                `${API_BASE_URL}/api/employees`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`,
@@ -89,7 +89,7 @@ function Employees() {
             const token = localStorage.getItem('token');
 
             const response = await fetch(
-                'http://localhost:5001/api/employees',
+                `${API_BASE_URL}/api/employees`,
                 {
                     method: 'POST',
                     headers: {
@@ -168,7 +168,7 @@ function Employees() {
             const token = localStorage.getItem('token');
 
             const response = await fetch(
-                `http://localhost:5001/api/employees/${editingEmployee.employee_id}`,
+                `${API_BASE_URL}/api/employees/${editingEmployee.employee_id}`,
                 {
                     method: 'PUT',
                     headers: {
@@ -223,7 +223,7 @@ function Employees() {
         try {
             const token = localStorage.getItem('token');
 
-            const response = await fetch('http://localhost:5001/api/users', {
+            const response = await fetch(`${API_BASE_URL}/api/users`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
