@@ -1,16 +1,58 @@
 import API_BASE_URL from '../api';
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import TymlyLogo from '../components/TymlyLogo';
 
 function Login() {
     const navigate = useNavigate();
+    const location = useLocation();
 
     const [showPassword, setShowPassword] = useState(false);
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const [error, setError] = useState('');
+    const [error, setError] = useState(location.state?.authMessage || '');
     const [loading, setLoading] = useState(false);
+
+    useEffect(() => {
+        const existingToken = localStorage.getItem('token');
+        if (!existingToken) return;
+
+        let isMounted = true;
+
+        const restoreSession = async () => {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/auth/me`, {
+                    cache: 'no-store',
+                    headers: {
+                        Authorization: `Bearer ${existingToken}`,
+                    },
+                });
+
+                if (!response.ok) {
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('user');
+                    return;
+                }
+
+                const data = await response.json();
+                if (!isMounted || !data.user) return;
+
+                if (data.user.role === 'Admin') {
+                    navigate('/admin/dashboard', { replace: true });
+                } else if (data.user.role === 'Staff') {
+                    navigate('/staff/dashboard', { replace: true });
+                }
+            } catch {
+                // Backend unreachable; stay on login screen
+            }
+        };
+
+        restoreSession();
+
+        return () => {
+            isMounted = false;
+        };
+    }, [navigate]);
 
     const handleLogin = async (e) => {
         e.preventDefault();
@@ -40,14 +82,26 @@ function Login() {
             }
 
             localStorage.setItem('token', data.token);
+            localStorage.setItem('user', JSON.stringify(data.user));
+
+            const intendedPath = location.state?.from;
 
             if (data.user.role === 'Admin') {
-                navigate('/admin/dashboard');
+                const target =
+                    intendedPath && intendedPath.startsWith('/admin')
+                        ? intendedPath
+                        : '/admin/dashboard';
+                navigate(target, { replace: true });
             } else if (data.user.role === 'Staff') {
-                navigate('/staff/dashboard');
+                const target =
+                    intendedPath && intendedPath.startsWith('/staff')
+                        ? intendedPath
+                        : '/staff/dashboard';
+                navigate(target, { replace: true });
             } else {
                 setError('Unrecognized user role. Please contact the administrator.');
                 localStorage.removeItem('token');
+                localStorage.removeItem('user');
                 return;
             }
 

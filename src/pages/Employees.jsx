@@ -535,6 +535,10 @@ function Employees() {
 
                         </div>
 
+                     </section>
+
+                        {/* EMPLOYEE TABLE */}
+
                         {/* LOADING */}
                         {loading && (
                             <div className="tymly-loading-container">
@@ -558,9 +562,7 @@ function Employees() {
                                 </button>
                             </div>
                         )}
-                     </section>
-
-                        {/* EMPLOYEE TABLE */}
+                        
                         {!loading && !error && (
                             <div className="tymly-glass-card mt-6 !p-0">
                                 <div className="tymly-dashboard-table-wrapper">

@@ -148,6 +148,7 @@ router.post('/logout', async (req, res) => {
 
 // GET: Current logged-in user
 router.get('/me', authenticateToken, async (req, res) => {
+  res.set('Cache-Control', 'no-store');
   try {
     const [users] = await db.query(
       `SELECT user_id, employee_id, email, role, account_status

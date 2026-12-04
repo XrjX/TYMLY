@@ -22,7 +22,7 @@ const adminPayrollRoutes = require('./routes/adminPayroll');
 const adminReportsRoutes = require('./routes/adminReports');
 
 const app = express();
-
+app.set('etag', false);
 app.use(cors());
 app.use(express.json());
 

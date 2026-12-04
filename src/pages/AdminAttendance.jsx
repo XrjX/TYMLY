@@ -308,8 +308,13 @@ function AdminAttendance() {
                                 <tbody className="divide-y divide-white/10">
                                     {loading ? (
                                         <tr>
-                                            <td colSpan="8" className="tymly-dashboard-message">
-                                                Loading attendance records...
+                                            <td colSpan="8" className="!whitespace-normal">
+                                                <div className="tymly-loading-container">
+                                                    <div className="tymly-loading-spinner" />
+                                                    <p className="tymly-loading-text">
+                                                        Loading attendance records...
+                                                    </p>
+                                                </div>
                                             </td>
                                         </tr>
                                     ) : error ? (

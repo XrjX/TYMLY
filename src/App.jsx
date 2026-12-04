@@ -1,5 +1,4 @@
-
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 
 import Login from './pages/Login';
 import AdminDashboard from './pages/AdminDashboard';
@@ -150,6 +149,7 @@ function App() {
       }
     />
 
+    <Route path="*" element={<Navigate to="/" replace />} />
   </Routes>
   );
 }
