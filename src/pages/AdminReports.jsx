@@ -432,7 +432,7 @@ function AdminReports() {
                     </section>
 
                     {/* DATE FILTERS */}
-                    <section className="tymly-glass-card mt-8 sm:p-7">
+                    <section className="tymly-glass-card mt-6 !p-4 sm:mt-8 sm:!p-7">
 
                         {/* PANEL HEADING */}
                         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -449,14 +449,14 @@ function AdminReports() {
                                 type="button"
                                 onClick={exportExcel}
                                 disabled={loading || !summary}
-                                className="rounded-xl border border-[#A9DCEC]/30 bg-[#A9DCEC]/15 px-5 py-3 text-sm font-semibold text-[#C8F0FF] transition hover:bg-[#A9DCEC]/25 disabled:cursor-not-allowed disabled:opacity-40"
+                                className="w-full rounded-xl border border-[#A9DCEC]/30 bg-[#A9DCEC]/15 px-5 py-3 text-sm font-semibold text-[#C8F0FF] transition hover:bg-[#A9DCEC]/25 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
                             >
                                 ↓ Export Excel
                             </button>
                         </div>
 
                         {/* DATE INPUTS */}
-                        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+                        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
 
                             <div>
                                 <label
@@ -496,12 +496,12 @@ function AdminReports() {
                         </div>
 
                         {/* GENERATE REPORT BUTTON */}
-                        <div className="mt-5 flex justify-end">
+                        <div className="mt-5 flex justify-stretch sm:justify-end">
                             <button
                                 type="button"
                                 onClick={fetchReports}
                                 disabled={loading}
-                                className="rounded-xl border border-[#A9DCEC]/50 bg-gradient-to-r from-white via-[#E8FAFF] to-[#A9DCEC] px-7 py-3 text-sm font-bold text-[#123B53] shadow-[0_4px_18px_rgba(169,220,236,0.16)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_22px_rgba(169,220,236,0.25)] disabled:cursor-not-allowed disabled:opacity-50"
+                                className="w-full rounded-xl border border-[#A9DCEC]/50 bg-gradient-to-r from-white via-[#E8FAFF] to-[#A9DCEC] px-7 py-3 text-sm font-bold text-[#123B53] shadow-[0_4px_18px_rgba(169,220,236,0.16)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_22px_rgba(169,220,236,0.25)] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                             >
                                 {loading ? 'Generating...' : 'Generate Report'}
                             </button>
@@ -619,7 +619,7 @@ function AdminReports() {
                                     <div className="tymly-title-accent mt-3" />
                                 </div>
 
-                                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6">
+                                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-6">
 
                                 <div className="tymly-glass-card">
                                     <div className="tymly-stat-card-content">
@@ -696,7 +696,7 @@ function AdminReports() {
                             </div>
 
                                 <div className="tymly-glass-card mt-5 !p-0">
-                                    <div className="p-5 sm:p-6">
+                                    <div className="p-4 sm:p-6">
                                         <h3 className="tymly-section-title">
                                             Employee Attendance Records
                                         </h3>
@@ -764,7 +764,7 @@ function AdminReports() {
                                     <div className="tymly-title-accent mt-3" />
                                 </div>
 
-                                <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
 
                                     <div className="tymly-glass-card">
                                         <div className="tymly-stat-card-content">
@@ -817,7 +817,7 @@ function AdminReports() {
                                 </div>
 
                                 <div className="tymly-glass-card mt-5 !p-0">
-                                    <div className="p-5 sm:p-6">
+                                    <div className="p-4 sm:p-6">
                                         <h3 className="tymly-section-title">
                                             Leave Requests by Employee
                                         </h3>
@@ -882,7 +882,7 @@ function AdminReports() {
                                     <div className="tymly-title-accent mt-3" />
                                 </div>
 
-                                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
 
                                     <div className="tymly-glass-card">
                                         <div className="tymly-stat-card-content">
@@ -923,7 +923,7 @@ function AdminReports() {
                                 </div>
 
                                 <div className="tymly-glass-card mt-5 !p-0">
-                                    <div className="p-5 sm:p-6">
+                                    <div className="p-4 sm:p-6">
                                         <h3 className="tymly-section-title">
                                             Employee Payroll Records
                                         </h3>

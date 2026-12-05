@@ -209,8 +209,8 @@ function StaffCalendar() {
             <DashboardBackground />
             <DashboardSidebar role="staff" />
 
-            <main className="tymly-main">
-                <div className="tymly-page-container">
+            <main className="tymly-main relative z-10 min-h-screen min-w-0 flex-1 overflow-hidden">
+                <div className="tymly-page-container min-w-0">
 
                     {/* PAGE HEADER */}
                     <header className="tymly-header">
@@ -271,8 +271,8 @@ function StaffCalendar() {
 
                     {/* Calendar Navigation */}
                     {!loading && !error && (
-                        <section className="tymly-glass-card !p-5">
-                            <div className="flex items-center justify-between gap-4">
+                        <section className="tymly-glass-card min-w-0 !p-3 sm:!p-5">
+                            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
                                 <div>
                                     <h2 className="tymly-dashboard-section-title">
@@ -350,7 +350,7 @@ function StaffCalendar() {
                                             key={index}
                                             type="button"
                                             onClick={() => setSelectedCalendarDay(day)}
-                                            className={`flex min-h-[105px] w-full flex-col items-stretch justify-start border-b border-r border-white/10 p-1.5 text-left transition sm:min-h-[125px] sm:p-2.5 ${
+                                            className={`flex min-h-[72px] min-w-0 w-full flex-col items-stretch justify-start border-b border-r border-white/10 p-1 text-left transition sm:min-h-[125px] sm:p-2.5 ${
                                                 !isCurrentMonth ? 'opacity-30' : ''
                                             } hover:bg-white/[0.06]`}
                                         >
@@ -392,7 +392,7 @@ function StaffCalendar() {
                                                             </p>
 
                                                             <span
-                                                                className={`shrink-0 rounded-full border px-1 py-0 text-[6px] font-bold tracking-wide ${
+                                                                className={`hidden shrink-0 rounded-full border px-1 py-0 text-[6px] font-bold tracking-wide sm:inline-block ${
                                                                     event.type === 'holiday'
                                                                         ? 'border-amber-400/30 bg-amber-400/10 text-amber-200'
                                                                         : event.type === 'dayOff'
@@ -443,7 +443,7 @@ function StaffCalendar() {
                             onClick={() => setSelectedCalendarDay(null)}
                         >
                             <div
-                                className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/25 bg-gradient-to-br from-[#17445D] to-[#10283E] p-6 shadow-2xl sm:p-8"
+                                className="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/25 bg-gradient-to-br from-[#17445D] to-[#10283E] p-4 shadow-2xl sm:p-8"
                                 onClick={(event) => event.stopPropagation()}
                             >
                                 <div className="flex items-center justify-between gap-3">

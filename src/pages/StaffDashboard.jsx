@@ -402,7 +402,7 @@ function StaffDashboard() {
             <div className="tymly-card-grid tymly-card-grid--three">
 
               {/* Today's Attendance */}
-              <div className="tymly-glass-card">
+              <div className="tymly-glass-card min-w-0">
                 <div className="tymly-card-glow" />
 
                 <div className="tymly-stat-card-content">
@@ -453,7 +453,7 @@ function StaffDashboard() {
               </div>
 
               {/* Hours Worked */}
-              <div className="tymly-glass-card">
+              <div className="tymly-glass-card min-w-0">
                 <div className="tymly-card-glow" />
 
                 <div className="tymly-stat-card-content">
@@ -481,7 +481,7 @@ function StaffDashboard() {
               </div>
 
               {/* Leave Requests */}
-              <div className="tymly-glass-card">
+              <div className="tymly-glass-card min-w-0">
                   <div className="tymly-stat-card-content">
                       <p className="tymly-stat-card-label">
                           Leave Requests
@@ -519,7 +519,7 @@ function StaffDashboard() {
             <div className="tymly-card-grid tymly-card-grid--workspace">
 
               {/* Timekeeping */}
-              <div className="tymly-glass-card">
+              <div className="tymly-glass-card min-w-0">
                 <div className="tymly-card-glow" />
 
                 <div className="tymly-stat-card-content">
@@ -624,7 +624,7 @@ function StaffDashboard() {
               </div>
 
               {/* Payroll */}
-              <Link to="/staff/payroll" className="tymly-glass-card block cursor-pointer no-underline transition hover:-translate-y-1">
+              <Link to="/staff/payroll" className="tymly-glass-card block min-w-0 cursor-pointer no-underline transition hover:-translate-y-1">
                 <div className="tymly-card-glow" />
 
                 <div className="tymly-stat-card-content">
@@ -702,7 +702,7 @@ function StaffDashboard() {
               {/* My Schedule */}
               <Link
                 to="/staff/calendar"
-                className="tymly-glass-card flex h-full flex-col cursor-pointer no-underline transition hover:-translate-y-1"
+                className="tymly-glass-card flex h-full min-w-0 flex-col cursor-pointer no-underline transition hover:-translate-y-1"
               >
                 <div className="tymly-card-glow" />
 
@@ -727,7 +727,7 @@ function StaffDashboard() {
                   </div>
                 </div>
 
-                <div className="mt-4 space-y-3">
+                <div className="mt-4 min-w-0 space-y-3">
                   {/* NEXT DAY OFF */}
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-xs font-medium text-white/60">
@@ -747,7 +747,7 @@ function StaffDashboard() {
                     <span className="text-xs font-medium text-white/60">
                       Next Holiday
                     </span>
-                    <span className="text-sm font-semibold text-white text-right">
+                    <span className="min-w-0 break-words text-right text-sm font-semibold text-white">
                       {calendarLoading
                         ? 'Loading...'
                         : nextHoliday
@@ -761,7 +761,7 @@ function StaffDashboard() {
                     <span className="text-xs font-medium text-white/60">
                       Approved Leave
                     </span>
-                    <span className="text-sm font-semibold text-white text-right">
+                    <span className="min-w-0 break-words text-right text-sm font-semibold text-white">
                       {calendarLoading
                         ? 'Loading...'
                         : nextApprovedLeave

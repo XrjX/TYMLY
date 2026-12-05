@@ -147,7 +147,7 @@ function AdminDashboard() {
             <div className="tymly-dashboard-stat-grid">
 
               {/* TOTAL EMPLOYEES */}
-              <div className="tymly-glass-card tymly-stat-card">
+              <div className="tymly-glass-card tymly-stat-card min-w-0">
                 <div className="tymly-card-glow" />
 
                 <div className="tymly-stat-card-content">
@@ -183,7 +183,7 @@ function AdminDashboard() {
               </div>
 
               {/* ACTIVE EMPLOYEES */}
-              <div className="tymly-glass-card tymly-stat-card">
+              <div className="tymly-glass-card tymly-stat-card min-w-0">
                 <div className="tymly-card-glow tymly-card-glow-green" />
 
                 <div className="tymly-stat-card-content">
@@ -219,7 +219,7 @@ function AdminDashboard() {
               </div>
 
               {/* PRESENT TODAY */}
-              <div className="tymly-glass-card tymly-stat-card">
+              <div className="tymly-glass-card tymly-stat-card min-w-0">
                 <div className="tymly-card-glow" />
 
                 <div className="tymly-stat-card-content">
@@ -274,7 +274,7 @@ function AdminDashboard() {
               {/* EMPLOYEE MANAGEMENT */}
               <Link
                 to="/admin/employees"
-                className="tymly-glass-card tymly-quick-card"
+                className="tymly-glass-card tymly-quick-card min-w-0"
               >
                 <div className="tymly-quick-card-glow" />
 
@@ -314,7 +314,7 @@ function AdminDashboard() {
               {/* ATTENDANCE MANAGEMENT */}
               <Link
                 to="/admin/attendance"
-                className="tymly-glass-card tymly-quick-card"
+                className="tymly-glass-card tymly-quick-card min-w-0"
               >
                 <div className="tymly-quick-card-glow" />
 
@@ -353,7 +353,7 @@ function AdminDashboard() {
               {/* LEAVE MANAGEMENT */}
               <Link
                 to="/admin/leave"
-                className="tymly-glass-card tymly-quick-card"
+                className="tymly-glass-card tymly-quick-card min-w-0"
               >
                 <div className="tymly-quick-card-glow" />
 
@@ -417,7 +417,7 @@ function AdminDashboard() {
                 </div>
               ) : dashboardData?.recent_activity?.length > 0 ? (
                 <div className="tymly-dashboard-table-wrapper">
-                  <table className="tymly-dashboard-table">
+                  <table className="tymly-dashboard-table min-w-[650px]">
                     <thead>
                       <tr>
                         <th>Employee</th>

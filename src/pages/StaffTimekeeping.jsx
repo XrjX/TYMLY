@@ -281,14 +281,14 @@ function StaffTimekeeping() {
                 </div>
 
             {/* Current Attendance Status */}
-            <section className="tymly-glass-card">
+            <section className="tymly-glass-card min-w-0 !p-4 sm:!p-7">
 
                 <div className="tymly-shift-history-card mb-6 text-center">
                 <p className="tymly-eyebrow">
                     CURRENT PHILIPPINE TIME
                 </p>
 
-                <p className="tymly-timekeeping-clock">
+                <p className="tymly-timekeeping-clock max-w-full text-3xl sm:text-4xl">
                     {currentTime.toLocaleTimeString('en-PH', {
                     timeZone: 'Asia/Manila',
                     hour: '2-digit',
@@ -410,7 +410,7 @@ function StaffTimekeeping() {
                 <div className="mt-6 space-y-6">
 
                     {/* Shift Summary */}
-                    <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-5">
 
                         <div>
                             <p className="tymly-stat-card-label">Status</p>
@@ -474,7 +474,7 @@ function StaffTimekeeping() {
                                 {attendance.break_records.map((breakRecord, index) => (
                                     <div
                                         key={`current-break-${index}`}
-                                        className="grid gap-3 rounded-lg border border-[#A9DCEC]/15 bg-white/[0.06] p-3 sm:grid-cols-2"
+                                        className="grid min-w-0 grid-cols-1 gap-3 rounded-lg border border-[#A9DCEC]/15 bg-white/[0.06] p-3 sm:grid-cols-2"
                                     >
                                         <div>
                                             <p className="text-xs text-white/50">Break Out</p>
@@ -517,7 +517,7 @@ function StaffTimekeeping() {
                 </section>
 
                 {/* Previous Shifts */}
-                <section className="tymly-glass-card mt-8">
+                <section className="tymly-glass-card mt-6 min-w-0 !p-4 sm:mt-8 sm:!p-7">
 
                     <div className="mb-6">
                         <h2 className="tymly-section-title">
@@ -557,7 +557,7 @@ function StaffTimekeeping() {
                                                 WORK DATE
                                             </p>
 
-                                            <h3 className="tymly-dashboard-section-title">
+                                            <h3 className="tymly-dashboard-section-title min-w-0 break-words">
                                                 {new Date(shift.work_date).toLocaleDateString('en-PH', {
                                                     timeZone: 'Asia/Manila',
                                                     weekday: 'long',
@@ -573,7 +573,7 @@ function StaffTimekeeping() {
                                         </span>
                                     </div>
 
-                                    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
 
                                         <div>
                                             <p className="tymly-stat-card-label">
@@ -630,7 +630,7 @@ function StaffTimekeeping() {
                                                 {shift.break_records.map((breakRecord, index) => (
                                                     <div
                                                         key={`${shift.attendance_id}-${index}`}
-                                                        className="grid gap-3 rounded-lg border border-[#A9DCEC]/15 bg-white/[0.06] p-3 sm:grid-cols-2"
+                                                        className="grid min-w-0 grid-cols-1 gap-3 rounded-lg border border-[#A9DCEC]/15 bg-white/[0.06] p-3 sm:grid-cols-2"
                                                     >
                                                         <div>
                                                             <p className="text-xs text-white/50">
@@ -700,7 +700,7 @@ function StaffTimekeeping() {
                                                setPageSize(Number(e.target.value));
                                                setCurrentPage(1);
                                            }}
-                                           className="tymly-select !w-auto !py-2"
+                                           className="tymly-select w-full !py-2 sm:!w-auto"
                                        >
                                            <option value={10}>10</option>
                                            <option value={20}>20</option>

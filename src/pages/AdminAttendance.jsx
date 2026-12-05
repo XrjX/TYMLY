@@ -233,7 +233,7 @@ function AdminAttendance() {
                         </div>
 
                         {/* SEARCH AND FILTERS */}
-                        <div className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-3">
+                        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
 
                             {/* SEARCH EMPLOYEE */}
                             <div className="relative">
@@ -521,7 +521,7 @@ function AdminAttendance() {
                                 </div>
 
                                 {/* Attendance Information */}
-                                <div className="grid grid-cols-2 gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-4">
+                                <div className="grid grid-cols-1 gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-4 sm:grid-cols-2">
 
                                     <div>
                                         <p className="text-xs text-[#A9DCEC]">Department</p>

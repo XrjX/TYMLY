@@ -206,7 +206,7 @@ function AdminLeave() {
             <DashboardBackground />
             <DashboardSidebar role="admin" />
 
-            <main className="relative z-10 min-h-screen min-w-0 flex-1 overflow-hidden px-4 py-8 sm:px-8 lg:px-10">
+            <main className="tymly-main relative z-10 min-h-screen min-w-0 flex-1 overflow-hidden">
                 <div className="relative z-10 mx-auto max-w-7xl">
 
                     {/* PAGE HEADER */}

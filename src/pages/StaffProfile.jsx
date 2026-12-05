@@ -191,8 +191,8 @@ function StaffProfile() {
 
             <DashboardSidebar role="staff" />
 
-            <main className="tymly-main">
-                <div className="tymly-page-container">
+            <main className="tymly-main relative z-10 min-h-screen min-w-0 flex-1 overflow-hidden">
+                <div className="tymly-page-container min-w-0">
 
                     <header className="tymly-header">
                         <div className="tymly-dashboard-brand">
@@ -245,7 +245,7 @@ function StaffProfile() {
                     </section>
 
                     {/* Profile content */}
-                    <section className="tymly-glass-card">
+                    <section className="tymly-glass-card min-w-0 !p-4 sm:!p-7">
 
                         {loading ? (
                             <div className="tymly-loading-container">
@@ -261,7 +261,7 @@ function StaffProfile() {
                         ) : staff ? (
                             <>
                                 {/* Profile heading */}
-                                <div className="mb-8 flex flex-wrap items-center gap-4 border-b border-white/15 pb-6">
+                                <div className="mb-6 flex min-w-0 flex-wrap items-center gap-3 border-b border-white/15 pb-5 sm:mb-8 sm:gap-4 sm:pb-6">
                                     <div className="tymly-dashboard-logo flex h-16 w-16 items-center justify-center rounded-2xl text-2xl font-extrabold text-[#C8F1FF]">
                                         {staff.first_name?.charAt(0)}
                                         {staff.last_name?.charAt(0)}
@@ -292,7 +292,7 @@ function StaffProfile() {
                                     </div>
 
                                     <form onSubmit={handleSaveProfile}>
-                                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                                        <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
                                             <div>
                                                 <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-white/60">
                                                     Personal Email Address
@@ -334,11 +334,11 @@ function StaffProfile() {
                                             </p>
                                         )}
 
-                                        <div className="mt-5 flex justify-end">
+                                        <div className="mt-5 flex justify-stretch sm:justify-end">
                                             <button
                                                 type="submit"
                                                 disabled={savingProfile}
-                                                className="tymly-timekeeping-action disabled:cursor-not-allowed disabled:opacity-50"
+                                                className="tymly-timekeeping-action w-full justify-center disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                                             >
                                                 {savingProfile ? 'Saving Changes...' : 'Save Changes'}
                                             </button>
@@ -356,7 +356,7 @@ function StaffProfile() {
                                             Your registered personal and employment details.
                                         </p>
                                     </div>
-                                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                                    <div className="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
                                         {profileFields.map((field) => (
                                             <div
                                                 key={field.label}
@@ -386,7 +386,7 @@ function StaffProfile() {
                                     </div>
 
                                     <form onSubmit={handleChangePassword}>
-                                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                                        <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
                                             <div className="sm:col-span-2">
                                                 <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-white/60">
                                                     Current Password
@@ -480,11 +480,11 @@ function StaffProfile() {
                                             </p>
                                         )}
 
-                                        <div className="mt-5 flex justify-end">
+                                        <div className="mt-5 flex justify-stretch sm:justify-end">
                                             <button
                                                 type="submit"
                                                 disabled={savingPassword}
-                                                className="tymly-timekeeping-action disabled:cursor-not-allowed disabled:opacity-50"
+                                                className="tymly-timekeeping-action w-full justify-center disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                                             >
                                                 {savingPassword ? 'Updating Password...' : 'Update Password'}
                                             </button>

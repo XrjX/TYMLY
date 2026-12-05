@@ -327,7 +327,7 @@ function AdminPayroll() {
                     </div>
 
                     {/* GENERATE PAYROLL PANEL */}
-                    <div className="tymly-glass-card mt-8 sm:p-7">
+                    <div className="tymly-glass-card mt-6 !p-4 sm:mt-8 sm:!p-7">
 
                         {/* PANEL HEADING */}
                         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -341,7 +341,7 @@ function AdminPayroll() {
                             </div>
                         </div>
 
-                        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+                        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
 
                             <div>
                                 <label
@@ -380,13 +380,13 @@ function AdminPayroll() {
 
                         </div>
 
-                        <div className="mt-5 flex justify-end">
+                        <div className="mt-5 flex justify-stretch sm:justify-end">
 
                             <button
                                 type="button"
                                 onClick={handleGeneratePayroll}
                                 disabled={generating || loading}
-                                className="rounded-xl border border-[#A9DCEC]/50 bg-gradient-to-r from-white via-[#E8FAFF] to-[#A9DCEC] px-7 py-3 text-sm font-bold text-[#123B53] shadow-[0_4px_18px_rgba(169,220,236,0.16)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_22px_rgba(169,220,236,0.25)] disabled:cursor-not-allowed disabled:opacity-50"
+                                className="w-full sm:w-auto rounded-xl border border-[#A9DCEC]/50 bg-gradient-to-r from-white via-[#E8FAFF] to-[#A9DCEC] px-7 py-3 text-sm font-bold text-[#123B53] shadow-[0_4px_18px_rgba(169,220,236,0.16)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_22px_rgba(169,220,236,0.25)] disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 {generating ? 'Generating...' : 'Generate Payroll'}
                             </button>
@@ -463,7 +463,7 @@ function AdminPayroll() {
                     {/* Payroll Records */}
                     <section className="tymly-glass-card mt-6 !p-0">
 
-                        <div className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:p-6">
+                        <div className="flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center sm:gap-4 sm:p-6">
 
                             <div>
                                 <h2 className="tymly-section-title">
@@ -478,7 +478,7 @@ function AdminPayroll() {
                                 type="button"
                                 onClick={fetchPayrollRecords}
                                 disabled={loading}
-                                className="flex items-center justify-center gap-2 rounded-xl border border-[#A9DCEC]/40 bg-white/[0.12] px-4 py-3 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl transition hover:border-[#A9DCEC]/70 hover:bg-white/[0.20] disabled:cursor-not-allowed disabled:opacity-50"
+                                className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#A9DCEC]/40 bg-white/[0.12] px-4 py-3 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl transition hover:border-[#A9DCEC]/70 hover:bg-white/[0.20] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                             >
                                 <svg
                                     width="17"
@@ -498,7 +498,7 @@ function AdminPayroll() {
                         </div>
 
                         {/* Search */}
-                        <div className="px-5 pb-5 sm:px-6">
+                        <div className="px-4 pb-4 sm:px-6 sm:pb-5">
                             <div className="relative">
                                 <svg
                                     className="absolute left-4 top-1/2 -translate-y-1/2 text-[#A9DCEC]"
@@ -520,7 +520,8 @@ function AdminPayroll() {
                                     onChange={(e) => setSearchTerm(e.target.value)}
                                     placeholder="Search employee name or code..."
                                     aria-label="Search payroll records"
-                                    className="tymly-input w-full !pl-11"                                />
+                                    className="tymly-input w-full min-w-0 !pl-11"
+                                />
                             </div>
                         </div>
 

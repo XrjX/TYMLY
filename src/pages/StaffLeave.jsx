@@ -209,8 +209,8 @@ function StaffLeave() {
             <DashboardBackground />
             <DashboardSidebar role="staff" />
 
-            <main className="relative z-10 min-h-screen min-w-0 flex-1 overflow-hidden px-4 py-8 sm:px-8 lg:px-10">
-                <div className="relative z-10 mx-auto max-w-7xl">
+            <main className="tymly-main relative z-10 min-h-screen min-w-0 flex-1 overflow-hidden">
+                <div className="tymly-page-container relative z-10 mx-auto max-w-7xl min-w-0">
 
                     {/* PAGE HEADER */}
                     <header className="tymly-header">
@@ -272,7 +272,7 @@ function StaffLeave() {
                     {/* Leave Request Form */}
                     <section
                         id="leave-request-form"
-                        className="tymly-glass-card !p-6"
+                        className="tymly-glass-card min-w-0 !p-4 sm:!p-7"
                     >
 
                         <h2 className="text-lg font-bold text-white">
@@ -306,7 +306,7 @@ function StaffLeave() {
                                 </select>
                             </div>
 
-                            <div className="grid gap-5 sm:grid-cols-2">
+                            <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
 
                                 <div>
                                     <label className="mb-2 block text-sm font-semibold text-white/80">
@@ -412,7 +412,7 @@ function StaffLeave() {
                     </section>
 
                     {/* Leave Request History */}
-                    <section className="tymly-glass-card mt-8 !p-6">
+                    <section className="tymly-glass-card mt-6 min-w-0 !p-4 sm:mt-8 sm:!p-7">
 
                         <div className="mb-6">
                             <h2 className="text-lg font-bold text-white">
@@ -463,7 +463,7 @@ function StaffLeave() {
 
                                         </div>
 
-                                        <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                                        <div className="mt-5 grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
 
                                             <div>
                                                 <p className="tymly-stat-card-label">
@@ -537,7 +537,7 @@ function StaffLeave() {
                     {/* Delete Confirmation Modal */}
                     {deletingRequest && (
                         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 p-4">
-                            <div className="w-full max-w-md rounded-2xl border border-[#A9DCEC]/30 bg-gradient-to-br from-[#17445D] to-[#10283E] p-6 shadow-[0_0_30px_rgba(169,220,236,0.20),0_20px_60px_rgba(0,0,0,0.55)]">
+                            <div className="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-[#A9DCEC]/30 bg-gradient-to-br from-[#17445D] to-[#10283E] p-4 shadow-[0_0_30px_rgba(169,220,236,0.20),0_20px_60px_rgba(0,0,0,0.55)] sm:p-6">
 
                                 <div className="text-center">
 

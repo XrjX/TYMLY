@@ -158,7 +158,7 @@ function StaffAttendance() {
           </div>
 
           {/* Attendance Records */}
-          <section className="tymly-glass-card">
+          <section className="tymly-glass-card min-w-0 !p-4 sm:!p-7">
             <div className="mb-5">
               <h2 className="tymly-section-title">Attendance History</h2>
               <p className="tymly-section-description">
@@ -243,7 +243,7 @@ function StaffAttendance() {
                           id="staff-attendance-page-size"
                           value={pageSize}
                           onChange={(e) => setPageSize(Number(e.target.value))}
-                          className="tymly-select !w-auto !py-2"
+                          className="tymly-select w-full !py-2 sm:!w-auto"
                         >
                           <option value={10}>10</option>
                           <option value={20}>20</option>

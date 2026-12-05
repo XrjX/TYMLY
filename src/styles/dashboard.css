@@ -5,13 +5,13 @@
 /* DASHBOARD GRID */
 .tymly-dashboard-grid {
   display: grid;
-  grid-template-columns: repeat(1, minmax(0, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
 }
 
 @media (min-width: 640px) {
   .tymly-dashboard-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
   }
 }
 
@@ -239,13 +239,13 @@
 /* DASHBOARD CARD GRIDS */
 .tymly-dashboard-stat-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
 }
 
 @media (min-width: 640px) {
   .tymly-dashboard-stat-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
   }
 }
 
@@ -257,13 +257,13 @@
 
 .tymly-dashboard-quick-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
 }
 
 @media (min-width: 640px) {
   .tymly-dashboard-quick-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
   }
 }
 
@@ -591,12 +591,16 @@
   opacity: 0.5;
 }
 
-/* ADMIN LEAVE - FOUR STAT CARDS */
+/* ADMIN LEAVE STAT CARDS */
 .tymly-leave-stat-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-
+@media (min-width: 1280px) {
+  .tymly-leave-stat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 /* =========================================
    TYMLY LOGIN PAGE
 ========================================= */
@@ -641,7 +645,7 @@
     -webkit-backdrop-filter: blur(32px) saturate(150%);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 900px) {
     .tymly-login-panel {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -652,7 +656,7 @@
     position: relative;
     z-index: 10;
     display: flex;
-    min-height: 450px;
+    min-height: auto;
     flex-direction: column;
     justify-content: space-between;
     overflow: hidden;
@@ -667,8 +671,9 @@
     }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 900px) {
     .tymly-login-branding {
+        min-height: 450px;
         border-right: 1px solid rgb(255 255 255 / 15%);
         border-bottom: none;
     }
@@ -781,4 +786,24 @@
     to {
         transform: rotate(360deg);
     }
+}
+
+/* MOBILE DASHBOARD CARD SIZING */
+@media (max-width: 639px) {
+  .tymly-stat-card-content {
+    gap: 0.5rem;
+  }
+
+  .tymly-stat-card-label {
+    font-size: 0.75rem;
+  }
+
+  .tymly-stat-card-value {
+    font-size: 1.35rem;
+    line-height: 1.2;
+  }
+
+  .tymly-stat-card-description {
+    font-size: 0.6875rem;
+  }
 }

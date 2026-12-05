@@ -437,7 +437,7 @@ function Employees() {
                     </div>
 
                     {/* EMPLOYEE RECORDS PANEL */}
-                    <section className="tymly-glass-card mt-8 sm:p-7">
+                    <section className="tymly-glass-card mt-6 !p-4 sm:mt-8 sm:!p-7">
 
                         {/* Panel heading */}
                         <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -452,7 +452,7 @@ function Employees() {
                                 </p>
                             </div>
 
-                            <div className="flex flex-wrap items-center gap-3">
+                            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
 
                                 <button
                                     onClick={() => {
@@ -473,7 +473,7 @@ function Employees() {
                                         setSuccess('');
                                         setFormError('');
                                     }}
-                                    className="flex items-center justify-center gap-2 rounded-xl border border-[#A9DCEC]/50 bg-[#A9DCEC]/20 px-4 py-2.5 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] backdrop-blur-xl transition hover:bg-[#A9DCEC]/30"
+                                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#A9DCEC]/50 bg-[#A9DCEC]/20 px-4 py-2.5 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] backdrop-blur-xl transition hover:bg-[#A9DCEC]/30 sm:w-auto"
                                 >
                                     <span className="text-lg leading-none">+</span>
                                     Add Employee
@@ -482,7 +482,7 @@ function Employees() {
                                 <button
                                     onClick={fetchEmployees}
                                     disabled={loading}
-                                    className="flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/[0.12] px-4 py-3 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] backdrop-blur-xl transition hover:border-[#A9DCEC]/60 hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/[0.12] px-4 py-3 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] backdrop-blur-xl transition hover:border-[#A9DCEC]/60 hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                                 >
                                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                                         <path d="M20 7v5h-5M4 17v-5h5" />
@@ -494,7 +494,7 @@ function Employees() {
                         </div>
 
                         {/* SEARCH AND FILTERS */}
-                        <div className="mb-6 grid grid-cols-1 gap-3 md:grid-cols-3">
+                        <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
 
                             <div className="relative">
                                 <svg className="absolute left-4 top-1/2 -translate-y-1/2 text-[#A9DCEC]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -507,7 +507,7 @@ function Employees() {
                                     placeholder="Search name, code, or email..."
                                     value={search}
                                     onChange={event => setSearch(event.target.value)}
-                                    className="tymly-input w-full !pl-11"
+                                    className="tymly-input w-full min-w-0 !pl-11"
                                 />
                             </div>
 
@@ -740,7 +740,7 @@ function Employees() {
                     {selectedEmployee && (
                         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4">
 
-                            <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/25 bg-gradient-to-br from-[#17445D] to-[#10283E] p-6 shadow-2xl sm:p-8">
+                            <div className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/25 bg-gradient-to-br from-[#17445D] to-[#10283E] p-4 shadow-2xl sm:p-8">
 
                                 {/* MODAL HEADER */}
                                 <div className="mb-7 flex items-start justify-between gap-4">
@@ -796,7 +796,7 @@ function Employees() {
                                         Personal Information
                                     </h3>
 
-                                    <div className="mt-3 grid grid-cols-2 gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-4">
+                                    <div className="mt-3 grid grid-cols-1 gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-4 sm:grid-cols-2">
                                         <div>
                                             <p className="text-xs text-[#A9DCEC]">First Name</p>
                                             <p className="mt-1 text-sm text-white">
@@ -904,7 +904,7 @@ function Employees() {
                     {/* CREATE STAFF ACCOUNT MODAL */}
                     {createAccountEmployee && (
                         <div className="fixed inset-0 z-[70] flex items-center justify-center bg-[#071827]/75 p-4 backdrop-blur-sm">
-                            <div className="w-full max-w-lg rounded-2xl border border-white/25 bg-gradient-to-br from-[#17445D] to-[#10283E] p-6 shadow-2xl sm:p-8">
+                            <div className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-white/25 bg-gradient-to-br from-[#17445D] to-[#10283E] p-4 shadow-2xl sm:p-8">
 
                                 {/* MODAL HEADER */}
                                 <div className="mb-6 flex items-start justify-between gap-4">
@@ -1032,7 +1032,7 @@ function Employees() {
                     {/* ADD EMPLOYEE MODAL */}
                     {showAddForm && (
                         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#071827]/75 p-4 backdrop-blur-sm">
-                            <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-white/25 bg-gradient-to-br from-[#17445D] to-[#10283E] p-6 shadow-2xl sm:p-8">
+                            <div className="max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-white/25 bg-gradient-to-br from-[#17445D] to-[#10283E] p-4 shadow-2xl sm:p-8">
 
                                 <div className="mb-7 flex items-start justify-between gap-4">
                                     <div>

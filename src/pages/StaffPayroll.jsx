@@ -156,8 +156,8 @@ function StaffPayroll() {
             <DashboardBackground />
             <DashboardSidebar role="staff" />
 
-            <main className="tymly-main">
-                <div className="tymly-page-container">
+            <main className="tymly-main relative z-10 min-h-screen min-w-0 flex-1 overflow-hidden">
+                <div className="tymly-page-container min-w-0">
 
                     {/* PAGE HEADER */}
                     <header className="tymly-header">
@@ -223,7 +223,7 @@ function StaffPayroll() {
                     {/* SUMMARY CARDS */}
                     <div className="tymly-dashboard-stat-grid">
 
-                        <div className="tymly-glass-card">
+                        <div className="tymly-glass-card min-w-0">
                             <div className="tymly-stat-card-content">
                                 <div>
                                     <p className="tymly-stat-card-label">Payroll Records</p>
@@ -237,7 +237,7 @@ function StaffPayroll() {
                             </div>
                         </div>
 
-                        <div className="tymly-glass-card">
+                        <div className="tymly-glass-card min-w-0">
                             <div className="tymly-stat-card-content">
                                 <div>
                                     <p className="tymly-stat-card-label">Total Hours</p>
@@ -251,7 +251,7 @@ function StaffPayroll() {
                             </div>
                         </div>
 
-                        <div className="tymly-glass-card">
+                        <div className="tymly-glass-card min-w-0">
                             <div className="tymly-stat-card-content">
                                 <div>
                                     <p className="tymly-stat-card-label">Total Gross Pay</p>
@@ -268,9 +268,9 @@ function StaffPayroll() {
                     </div>
 
                     {/* Payroll Records */}
-                    <section className="tymly-glass-card mt-8 !p-0">
+                    <section className="tymly-glass-card mt-6 min-w-0 !p-0 sm:mt-8">
 
-                        <div className="p-5 sm:p-6">
+                        <div className="p-4 sm:p-6">
                             <h2 className="tymly-section-title">Payroll History</h2>
                             <p className="tymly-section-description">Your generated payroll records.</p>
                         </div>
@@ -296,7 +296,7 @@ function StaffPayroll() {
                                 </p>
                             </div>
                         ) : (
-                            <div className="tymly-dashboard-table-wrapper">
+                            <div className="tymly-dashboard-table-wrapper min-w-0">
                                 <table className="tymly-dashboard-table min-w-[900px]">
                                     <thead className="border-b border-[#A9DCEC]/20 bg-[#17445D]/90">
                                         <tr className="text-xs font-bold uppercase tracking-wider text-[#DDF7FF]">
@@ -359,7 +359,7 @@ function StaffPayroll() {
                     {/* Payslip Modal */}
                     {selectedPayroll && (
                         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-                            <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-white/25 bg-gradient-to-br from-[#17445D] to-[#10283E] p-6 shadow-2xl sm:p-8">
+                            <div className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-white/25 bg-gradient-to-br from-[#17445D] to-[#10283E] p-4 shadow-2xl sm:p-8">
 
                                 <div className="mb-7 flex items-start justify-between gap-4 border-b border-white/10 pb-4">
                                     <div>
@@ -395,7 +395,7 @@ function StaffPayroll() {
                                             {selectedPayroll.employee_code}
                                         </p>
 
-                                        <div className="mt-3 grid grid-cols-2 gap-3">
+                                        <div className="mt-3 grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
                                             <div>
                                                 <p className="text-xs text-white/40">Department</p>
                                                 <p className="mt-1 text-sm text-white">
@@ -451,7 +451,7 @@ function StaffPayroll() {
                                     <p className="text-xs uppercase tracking-widest text-white/50">
                                         Total Gross Pay
                                     </p>
-                                    <p className="mt-2 text-3xl font-bold text-[#A9DCEC]">
+                                    <p className="mt-2 break-words text-2xl font-bold text-[#A9DCEC] sm:text-3xl">
                                         {formatCurrency(selectedPayroll.gross_pay)}
                                     </p>
                                 </div>
