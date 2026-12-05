@@ -68,40 +68,21 @@ router.get('/me', async (req, res) => {
 });
 
 
-// Update the logged-in Staff member's email and phone number
-router.put('/me', async (req, res) => {
-  let connection;
 
+// Update the logged-in Staff member's personal email and phone number
+router.put('/me', async (req, res) => {
   try {
     const employeeId = req.user.employee_id;
 
-    const normalizedEmail =
+    const email =
       typeof req.body.email === 'string'
-        ? req.body.email.trim().toLowerCase()
+        ? req.body.email.trim()
         : '';
 
     const phone =
       typeof req.body.phone === 'string'
         ? req.body.phone.trim()
         : '';
-
-    // Validate email
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!normalizedEmail || !emailPattern.test(normalizedEmail)) {
-      return res.status(400).json({
-        status: 'error',
-        message: 'Please provide a valid email address.'
-      });
-    }
-
-    // Validate phone number length
-    if (phone.length > 20) {
-      return res.status(400).json({
-        status: 'error',
-        message: 'Phone number must not exceed 20 characters.'
-      });
-    }
 
     if (!employeeId) {
       return res.status(403).json({
@@ -110,71 +91,73 @@ router.put('/me', async (req, res) => {
       });
     }
 
-    connection = await db.getConnection();
-    await connection.beginTransaction();
-
-    // Check whether another employee already uses this email
-    const [existingEmployee] = await connection.query(
-      `SELECT employee_id
-      FROM employees
-      WHERE email = ?
-        AND employee_id != ?
-      LIMIT 1`,
-      [normalizedEmail, employeeId]
-    );
-
-    if (existingEmployee.length > 0) {
-      await connection.rollback();
-
-      return res.status(409).json({
+    if (!email || email.length > 150) {
+      return res.status(400).json({
         status: 'error',
-        message: 'This email address is already used by another employee.'
+        message: 'Please provide a valid personal email address.'
       });
     }
 
-    // Update employee contact information
-    await connection.query(
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({
+        status: 'error',
+        message: 'Please provide a valid email address.'
+      });
+    }
+
+    if (phone.length > 20) {
+      return res.status(400).json({
+        status: 'error',
+        message: 'Phone number must not exceed 20 characters.'
+      });
+    }
+
+    await db.query(
       `UPDATE employees
-      SET email = ?, phone = ?
-      WHERE employee_id = ?`,
-      [normalizedEmail, phone || null, employeeId]
+       SET email = ?, phone = ?
+       WHERE employee_id = ?`,
+      [email, phone || null, employeeId]
     );
 
-    await connection.commit();
+    const [employees] = await db.query(
+      `SELECT email, phone
+       FROM employees
+       WHERE employee_id = ?
+       LIMIT 1`,
+      [employeeId]
+    );
+
+    if (employees.length === 0) {
+      return res.status(404).json({
+        status: 'error',
+        message: 'Employee record not found.'
+      });
+    }
 
     return res.status(200).json({
       status: 'success',
-      message: 'Profile updated successfully.',
+      message: 'Personal contact information updated successfully.',
       data: {
-        email: normalizedEmail,
-        phone: phone || null
+        email: employees[0].email,
+        phone: employees[0].phone
       }
     });
 
   } catch (error) {
-    if (connection) {
-      await connection.rollback();
-    }
-
-    console.error('Update Staff profile error:', error.message);
+    console.error('Update Staff contact information error:', error.message);
 
     return res.status(500).json({
       status: 'error',
-      message: 'Unable to update Staff profile.'
+      message: 'Unable to update your contact information.'
     });
-
-  } finally {
-    if (connection) {
-      connection.release();
-    }
   }
 });
-
 
 // Change the logged-in Staff member's password
 router.put('/change-password', async (req, res) => {
   try {
     const employeeId = req.user.employee_id;
+    const userId = req.user.user_id;
 
     const { currentPassword, newPassword } = req.body;
 

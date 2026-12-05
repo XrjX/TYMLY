@@ -8,7 +8,7 @@ function Login() {
     const location = useLocation();
 
     const [showPassword, setShowPassword] = useState(false);
-    const [username, setUsername] = useState('');
+    const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState(location.state?.authMessage || '');
     const [loading, setLoading] = useState(false);
@@ -69,7 +69,7 @@ function Login() {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    username,
+                    email,
                     password,
                 }),
             });
@@ -307,13 +307,13 @@ function Login() {
                                 </div>
                             )}
 
-                            {/* Username */}
+                            {/* Email */}
                             <div>
                                 <label
-                                    htmlFor="username"
+                                    htmlFor="email"
                                     className="mb-2 block text-sm font-semibold text-white/90"
                                 >
-                                    Username
+                                    Email Address
                                 </label>
 
                                 <div className="relative">
@@ -331,13 +331,13 @@ function Login() {
                                     </span>
 
                                     <input
-                                        type="text"
-                                        id="username"
-                                        name="username"
-                                        placeholder="Enter your username"
-                                        value={username}
-                                        onChange={(e) => setUsername(e.target.value)}
-                                        autoComplete="username"
+                                        type="email"
+                                        id="email"
+                                        name="email"
+                                        placeholder="Enter your email"
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
+                                        autoComplete="email"
                                         required
                                         disabled={loading}
                                         className="tymly-login-input w-full pl-11 pr-4"

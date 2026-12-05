@@ -18,6 +18,11 @@ function StaffProfile() {
     const [currentPassword, setCurrentPassword] = useState('');
     const [newPassword, setNewPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
+
+    const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+    const [showNewPassword, setShowNewPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
     const [savingPassword, setSavingPassword] = useState(false);
     const [passwordMessage, setPasswordMessage] = useState('');
     const [passwordError, setPasswordError] = useState('');
@@ -95,7 +100,7 @@ function StaffProfile() {
                 phone: result.data.phone
             }));
 
-            setProfileMessage('Your profile has been updated successfully.');
+            setProfileMessage('Your personal contact information has been updated successfully.');
 
         } catch (error) {
             setProfileError(error.message);
@@ -282,7 +287,7 @@ function StaffProfile() {
                                             Contact Information
                                         </h3>
                                         <p className="tymly-section-description">
-                                            Update your email address and phone number.
+                                            You may update your personal email address and phone number.
                                         </p>
                                     </div>
 
@@ -290,14 +295,14 @@ function StaffProfile() {
                                         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                                             <div>
                                                 <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-white/60">
-                                                    Email Address
+                                                    Personal Email Address
                                                 </label>
                                                 <input
                                                     type="email"
                                                     value={email}
                                                     onChange={(event) => setEmail(event.target.value)}
                                                     className="tymly-login-input w-full"
-                                                    placeholder="Enter your email address"
+                                                    placeholder="Your personal email address"
                                                     required
                                                 />
                                             </div>
@@ -386,47 +391,80 @@ function StaffProfile() {
                                                 <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-white/60">
                                                     Current Password
                                                 </label>
-                                                <input
-                                                    type="password"
-                                                    value={currentPassword}
-                                                    onChange={(event) => setCurrentPassword(event.target.value)}
-                                                    className="tymly-login-input w-full"
-                                                    placeholder="Enter your current password"
-                                                    autoComplete="current-password"
-                                                    required
-                                                />
+                                                <div className="relative">
+                                                    <input
+                                                        type={showCurrentPassword ? 'text' : 'password'}
+                                                        value={currentPassword}
+                                                        onChange={(event) => setCurrentPassword(event.target.value)}
+                                                        className="tymly-login-input w-full pr-20"
+                                                        placeholder="Enter your current password"
+                                                        autoComplete="current-password"
+                                                        required
+                                                    />
+
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setShowCurrentPassword((previous) => !previous)}
+                                                        aria-label={showCurrentPassword ? 'Hide password' : 'Show password'}
+                                                        className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1.5 text-[11px] font-bold tracking-wider text-[#A9DCEC] transition-all duration-200 hover:bg-white/10 hover:text-white active:scale-95"
+                                                    >
+                                                        {showCurrentPassword ? 'HIDE' : 'SHOW'}
+                                                    </button>
+                                                </div>
                                             </div>
 
                                             <div>
                                                 <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-white/60">
                                                     New Password
                                                 </label>
-                                                <input
-                                                    type="password"
-                                                    value={newPassword}
-                                                    onChange={(event) => setNewPassword(event.target.value)}
-                                                    className="tymly-login-input w-full"
-                                                    placeholder="At least 8 characters"
-                                                    minLength={8}
-                                                    autoComplete="new-password"
-                                                    required
-                                                />
+                                                <div className="relative">
+                                                    <input
+                                                        type={showNewPassword ? 'text' : 'password'}
+                                                        value={newPassword}
+                                                        onChange={(event) => setNewPassword(event.target.value)}
+                                                        className="tymly-login-input w-full pr-20"
+                                                        placeholder="At least 8 characters"
+                                                        minLength={8}
+                                                        autoComplete="new-password"
+                                                        required
+                                                    />
+
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setShowNewPassword((previous) => !previous)}
+                                                        aria-label={showNewPassword ? 'Hide password' : 'Show password'}
+                                                        className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1.5 text-[11px] font-bold tracking-wider text-[#A9DCEC] transition-all duration-200 hover:bg-white/10 hover:text-white active:scale-95"
+                                                    >
+                                                        {showNewPassword ? 'HIDE' : 'SHOW'}
+                                                    </button>
+                                                </div>
                                             </div>
 
                                             <div>
                                                 <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-white/60">
                                                     Confirm New Password
                                                 </label>
-                                                <input
-                                                    type="password"
-                                                    value={confirmPassword}
-                                                    onChange={(event) => setConfirmPassword(event.target.value)}
-                                                    className="tymly-login-input w-full"
-                                                    placeholder="Re-enter your new password"
-                                                    minLength={8}
-                                                    autoComplete="new-password"
-                                                    required
-                                                />
+                                                <div className="relative">
+                                                    <input
+                                                        type={showConfirmPassword ? 'text' : 'password'}
+                                                        value={confirmPassword}
+                                                        onChange={(event) => setConfirmPassword(event.target.value)}
+                                                        className="tymly-login-input w-full pr-20"
+                                                        placeholder="Re-enter your new password"
+                                                        minLength={8}
+                                                        autoComplete="new-password"
+                                                        required
+                                                    />
+
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setShowConfirmPassword((previous) => !previous)}
+                                                        aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
+                                                        className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1.5 text-[11px] font-bold tracking-wider text-[#A9DCEC] transition-all duration-200 hover:bg-white/10 hover:text-white active:scale-95"
+                                                    >
+                                                        {showConfirmPassword ? 'HIDE' : 'SHOW'}
+                                                    </button>
+                                                </div>
                                             </div>
                                         </div>
 

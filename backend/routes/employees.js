@@ -19,7 +19,7 @@ router.get('/', async (req, res) => {
       `SELECT
         employees.*,
         users.user_id,
-        users.username AS username,
+        users.email AS login_email,
         users.account_status AS account_status
        FROM employees
        LEFT JOIN users

@@ -19,7 +19,7 @@ function Employees() {
     const [editingEmployee, setEditingEmployee] = useState(null);
     
     const [createAccountEmployee, setCreateAccountEmployee] = useState(null);
-    const [accountUsername, setAccountUsername] = useState('');
+    const [accountEmail, setAccountEmail] = useState('');
     const [accountPassword, setAccountPassword] = useState('');
     const [accountSaving, setAccountSaving] = useState(false);
     const [accountError, setAccountError] = useState('');
@@ -232,7 +232,7 @@ function Employees() {
                 },
                 body: JSON.stringify({
                     employee_id: createAccountEmployee.employee_id,
-                    username: accountUsername,
+                    email: accountEmail,
                     password: accountPassword,
                 }),
             });
@@ -245,7 +245,7 @@ function Employees() {
 
             setAccountSuccess('Staff account created successfully!');
             setCreateAccountEmployee(null);
-            setAccountUsername('');
+            setAccountEmail('');
             setAccountPassword('');
 
             await fetchEmployees();
@@ -667,7 +667,8 @@ function Employees() {
                                                                 <button
                                                                     type="button"
                                                                     onClick={() => {
-                                                                        setAccountUsername('');
+                                                                        setCreateAccountEmployee(employee);
+                                                                        setAccountEmail('');
                                                                         setAccountPassword('');
                                                                         setAccountError('');
                                                                         setAccountSuccess('');
@@ -949,25 +950,23 @@ function Employees() {
                                 {/* ACCOUNT FORM */}
                                 <form onSubmit={handleCreateAccount}>
 
-                                    {/* USERNAME */}
+                                    {/* LOGIN EMAIL */}
                                     <div className="mb-5">
                                         <label className="mb-2 block text-sm text-[#C8D9E6]">
-                                            Username *
+                                            Login Email *
                                         </label>
                                         <input
-                                            type="text"
-                                            value={accountUsername}
-                                            onChange={(event) => setAccountUsername(event.target.value)}
+                                            type="email"
+                                            value={accountEmail}
+                                            onChange={(event) => setAccountEmail(event.target.value)}
                                             required
-                                            minLength={3}
-                                            maxLength={50}
-                                            pattern="[A-Za-z0-9._-]+"
-                                            placeholder="e.g. staff.jdoe"
+                                            maxLength={150}
+                                            placeholder="e.g. staff.jdoe@tymly.local"
                                             autoComplete="off"
                                             className="tymly-input w-full"
                                         />
                                         <p className="mt-2 text-xs text-white/45">
-                                            This username will be used to log in to TYMLY.
+                                            This email will be used to log in to TYMLY.
                                         </p>
                                     </div>
 
