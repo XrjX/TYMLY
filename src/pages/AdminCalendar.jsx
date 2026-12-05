@@ -677,127 +677,131 @@ function AdminCalendar() {
                         </div>
                     )}
 
-                    {loading && (
-                        <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.06] px-5 py-4 text-center text-sm text-[#A9DCEC]">
-                            Loading calendar data...
+                    {/* Calendar Grid */}
+                    {loading ? (
+                        <div className="tymly-glass-card mt-5">
+                            <div className="tymly-loading-container">
+                                <div className="tymly-loading-spinner" />
+                                <p className="tymly-loading-text">
+                                    Loading calendar data...
+                                </p>
+                            </div>
+                        </div>
+                    ) : (
+                        <div className="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] shadow-xl backdrop-blur-xl">
+                            {/* Weekday Headings */}
+                            <div className="grid grid-cols-7 border-b border-white/10 bg-white/[0.04]">
+
+                                {['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map((day) => (
+                                    <div
+                                        key={day}
+                                        className="py-3 text-center text-[9px] font-bold tracking-wider text-[#A9DCEC]/80 sm:text-xs"
+                                    >
+                                        {day}
+                                    </div>
+                                ))}
+
+                            </div>
+
+                            {/* Calendar Dates */}
+                            <div className="grid grid-cols-7">
+                                {calendarDays.map((day, index) => {
+                                    const events = getCalendarEventsForDay(day);
+
+                                    const isCurrentMonth =
+                                        day.getMonth() === currentDate.getMonth();
+
+                                    const isToday =
+                                        day.toDateString() === today.toDateString();
+
+                                    return (
+                                        <button
+                                            key={index}
+                                            type="button"
+                                            onClick={() => setSelectedCalendarDay(day)}
+                                            className={`flex min-h-[105px] w-full flex-col items-stretch justify-start border-b border-r border-white/10 p-1.5 text-left transition sm:min-h-[125px] sm:p-2.5 ${
+                                                !isCurrentMonth ? 'opacity-30' : ''
+                                            } hover:bg-white/[0.06]`}
+                                        >
+                                            {/* Date */}
+                                            <span
+                                                className={`flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-semibold sm:h-7 sm:w-7 sm:text-xs ${
+                                                    isToday
+                                                        ? 'bg-[#A9DCEC] text-[#10283E]'
+                                                        : 'text-white'
+                                                }`}
+                                            >
+                                                {day.getDate()}
+                                            </span>
+
+                                            {/* Calendar Events */}
+                                            <div className="mt-1.5 space-y-1 sm:mt-2">
+                                                {events.slice(0, 3).map((event) => (
+                                                    <div
+                                                        key={event.id}
+                                                        className={`w-full overflow-hidden rounded-md px-1 py-0.5 ${
+                                                            event.type === 'holiday'
+                                                                ? 'bg-amber-400/15'
+                                                                : event.type === 'dayoff'
+                                                                ? 'bg-rose-400/15'
+                                                                : 'bg-violet-400/15'
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-center justify-between gap-1">
+                                                            <p
+                                                                className={`truncate text-[8px] font-semibold sm:text-[9px] ${
+                                                                    event.type === 'holiday'
+                                                                        ? 'text-amber-300'
+                                                                        : event.type === 'dayoff'
+                                                                        ? 'text-rose-300'
+                                                                        : 'text-violet-300'
+                                                                }`}
+                                                            >
+                                                                {event.name}
+                                                            </p>
+
+                                                            <span
+                                                                className={`shrink-0 rounded-full border px-1 py-0 text-[6px] font-bold tracking-wide ${
+                                                                    event.type === 'holiday'
+                                                                        ? 'border-amber-400/30 bg-amber-400/10 text-amber-200'
+                                                                        : event.type === 'dayoff'
+                                                                        ? 'border-rose-400/30 bg-rose-400/10 text-rose-200'
+                                                                        : 'border-violet-400/30 bg-violet-400/10 text-violet-200'
+                                                                }`}
+                                                            >
+                                                                {event.label}
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                ))}
+
+                                                {events.length > 3 && (
+                                                    <div
+                                                        className="flex w-full items-center gap-1 rounded-md px-1.5 py-1 text-left text-[10px] font-semibold text-[#A9DCEC] transition hover:bg-white/10"
+                                                    >
+                                                        <span>+{events.length - 3} more</span>
+
+                                                        {events.slice(3).map((event) => (
+                                                            <span
+                                                                key={event.id}
+                                                                className={`h-2 w-2 shrink-0 rounded-full ${
+                                                                    event.type === 'holiday'
+                                                                        ? 'bg-amber-400'
+                                                                        : event.type === 'dayoff'
+                                                                        ? 'bg-rose-400'
+                                                                        : 'bg-violet-400'
+                                                                }`}
+                                                            />
+                                                        ))}
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </button>
+                                    );
+                                })}
+                            </div>
                         </div>
                     )}
-
-                    {/* Calendar Grid */}
-                    <div className="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] shadow-xl backdrop-blur-xl">
-
-                        {/* Weekday Headings */}
-                        <div className="grid grid-cols-7 border-b border-white/10 bg-white/[0.04]">
-
-                            {['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map((day) => (
-                                <div
-                                    key={day}
-                                    className="py-3 text-center text-[9px] font-bold tracking-wider text-[#A9DCEC]/80 sm:text-xs"
-                                >
-                                    {day}
-                                </div>
-                            ))}
-
-                        </div>
-
-                        {/* Calendar Dates */}
-                        <div className="grid grid-cols-7">
-                            {calendarDays.map((day, index) => {
-                                const events = getCalendarEventsForDay(day);
-
-                                const isCurrentMonth =
-                                    day.getMonth() === currentDate.getMonth();
-
-                                const isToday =
-                                    day.toDateString() === today.toDateString();
-
-                                return (
-                                    <button
-                                        key={index}
-                                        type="button"
-                                        onClick={() => setSelectedCalendarDay(day)}
-                                        className={`flex min-h-[105px] w-full flex-col items-stretch justify-start border-b border-r border-white/10 p-1.5 text-left transition sm:min-h-[125px] sm:p-2.5 ${
-                                            !isCurrentMonth ? 'opacity-30' : ''
-                                        } hover:bg-white/[0.06]`}
-                                    >
-                                        {/* Date */}
-                                        <span
-                                            className={`flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-semibold sm:h-7 sm:w-7 sm:text-xs ${
-                                                isToday
-                                                    ? 'bg-[#A9DCEC] text-[#10283E]'
-                                                    : 'text-white'
-                                            }`}
-                                        >
-                                            {day.getDate()}
-                                        </span>
-
-                                        {/* Calendar Events */}
-                                        <div className="mt-1.5 space-y-1 sm:mt-2">
-                                            {events.slice(0, 3).map((event) => (
-                                                <div
-                                                    key={event.id}
-                                                    className={`w-full overflow-hidden rounded-md px-1 py-0.5 ${
-                                                        event.type === 'holiday'
-                                                            ? 'bg-amber-400/15'
-                                                            : event.type === 'dayoff'
-                                                            ? 'bg-rose-400/15'
-                                                            : 'bg-violet-400/15'
-                                                    }`}
-                                                >
-                                                    <div className="flex items-center justify-between gap-1">
-                                                        <p
-                                                            className={`truncate text-[8px] font-semibold sm:text-[9px] ${
-                                                                event.type === 'holiday'
-                                                                    ? 'text-amber-300'
-                                                                    : event.type === 'dayoff'
-                                                                    ? 'text-rose-300'
-                                                                    : 'text-violet-300'
-                                                            }`}
-                                                        >
-                                                            {event.name}
-                                                        </p>
-
-                                                        <span
-                                                            className={`shrink-0 rounded-full border px-1 py-0 text-[6px] font-bold tracking-wide ${
-                                                                event.type === 'holiday'
-                                                                    ? 'border-amber-400/30 bg-amber-400/10 text-amber-200'
-                                                                    : event.type === 'dayoff'
-                                                                    ? 'border-rose-400/30 bg-rose-400/10 text-rose-200'
-                                                                    : 'border-violet-400/30 bg-violet-400/10 text-violet-200'
-                                                            }`}
-                                                        >
-                                                            {event.label}
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                            ))}
-
-                                            {events.length > 3 && (
-                                                <div
-                                                    className="flex w-full items-center gap-1 rounded-md px-1.5 py-1 text-left text-[10px] font-semibold text-[#A9DCEC] transition hover:bg-white/10"
-                                                >
-                                                    <span>+{events.length - 3} more</span>
-
-                                                    {events.slice(3).map((event) => (
-                                                        <span
-                                                            key={event.id}
-                                                            className={`h-2 w-2 shrink-0 rounded-full ${
-                                                                event.type === 'holiday'
-                                                                    ? 'bg-amber-400'
-                                                                    : event.type === 'dayoff'
-                                                                    ? 'bg-rose-400'
-                                                                    : 'bg-violet-400'
-                                                            }`}
-                                                        />
-                                                    ))}
-                                                </div>
-                                            )}
-                                        </div>
-                                    </button>
-                                );
-                            })}
-                        </div>
-                    </div>
 
                     {/* Calendar Legend */}
                     <div className="mt-4 flex flex-wrap items-center gap-4 px-2 text-xs text-white/70">

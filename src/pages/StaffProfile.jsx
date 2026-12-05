@@ -126,9 +126,12 @@ function StaffProfile() {
                     <section className="tymly-glass-card">
 
                         {loading ? (
-                            <p className="py-10 text-center text-sm text-white/60">
-                                Loading your profile...
-                            </p>
+                            <div className="tymly-loading-container">
+                                <div className="tymly-loading-spinner" />
+                                <p className="tymly-loading-text">
+                                    Loading your profile...
+                                </p>
+                            </div>
                         ) : error ? (
                             <p className="py-10 text-center text-sm text-red-300">
                                 {error}

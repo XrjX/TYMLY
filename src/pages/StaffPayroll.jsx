@@ -276,8 +276,11 @@ function StaffPayroll() {
                         </div>
 
                         {loading ? (
-                            <div className="text-center py-12 text-white/60">
-                                Loading payroll records...
+                            <div className="tymly-loading-container">
+                                <div className="tymly-loading-spinner" />
+                                <p className="tymly-loading-text">
+                                    Loading payroll records...
+                                </p>
                             </div>
                         ) : error ? (
                             <div className="rounded-xl border border-red-400/20 bg-red-400/10 p-4 text-sm text-red-200">

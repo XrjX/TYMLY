@@ -518,8 +518,13 @@ function AdminReports() {
 
                     {/* REPORT CONTENT */}
                     {loading ? (
-                        <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.06] p-12 text-center text-sm text-[#C8D9E6] backdrop-blur-xl">
-                            Generating reports...
+                        <div className="tymly-glass-card mt-8">
+                            <div className="tymly-loading-container">
+                                <div className="tymly-loading-spinner" />
+                                <p className="tymly-loading-text">
+                                    Generating reports...
+                                </p>
+                            </div>
                         </div>
                     ) : !error && summary && (
                         <>

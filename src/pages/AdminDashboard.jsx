@@ -409,9 +409,12 @@ function AdminDashboard() {
             <div className="tymly-glass-card">
 
               {loading ? (
-                <p className="tymly-dashboard-message">
-                  Loading attendance activity...
-                </p>
+                <div className="tymly-loading-container">
+                  <div className="tymly-loading-spinner" />
+                  <p className="tymly-loading-text">
+                    Loading attendance activity...
+                  </p>
+                </div>
               ) : dashboardData?.recent_activity?.length > 0 ? (
                 <div className="tymly-dashboard-table-wrapper">
                   <table className="tymly-dashboard-table">

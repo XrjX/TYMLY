@@ -425,9 +425,12 @@ function StaffLeave() {
                         </div>
 
                         {loading ? (
-                            <p className="text-sm text-white/60">
-                                Loading leave requests...
-                            </p>
+                            <div className="tymly-loading-container">
+                                <div className="tymly-loading-spinner" />
+                                <p className="tymly-loading-text">
+                                    Loading leave requests...
+                                </p>
+                            </div>
                         ) : leaveRequests.length === 0 ? (
                             <p className="rounded-xl border border-white/10 bg-white/5 p-5 text-center text-sm text-white/60">
                                 You have no leave requests yet.

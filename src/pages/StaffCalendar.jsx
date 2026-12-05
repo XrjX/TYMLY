@@ -563,16 +563,16 @@ function StaffCalendar() {
 
                     {/* Loading State */}
                     {loading && (
-                        <div className="tymly-glass-card !px-5 !py-12 text-center">
-                            <div className="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-2 border-white/10 border-t-[#A9DCEC]" />
-
-                            <p className="text-sm font-medium text-[#A9DCEC]">
-                                Loading calendar data...
-                            </p>
-
-                            <p className="mt-1 text-xs text-white/40">
-                                Fetching your schedules, holidays, and approved leaves.
-                            </p>
+                        <div className="tymly-glass-card mt-5">
+                            <div className="tymly-loading-container">
+                                <div className="tymly-loading-spinner" />
+                                <p className="tymly-loading-text">
+                                    Loading calendar data...
+                                </p>
+                                <p className="text-xs text-white/40">
+                                    Fetching your schedules, holidays, and approved leaves.
+                                </p>
+                            </div>
                         </div>
                     )}
 

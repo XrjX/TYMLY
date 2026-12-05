@@ -395,9 +395,12 @@ function StaffTimekeeping() {
                 </p>
 
                 {loading ? (
-                    <p className="tymly-dashboard-message">
-                        Loading attendance information...
-                    </p>
+                    <div className="tymly-loading-container">
+                        <div className="tymly-loading-spinner" />
+                        <p className="tymly-loading-text">
+                            Loading attendance information...
+                        </p>
+                    </div>
                 ) : error ? (
                     <p className="tymly-dashboard-message !text-red-300">
                     {error}
@@ -527,9 +530,12 @@ function StaffTimekeeping() {
                     </div>
 
                     {historyLoading ? (
-                        <p className="tymly-dashboard-message">
-                            Loading shift history...
-                        </p>
+                        <div className="tymly-loading-container">
+                            <div className="tymly-loading-spinner" />
+                            <p className="tymly-loading-text">
+                                Loading shift history...
+                            </p>
+                        </div>
                     ) : historyError ? (
                         <p className="tymly-dashboard-message">
                             {historyError}

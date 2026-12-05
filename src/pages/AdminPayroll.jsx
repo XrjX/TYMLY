@@ -544,8 +544,13 @@ function AdminPayroll() {
 
                                     {loading ? (
                                         <tr>
-                                            <td colSpan="7" className="tymly-dashboard-message">
-                                                Loading payroll records...
+                                            <td colSpan="7" className="!whitespace-normal">
+                                                <div className="tymly-loading-container">
+                                                    <div className="tymly-loading-spinner" />
+                                                    <p className="tymly-loading-text">
+                                                        Loading payroll records...
+                                                    </p>
+                                                </div>
                                             </td>
                                         </tr>
                                     ) : error && payrollRecords.length === 0 ? (

@@ -414,8 +414,13 @@ function AdminLeave() {
                                 <tbody className="divide-y divide-white/10">
                                     {loading ? (
                                         <tr>
-                                            <td colSpan="7" className="tymly-dashboard-message">
-                                                Loading leave requests...
+                                            <td colSpan="7" className="!whitespace-normal">
+                                                <div className="tymly-loading-container">
+                                                    <div className="tymly-loading-spinner" />
+                                                    <p className="tymly-loading-text">
+                                                        Loading leave requests...
+                                                    </p>
+                                                </div>
                                             </td>
                                         </tr>
                                     ) : error ? (

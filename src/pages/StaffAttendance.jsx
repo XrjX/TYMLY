@@ -167,115 +167,118 @@ function StaffAttendance() {
             </div>
 
             {loading ? (
-            <p className="tymly-dashboard-message">
-              Loading attendance records...
-            </p>
-          ) : error ? (
-            <p className="tymly-dashboard-message !text-red-300">
-              {error}
-            </p>
-          ) : records.length === 0 ? (
-            <p className="tymly-dashboard-message">
-              No attendance records found.
-            </p>
-          ) : (
-              <div className="tymly-dashboard-table-wrapper">
-                <table className="tymly-dashboard-table min-w-[650px]">
-                  <thead>
-                    <tr>
-                      <th>Work Date</th>
-                      <th>Time In</th>
-                      <th>Time Out</th>
-                      <th>Hours Worked</th>
-                      <th>Status</th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-                    {paginatedRecords.map((record) => (
-                      <tr key={record.attendance_id}>
-                        <td className="tymly-table-employee">
-                          {formatDate(record.work_date)}
-                        </td>
-
-                        <td>{formatTime(record.time_in)}</td>
-
-                        <td>{formatTime(record.time_out)}</td>
-
-                        <td className="tymly-table-highlight">
-                          {record.total_hours !== null
-                            ? `${Number(record.total_hours).toFixed(2)} hrs`
-                            : 'In Progress'}
-                        </td>
-
-                        <td>
-                          <span className={`inline-flex rounded-full border px-3 py-1 text-xs font-bold ${getStatusStyle(record.shift_status)}`}>
-                            {record.shift_status}
-                          </span>
-                        </td>
+              <div className="tymly-loading-container">
+                <div className="tymly-loading-spinner" />
+                <p className="tymly-loading-text">
+                  Loading attendance records...
+                </p>
+              </div>
+            ) : error ? (
+              <p className="tymly-dashboard-message !text-red-300">
+                {error}
+              </p>
+            ) : records.length === 0 ? (
+              <p className="tymly-dashboard-message">
+                No attendance records found.
+              </p>
+            ) : (
+                <div className="tymly-dashboard-table-wrapper">
+                  <table className="tymly-dashboard-table min-w-[650px]">
+                    <thead>
+                      <tr>
+                        <th>Work Date</th>
+                        <th>Time In</th>
+                        <th>Time Out</th>
+                        <th>Hours Worked</th>
+                        <th>Status</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
 
-                <div className="tymly-pagination">
-                  <div className="tymly-pagination-summary">
-                    Showing {startRecord}
-                    {'–'}
-                    {endRecord}
-                    {' of '}
-                    {records.length} attendance records
-                  </div>
+                    <tbody>
+                      {paginatedRecords.map((record) => (
+                        <tr key={record.attendance_id}>
+                          <td className="tymly-table-employee">
+                            {formatDate(record.work_date)}
+                          </td>
 
-                  <div className="tymly-pagination-controls">
-                    <div className="tymly-pagination-page-size">
-                      <label
-                        htmlFor="staff-attendance-page-size"
-                        className="tymly-pagination-label"
-                      >
-                        Rows per page
-                      </label>
+                          <td>{formatTime(record.time_in)}</td>
 
-                      <select
-                        id="staff-attendance-page-size"
-                        value={pageSize}
-                        onChange={(e) => setPageSize(Number(e.target.value))}
-                        className="tymly-select !w-auto !py-2"
-                      >
-                        <option value={10}>10</option>
-                        <option value={20}>20</option>
-                        <option value={50}>50</option>
-                        <option value={70}>70</option>
-                      </select>
+                          <td>{formatTime(record.time_out)}</td>
+
+                          <td className="tymly-table-highlight">
+                            {record.total_hours !== null
+                              ? `${Number(record.total_hours).toFixed(2)} hrs`
+                              : 'In Progress'}
+                          </td>
+
+                          <td>
+                            <span className={`inline-flex rounded-full border px-3 py-1 text-xs font-bold ${getStatusStyle(record.shift_status)}`}>
+                              {record.shift_status}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+
+                  <div className="tymly-pagination">
+                    <div className="tymly-pagination-summary">
+                      Showing {startRecord}
+                      {'–'}
+                      {endRecord}
+                      {' of '}
+                      {records.length} attendance records
                     </div>
 
-                    <div className="tymly-pagination-navigation">
-                      <button
-                        type="button"
-                        onClick={() => setCurrentPage((page) => Math.max(page - 1, 1))}
-                        disabled={currentPage === 1}
-                        className="tymly-pagination-button"
-                      >
-                        Previous
-                      </button>
+                    <div className="tymly-pagination-controls">
+                      <div className="tymly-pagination-page-size">
+                        <label
+                          htmlFor="staff-attendance-page-size"
+                          className="tymly-pagination-label"
+                        >
+                          Rows per page
+                        </label>
 
-                      <span className="tymly-pagination-current">
-                        Page {currentPage} of {totalPages}
-                      </span>
+                        <select
+                          id="staff-attendance-page-size"
+                          value={pageSize}
+                          onChange={(e) => setPageSize(Number(e.target.value))}
+                          className="tymly-select !w-auto !py-2"
+                        >
+                          <option value={10}>10</option>
+                          <option value={20}>20</option>
+                          <option value={50}>50</option>
+                          <option value={70}>70</option>
+                        </select>
+                      </div>
 
-                      <button
-                        type="button"
-                        onClick={() => setCurrentPage((page) => Math.min(page + 1, totalPages))}
-                        disabled={currentPage >= totalPages}
-                        className="tymly-pagination-button"
-                      >
-                        Next
-                      </button>
+                      <div className="tymly-pagination-navigation">
+                        <button
+                          type="button"
+                          onClick={() => setCurrentPage((page) => Math.max(page - 1, 1))}
+                          disabled={currentPage === 1}
+                          className="tymly-pagination-button"
+                        >
+                          Previous
+                        </button>
+
+                        <span className="tymly-pagination-current">
+                          Page {currentPage} of {totalPages}
+                        </span>
+
+                        <button
+                          type="button"
+                          onClick={() => setCurrentPage((page) => Math.min(page + 1, totalPages))}
+                          disabled={currentPage >= totalPages}
+                          className="tymly-pagination-button"
+                        >
+                          Next
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            )}
+              )}
           </section>
 
           {/* Footer */}
