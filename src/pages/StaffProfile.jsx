@@ -9,6 +9,19 @@ function StaffProfile() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
+    const [email, setEmail] = useState('');
+    const [phone, setPhone] = useState('');
+    const [savingProfile, setSavingProfile] = useState(false);
+    const [profileMessage, setProfileMessage] = useState('');
+    const [profileError, setProfileError] = useState('');
+
+    const [currentPassword, setCurrentPassword] = useState('');
+    const [newPassword, setNewPassword] = useState('');
+    const [confirmPassword, setConfirmPassword] = useState('');
+    const [savingPassword, setSavingPassword] = useState(false);
+    const [passwordMessage, setPasswordMessage] = useState('');
+    const [passwordError, setPasswordError] = useState('');
+
     useEffect(() => {
         const fetchStaffProfile = async () => {
             try {
@@ -29,7 +42,12 @@ function StaffProfile() {
                     );
                 }
 
-                setStaff(result.data || result);
+                const profile = result.data || result;
+
+                setStaff(profile);
+                setEmail(profile.email || '');
+                setPhone(profile.phone || '');
+
             } catch (error) {
                 setError(error.message);
             } finally {
@@ -39,6 +57,107 @@ function StaffProfile() {
 
         fetchStaffProfile();
     }, []);
+
+    const handleSaveProfile = async (event) => {
+        event.preventDefault();
+
+        setSavingProfile(true);
+        setProfileMessage('');
+        setProfileError('');
+
+        try {
+            const response = await fetch(
+                `${API_BASE_URL}/api/staff/me`,
+                {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: JSON.stringify({
+                        email,
+                        phone
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.message || 'Unable to update your profile.'
+                );
+            }
+
+            setStaff((previous) => ({
+                ...previous,
+                email: result.data.email,
+                phone: result.data.phone
+            }));
+
+            setProfileMessage('Your profile has been updated successfully.');
+
+        } catch (error) {
+            setProfileError(error.message);
+        } finally {
+            setSavingProfile(false);
+        }
+    };
+
+    const handleChangePassword = async (event) => {
+        event.preventDefault();
+
+        setPasswordMessage('');
+        setPasswordError('');
+
+        if (newPassword !== confirmPassword) {
+            setPasswordError('New passwords do not match.');
+            return;
+        }
+
+        if (newPassword.length < 8) {
+            setPasswordError('New password must be at least 8 characters long.');
+            return;
+        }
+
+        setSavingPassword(true);
+
+        try {
+            const response = await fetch(
+                `${API_BASE_URL}/api/staff/change-password`,
+                {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: JSON.stringify({
+                        currentPassword,
+                        newPassword
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.message || 'Unable to change your password.'
+                );
+            }
+
+            setCurrentPassword('');
+            setNewPassword('');
+            setConfirmPassword('');
+
+            setPasswordMessage('Your password has been changed successfully.');
+
+        } catch (error) {
+            setPasswordError(error.message);
+        } finally {
+            setSavingPassword(false);
+        }
+    };
 
     const formatDate = (date) => {
         if (!date) return 'Not available';
@@ -55,8 +174,6 @@ function StaffProfile() {
         { label: 'Employee Code', value: staff?.employee_code },
         { label: 'First Name', value: staff?.first_name },
         { label: 'Last Name', value: staff?.last_name },
-        { label: 'Email Address', value: staff?.email },
-        { label: 'Phone Number', value: staff?.phone },
         { label: 'Department', value: staff?.department },
         { label: 'Position', value: staff?.position },
         { label: 'Employment Status', value: staff?.employment_status },
@@ -158,6 +275,72 @@ function StaffProfile() {
                                     </div>
                                 </div>
 
+                                {/* Editable contact information */}
+                                <div className="mb-9 border-b border-white/15 pb-8">
+                                    <div className="mb-5">
+                                        <h3 className="tymly-section-title">
+                                            Contact Information
+                                        </h3>
+                                        <p className="tymly-section-description">
+                                            Update your email address and phone number.
+                                        </p>
+                                    </div>
+
+                                    <form onSubmit={handleSaveProfile}>
+                                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                                            <div>
+                                                <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-white/60">
+                                                    Email Address
+                                                </label>
+                                                <input
+                                                    type="email"
+                                                    value={email}
+                                                    onChange={(event) => setEmail(event.target.value)}
+                                                    className="tymly-login-input w-full"
+                                                    placeholder="Enter your email address"
+                                                    required
+                                                />
+                                            </div>
+
+                                            <div>
+                                                <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-white/60">
+                                                    Phone Number
+                                                </label>
+                                                <input
+                                                    type="tel"
+                                                    value={phone}
+                                                    onChange={(event) => setPhone(event.target.value)}
+                                                    className="tymly-login-input w-full"
+                                                    placeholder="Enter your phone number"
+                                                    maxLength={20}
+                                                />
+                                            </div>
+                                        </div>
+
+                                        {profileError && (
+                                            <p className="mt-4 text-sm text-red-300">
+                                                {profileError}
+                                            </p>
+                                        )}
+
+                                        {profileMessage && (
+                                            <p className="mt-4 text-sm text-[#A9DCEC]">
+                                                {profileMessage}
+                                            </p>
+                                        )}
+
+                                        <div className="mt-5 flex justify-end">
+                                            <button
+                                                type="submit"
+                                                disabled={savingProfile}
+                                                className="tymly-timekeeping-action disabled:cursor-not-allowed disabled:opacity-50"
+                                            >
+                                                {savingProfile ? 'Saving Changes...' : 'Save Changes'}
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+
                                 {/* Employee information */}
                                 <div>
                                     <div className="mb-5">
@@ -186,9 +369,95 @@ function StaffProfile() {
                                     </div>
                                 </div>
 
+                                {/* Change password */}
+                                <div className="mt-9 border-t border-white/15 pt-8">
+                                    <div className="mb-5">
+                                        <h3 className="tymly-section-title">
+                                            Change Password
+                                        </h3>
+                                        <p className="tymly-section-description">
+                                            Keep your account secure by using a password only you know.
+                                        </p>
+                                    </div>
+
+                                    <form onSubmit={handleChangePassword}>
+                                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                                            <div className="sm:col-span-2">
+                                                <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-white/60">
+                                                    Current Password
+                                                </label>
+                                                <input
+                                                    type="password"
+                                                    value={currentPassword}
+                                                    onChange={(event) => setCurrentPassword(event.target.value)}
+                                                    className="tymly-login-input w-full"
+                                                    placeholder="Enter your current password"
+                                                    autoComplete="current-password"
+                                                    required
+                                                />
+                                            </div>
+
+                                            <div>
+                                                <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-white/60">
+                                                    New Password
+                                                </label>
+                                                <input
+                                                    type="password"
+                                                    value={newPassword}
+                                                    onChange={(event) => setNewPassword(event.target.value)}
+                                                    className="tymly-login-input w-full"
+                                                    placeholder="At least 8 characters"
+                                                    minLength={8}
+                                                    autoComplete="new-password"
+                                                    required
+                                                />
+                                            </div>
+
+                                            <div>
+                                                <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-white/60">
+                                                    Confirm New Password
+                                                </label>
+                                                <input
+                                                    type="password"
+                                                    value={confirmPassword}
+                                                    onChange={(event) => setConfirmPassword(event.target.value)}
+                                                    className="tymly-login-input w-full"
+                                                    placeholder="Re-enter your new password"
+                                                    minLength={8}
+                                                    autoComplete="new-password"
+                                                    required
+                                                />
+                                            </div>
+                                        </div>
+
+                                        {passwordError && (
+                                            <p className="mt-4 text-sm text-red-300">
+                                                {passwordError}
+                                            </p>
+                                        )}
+
+                                        {passwordMessage && (
+                                            <p className="mt-4 text-sm text-[#A9DCEC]">
+                                                {passwordMessage}
+                                            </p>
+                                        )}
+
+                                        <div className="mt-5 flex justify-end">
+                                            <button
+                                                type="submit"
+                                                disabled={savingPassword}
+                                                className="tymly-timekeeping-action disabled:cursor-not-allowed disabled:opacity-50"
+                                            >
+                                                {savingPassword ? 'Updating Password...' : 'Update Password'}
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+
                                 <p className="mt-8 border-t border-white/15 pt-5 text-xs text-white/40">
-                                    Contact your administrator if your employment information needs to be corrected.
+                                    Your employment information is managed by your administrator.
                                 </p>
+
                             </>
                         ) : null}
                     </section>

@@ -3,6 +3,7 @@ const express = require('express');
 const router = express.Router();
 
 const db = require('../config/db');
+const bcrypt = require('bcryptjs');
 
 const {
   authenticateToken,
@@ -62,6 +63,195 @@ router.get('/me', async (req, res) => {
     return res.status(500).json({
       status: 'error',
       message: 'Unable to retrieve Staff profile.'
+    });
+  }
+});
+
+
+// Update the logged-in Staff member's email and phone number
+router.put('/me', async (req, res) => {
+  let connection;
+
+  try {
+    const employeeId = req.user.employee_id;
+
+    const normalizedEmail =
+      typeof req.body.email === 'string'
+        ? req.body.email.trim().toLowerCase()
+        : '';
+
+    const phone =
+      typeof req.body.phone === 'string'
+        ? req.body.phone.trim()
+        : '';
+
+    // Validate email
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!normalizedEmail || !emailPattern.test(normalizedEmail)) {
+      return res.status(400).json({
+        status: 'error',
+        message: 'Please provide a valid email address.'
+      });
+    }
+
+    // Validate phone number length
+    if (phone.length > 20) {
+      return res.status(400).json({
+        status: 'error',
+        message: 'Phone number must not exceed 20 characters.'
+      });
+    }
+
+    if (!employeeId) {
+      return res.status(403).json({
+        status: 'error',
+        message: 'Your account is not properly linked to an employee.'
+      });
+    }
+
+    connection = await db.getConnection();
+    await connection.beginTransaction();
+
+    // Check whether another employee already uses this email
+    const [existingEmployee] = await connection.query(
+      `SELECT employee_id
+      FROM employees
+      WHERE email = ?
+        AND employee_id != ?
+      LIMIT 1`,
+      [normalizedEmail, employeeId]
+    );
+
+    if (existingEmployee.length > 0) {
+      await connection.rollback();
+
+      return res.status(409).json({
+        status: 'error',
+        message: 'This email address is already used by another employee.'
+      });
+    }
+
+    // Update employee contact information
+    await connection.query(
+      `UPDATE employees
+      SET email = ?, phone = ?
+      WHERE employee_id = ?`,
+      [normalizedEmail, phone || null, employeeId]
+    );
+
+    await connection.commit();
+
+    return res.status(200).json({
+      status: 'success',
+      message: 'Profile updated successfully.',
+      data: {
+        email: normalizedEmail,
+        phone: phone || null
+      }
+    });
+
+  } catch (error) {
+    if (connection) {
+      await connection.rollback();
+    }
+
+    console.error('Update Staff profile error:', error.message);
+
+    return res.status(500).json({
+      status: 'error',
+      message: 'Unable to update Staff profile.'
+    });
+
+  } finally {
+    if (connection) {
+      connection.release();
+    }
+  }
+});
+
+
+// Change the logged-in Staff member's password
+router.put('/change-password', async (req, res) => {
+  try {
+    const employeeId = req.user.employee_id;
+
+    const { currentPassword, newPassword } = req.body;
+
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({
+        status: 'error',
+        message: 'Current password and new password are required.'
+      });
+    }
+
+    if (typeof newPassword !== 'string' || newPassword.length < 8) {
+      return res.status(400).json({
+        status: 'error',
+        message: 'New password must be at least 8 characters long.'
+      });
+    }
+
+    // Retrieve the logged-in Staff account's password hash
+    const [users] = await db.query(
+      `SELECT password_hash
+      FROM users
+      WHERE user_id = ?
+        AND employee_id = ?
+        AND role = 'Staff'
+      LIMIT 1`,
+      [userId, employeeId]
+    );
+
+    if (users.length === 0) {
+      return res.status(404).json({
+        status: 'error',
+        message: 'Staff account not found.'
+      });
+    }
+
+    // Verify current password
+    const passwordIsValid = await bcrypt.compare(
+      currentPassword,
+      users[0].password_hash
+    );
+
+    if (!passwordIsValid) {
+      return res.status(401).json({
+        status: 'error',
+        message: 'Your current password is incorrect.'
+      });
+    }
+
+    if (currentPassword === newPassword) {
+      return res.status(400).json({
+        status: 'error',
+        message: 'Your new password must be different from your current password.'
+      });
+    }
+
+    // Hash the new password before saving
+    const newPasswordHash = await bcrypt.hash(newPassword, 12);
+
+    await db.query(
+      `UPDATE users
+      SET password_hash = ?
+      WHERE user_id = ?
+        AND employee_id = ?`,
+      [newPasswordHash, userId, employeeId]
+    );
+
+    return res.status(200).json({
+      status: 'success',
+      message: 'Password changed successfully.'
+    });
+
+  } catch (error) {
+    console.error('Change Staff password error:', error.message);
+
+    return res.status(500).json({
+      status: 'error',
+      message: 'Unable to change password.'
     });
   }
 });

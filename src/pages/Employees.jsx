@@ -19,7 +19,7 @@ function Employees() {
     const [editingEmployee, setEditingEmployee] = useState(null);
     
     const [createAccountEmployee, setCreateAccountEmployee] = useState(null);
-    const [accountEmail, setAccountEmail] = useState('');
+    const [accountUsername, setAccountUsername] = useState('');
     const [accountPassword, setAccountPassword] = useState('');
     const [accountSaving, setAccountSaving] = useState(false);
     const [accountError, setAccountError] = useState('');
@@ -232,7 +232,7 @@ function Employees() {
                 },
                 body: JSON.stringify({
                     employee_id: createAccountEmployee.employee_id,
-                    email: accountEmail,
+                    username: accountUsername,
                     password: accountPassword,
                 }),
             });
@@ -245,7 +245,7 @@ function Employees() {
 
             setAccountSuccess('Staff account created successfully!');
             setCreateAccountEmployee(null);
-            setAccountEmail('');
+            setAccountUsername('');
             setAccountPassword('');
 
             await fetchEmployees();
@@ -539,16 +539,6 @@ function Employees() {
 
                         {/* EMPLOYEE TABLE */}
 
-                        {/* LOADING */}
-                        {loading && (
-                            <div className="tymly-loading-container">
-                                <div className="tymly-loading-spinner" />
-                                <p className="tymly-loading-text">
-                                    Loading employee records...
-                                </p>
-                            </div>
-                        )}
-
                         {/* ERROR */}
                         {!loading && error && (
                             <div className="tymly-dashboard-message">
@@ -563,7 +553,7 @@ function Employees() {
                             </div>
                         )}
                         
-                        {!loading && !error && (
+                        {!error && (
                             <div className="tymly-glass-card mt-6 !p-0">
                                 <div className="tymly-dashboard-table-wrapper">
                                     <table className="tymly-dashboard-table min-w-[1050px]">
@@ -581,7 +571,20 @@ function Employees() {
                                         </thead>
 
                                         <tbody>
-                                            {filteredEmployees.map(employee => (
+                                            {loading && (
+                                                <tr>
+                                                    <td colSpan="8" className="!whitespace-normal">
+                                                        <div className="tymly-loading-container">
+                                                            <div className="tymly-loading-spinner" />
+                                                            <p className="tymly-loading-text">
+                                                                Loading employee records...
+                                                            </p>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            )}
+
+                                            {!loading && filteredEmployees.map(employee => (
                                                 <tr key={employee.employee_id}>
                                                     {/* EMPLOYEE NAME */}
                                                     <td>
@@ -664,8 +667,7 @@ function Employees() {
                                                                 <button
                                                                     type="button"
                                                                     onClick={() => {
-                                                                        setCreateAccountEmployee(employee);
-                                                                        setAccountEmail('');
+                                                                        setAccountUsername('');
                                                                         setAccountPassword('');
                                                                         setAccountError('');
                                                                         setAccountSuccess('');
@@ -681,7 +683,7 @@ function Employees() {
                                                 </tr>
                                             ))}
 
-                                            {filteredEmployees.length === 0 && (
+                                            {!loading && filteredEmployees.length === 0 && (
                                                 <tr>
                                                     <td colSpan="8" className="tymly-dashboard-message">
                                                         No employee records found.
@@ -947,24 +949,25 @@ function Employees() {
                                 {/* ACCOUNT FORM */}
                                 <form onSubmit={handleCreateAccount}>
 
-                                    {/* LOGIN EMAIL */}
+                                    {/* USERNAME */}
                                     <div className="mb-5">
                                         <label className="mb-2 block text-sm text-[#C8D9E6]">
-                                            Login Email *
+                                            Username *
                                         </label>
-
                                         <input
-                                            type="email"
-                                            value={accountEmail}
-                                            onChange={(event) => setAccountEmail(event.target.value)}
+                                            type="text"
+                                            value={accountUsername}
+                                            onChange={(event) => setAccountUsername(event.target.value)}
                                             required
-                                            maxLength={150}
-                                            placeholder="staff@example.com"
+                                            minLength={3}
+                                            maxLength={50}
+                                            pattern="[A-Za-z0-9._-]+"
+                                            placeholder="e.g. staff.jdoe"
+                                            autoComplete="off"
                                             className="tymly-input w-full"
                                         />
-
                                         <p className="mt-2 text-xs text-white/45">
-                                            This email will be used to log in to TYMLY.
+                                            This username will be used to log in to TYMLY.
                                         </p>
                                     </div>
 

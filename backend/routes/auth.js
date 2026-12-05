@@ -8,34 +8,35 @@ const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
 const { authenticateToken } = require('../middleware/authMiddleware');
 
+
 // POST: Login
 router.post('/login', async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { username, password } = req.body;
 
     // Check required fields
-    if (!email || !password) {
+    if (!username || !password) {
       return res.status(400).json({
         status: 'error',
-        message: 'Email and password are required'
+        message: 'Username and password are required'
       });
     }
 
-    // Find user by email
+    // Find user by username
     const [users] = await db.query(
-      `SELECT user_id, employee_id, email,
+      `SELECT user_id, employee_id, username,
               password_hash, role, account_status
        FROM users
-       WHERE email = ?
+       WHERE username = ?
        LIMIT 1`,
-      [email.trim()]
+      [username.trim()]
     );
 
     // Check if account exists
     if (users.length === 0) {
       return res.status(401).json({
         status: 'error',
-        message: 'Invalid email or password'
+        message: 'Invalid username or password'
       });
     }
 
@@ -50,7 +51,7 @@ router.post('/login', async (req, res) => {
     if (!passwordIsValid) {
       return res.status(401).json({
         status: 'error',
-        message: 'Invalid email or password'
+        message: 'Invalid username or password'
       });
     }
 
@@ -62,33 +63,31 @@ router.post('/login', async (req, res) => {
       });
     }
 
-    
     // Generate authentication token
     const token = jwt.sign(
-    {
+      {
         user_id: user.user_id,
         employee_id: user.employee_id,
         role: user.role
-    },
-    process.env.JWT_SECRET,
-    {
+      },
+      process.env.JWT_SECRET,
+      {
         expiresIn: '1d'
-    }
+      }
     );
 
     // Successful login response
     res.json({
-    status: 'success',
-    message: 'Login successful',
-    token: token,
-    user: {
+      status: 'success',
+      message: 'Login successful',
+      token: token,
+      user: {
         user_id: user.user_id,
         employee_id: user.employee_id,
-        email: user.email,
+        username: user.username,
         role: user.role
-    }
+      }
     });
-
 
   } catch (error) {
     console.error('Login error:', error.message);
@@ -149,9 +148,10 @@ router.post('/logout', async (req, res) => {
 // GET: Current logged-in user
 router.get('/me', authenticateToken, async (req, res) => {
   res.set('Cache-Control', 'no-store');
+
   try {
     const [users] = await db.query(
-      `SELECT user_id, employee_id, email, role, account_status
+      `SELECT user_id, employee_id, username, role, account_status
        FROM users
        WHERE user_id = ?
        LIMIT 1`,
@@ -173,7 +173,7 @@ router.get('/me', authenticateToken, async (req, res) => {
       user: {
         user_id: user.user_id,
         employee_id: user.employee_id,
-        email: user.email,
+        username: user.username,
         role: user.role,
         account_status: user.account_status
       }

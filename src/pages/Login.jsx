@@ -8,7 +8,7 @@ function Login() {
     const location = useLocation();
 
     const [showPassword, setShowPassword] = useState(false);
-    const [email, setEmail] = useState('');
+    const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState(location.state?.authMessage || '');
     const [loading, setLoading] = useState(false);
@@ -69,7 +69,7 @@ function Login() {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    email,
+                    username,
                     password,
                 }),
             });
@@ -307,13 +307,13 @@ function Login() {
                                 </div>
                             )}
 
-                            {/* Email */}
+                            {/* Username */}
                             <div>
                                 <label
-                                    htmlFor="email"
+                                    htmlFor="username"
                                     className="mb-2 block text-sm font-semibold text-white/90"
                                 >
-                                    Email Address
+                                    Username
                                 </label>
 
                                 <div className="relative">
@@ -331,12 +331,12 @@ function Login() {
                                     </span>
 
                                     <input
-                                        type="email"
-                                        id="email"
-                                        name="email"
-                                        placeholder="Enter your email"
-                                        value={email}
-                                        onChange={(e) => setEmail(e.target.value)}
+                                        type="text"
+                                        id="username"
+                                        name="username"
+                                        placeholder="Enter your username"
+                                        value={username}
+                                        onChange={(e) => setUsername(e.target.value)}
                                         autoComplete="username"
                                         required
                                         disabled={loading}

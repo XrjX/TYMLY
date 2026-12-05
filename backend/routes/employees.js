@@ -19,7 +19,7 @@ router.get('/', async (req, res) => {
       `SELECT
         employees.*,
         users.user_id,
-        users.email AS login_email,
+        users.username AS username,
         users.account_status AS account_status
        FROM employees
        LEFT JOIN users
@@ -84,8 +84,6 @@ router.get('/:id', async (req, res) => {
     });
   }
 });
-
-
 
 // POST a new employee
 router.post('/', async (req, res) => {

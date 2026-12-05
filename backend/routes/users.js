@@ -1,4 +1,3 @@
-
 const express = require('express');
 const router = express.Router();
 
@@ -16,13 +15,13 @@ router.use(authenticateToken, authorizeAdmin);
 // Create a Staff account linked to an employee
 router.post('/', async (req, res) => {
   try {
-    const { employee_id, email, password } = req.body;
+    const { employee_id, username, password } = req.body;
 
     // Validate required fields
-    if (!employee_id || !email || !password) {
+    if (!employee_id || !username || !password) {
       return res.status(400).json({
         status: 'error',
-        message: 'Employee ID, email, and password are required.'
+        message: 'Employee ID, username, and password are required.'
       });
     }
 
@@ -36,14 +35,14 @@ router.post('/', async (req, res) => {
       });
     }
 
-    // Validate email format
-    const normalizedEmail = String(email).trim().toLowerCase();
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    // Validate username
+    const normalizedUsername = String(username).trim().toLowerCase();
+    const usernamePattern = /^[a-z0-9._-]{3,50}$/;
 
-    if (!emailPattern.test(normalizedEmail)) {
+    if (!usernamePattern.test(normalizedUsername)) {
       return res.status(400).json({
         status: 'error',
-        message: 'Please provide a valid email address.'
+        message: 'Username must be 3-50 characters and may contain lowercase letters, numbers, dots, underscores, and hyphens.'
       });
     }
 
@@ -81,16 +80,16 @@ router.post('/', async (req, res) => {
       });
     }
 
-    // Check if email is already registered
-    const [existingEmail] = await db.query(
-      'SELECT user_id FROM users WHERE email = ? LIMIT 1',
-      [normalizedEmail]
+    // Check if username is already registered
+    const [existingUsername] = await db.query(
+      'SELECT user_id FROM users WHERE username = ? LIMIT 1',
+      [normalizedUsername]
     );
 
-    if (existingEmail.length > 0) {
+    if (existingUsername.length > 0) {
       return res.status(409).json({
         status: 'error',
-        message: 'This email address is already registered.'
+        message: 'This username is already taken.'
       });
     }
 
@@ -100,9 +99,9 @@ router.post('/', async (req, res) => {
     // Create Staff account
     const [result] = await db.query(
       `INSERT INTO users
-       (employee_id, email, password_hash, role, account_status)
-       VALUES (?, ?, ?, 'Staff', 'Active')`,
-      [employeeId, normalizedEmail, passwordHash]
+      (employee_id, username, password_hash, role, account_status)
+      VALUES (?, ?, ?, 'Staff', 'Active')`,
+      [employeeId, normalizedUsername, passwordHash]
     );
 
     return res.status(201).json({
@@ -111,7 +110,7 @@ router.post('/', async (req, res) => {
       data: {
         user_id: result.insertId,
         employee_id: employeeId,
-        email: normalizedEmail,
+        username: normalizedUsername,
         role: 'Staff',
         account_status: 'Active'
       }
